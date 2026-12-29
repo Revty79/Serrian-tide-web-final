@@ -1,44 +1,57 @@
 # Serrian Tide
 
-This is the independent website rebuild in `D:\Serrian-tide-web-final`. Pass 2 unifies the three account forms. The original website remains separate.
+Independent Windows rebuild in `D:\Serrian-tide-web-final`. Pass 3 connects the approved account forms to a dedicated local PostgreSQL database. Development is paused for owner testing and dashboard planning.
 
 ## Open the rebuild
 
-Use Node.js 24 and npm. From PowerShell, run
+With local PostgreSQL running, use PowerShell on the configured workstation.
 
 ```powershell
 Set-Location 'D:\Serrian-tide-web-final'
 npm run dev
 ```
 
-Open the **Local** URL in the terminal. The default is [127.0.0.1 on port 3100](http://127.0.0.1:3100/). Keep that terminal open while editing. The page updates as you save. Run the command again to find the running server. If something else has taken the port, the launcher asks Windows for a free one. It leaves other servers running. Use Ctrl+C in the launching terminal to stop your copy.
+Open the printed **Local** address, normally [127.0.0.1 on port 3100](http://127.0.0.1:3100/). Keep the same host and port throughout the test. Running the command again locates the existing development server. If the preferred port is busy the launcher chooses a free port and leaves other services running. Ctrl+C in the launching terminal stops your copy. To prefer a different port, set `$env:PORT = '3200'` before starting. Use `Remove-Item Env:PORT` to restore the default.
 
-On a fresh checkout run `npm ci` before starting. Stop this project's running servers before reinstalling packages because Windows can lock native compiler files. To prefer another port for the current PowerShell session, set `$env:PORT = '3200'` before launching. Run `Remove-Item Env:PORT` to return to the defaults.
+1. Choose **Enter Your Imagination** and **Create Account**. Use separate test details and a unique development password. The original accounts have not been imported. Registration takes you to a temporary welcome page with your username and **Logout**.
+2. Log out. Sign in with your username or email. Leave **Remember Me** unchecked for a browser-session cookie and 24-hour server limit. Check it for 30 days by default, including restarts on the same port. Session restoration can keep a browser-session cookie. Always log out on shared devices.
+3. Choose **Recover** and submit the account email. In a second terminal in this directory run `npm run inbox`. Open the newest HTML message for that address. Choose **Choose a new password** and complete the form within ten minutes. No external email is sent.
+4. Return to Login and try the new password. The previous password and earlier sessions should no longer work. Only the newest message is valid. If you refresh the reset form, reopen the email. If ports change, request another link.
 
-**Enter Your Imagination** opens Login. Use the Create Account and Recover tabs or go straight there from landing Help. Use sample details only. Development simulates outcomes and the production build declines submissions. **Help with this page** explains the options, searches this page's topics and lets you pause the moving background.
+The private local inbox is under `%USERPROFILE%\.serrian-tide-web-final\inbox`. Treat messages like passwords and delete them when finished. Only `npm run dev` delivers mail.
 
-## Check the project
+## Install and verify
+
+Use Node.js 24 and npm. Stop this project's servers before a fresh `npm ci` on Windows to avoid locked compiler files. Follow [environment configuration](docs/environment.md) for a new checkout. This workstation already has the private settings and migration.
 
 ```powershell
+npm run db:check
+npm run db:migrate
+npm run db:check
 npx playwright install --only-shell chromium firefox webkit
 npm run lint
 npm run typecheck
 npm test
+npm run test:restart
 ```
 
-`npm test` builds a fresh production bundle and runs Playwright against an isolated server on loopback port 3102. This port must be free for tests so that they never exercise another app. To inspect a local production build yourself, run `npm run build` and then `npm start`. The preview prefers port 3101 and also falls back to a free port. These commands do not deploy anything.
+`npm test` builds a local production bundle and uses a separate server on port 3102. Keep that test port free. `npm run test:restart` uses the completed build, a temporary port and its own Chromium profile. For manual production-build inspection run `npm run build` then `npm start`. The preview prefers 3101 and declines recovery delivery. These commands deploy nothing.
 
-## Local settings
+With the development server running, use a second terminal for the full local recovery and database tests. Replace 3100 if the actual port differs.
 
-The landing page, build and tests work without secrets. This workstation has a separate, Git-ignored `.env.local` for the owner's development database. The only setting is server-side `DATABASE_URL`. The allowed database is `serrian_tide_dev_rebuild` with login and owner `serrian_tide_app` on local PostgreSQL. The application has no database client or database calls.
+```powershell
+npm run test:auth
+$env:SERRIAN_PREVIEW_PORT = '3100'
+npx playwright test
+Remove-Item Env:SERRIAN_PREVIEW_PORT
+```
 
-For another workstation use the placeholder in `.env.example` and supply private development settings locally. Keep passwords and connection details out of source control, browser code, screenshots and logs. Never use a production connection. Generate a new, independent authentication secret when authentication is implemented.
+The authentication and restart suites create disposable accounts and remove their own fixtures. Rate counters expire on their normal schedule.
 
 ## Project records
 
-- [Pass 2 report](docs/pass-reports/pass-2.md) and [account comparison](artifacts/pass-2/comparison.html)
-- [Pass 1 report](docs/pass-reports/pass-1.md) and [local visual comparison](artifacts/pass-1/comparison.html) on the review machine
-- [Architecture](docs/architecture.md) and [design standards](docs/design-standards.md)
-- [Roadmap and open decisions](docs/rebuild-roadmap.md)
-- [Account and data preservation](docs/data-migration-requirements.md)
-- [Instructions for future contributors](AGENTS.md)
+- [Pass 3 report and screenshots](docs/pass-reports/pass-3.md)
+- [Pass 2 report](docs/pass-reports/pass-2.md) and [Pass 1 report](docs/pass-reports/pass-1.md)
+- [Architecture](docs/architecture.md), [environment](docs/environment.md) and [design standards](docs/design-standards.md)
+- [Roadmap](docs/rebuild-roadmap.md) and [account preservation](docs/data-migration-requirements.md)
+- [Contributor instructions](AGENTS.md)

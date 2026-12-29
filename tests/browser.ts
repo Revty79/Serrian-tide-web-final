@@ -18,7 +18,8 @@ export const test = base.extend({
     await page.route("**/*", (route) => {
       const request = route.request();
       const url = new URL(request.url());
-      if (url.origin !== baseURL || request.method() !== "GET" || url.pathname.startsWith("/api/")) {
+      const form = request.method() === "POST" && url.pathname === "/api/account";
+      if (url.origin !== baseURL || (!form && (request.method() !== "GET" || url.pathname.startsWith("/api/")))) {
         problems.push(request.method() + " " + url.pathname);
         return route.abort();
       }

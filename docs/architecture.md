@@ -1,6 +1,6 @@
 # Architecture
 
-The new site is an independent Next.js App Router application. React server components render the public documents statically. Client code handles the page guide, focus and pointer hints, and unexpected route errors. The build needs no remote fonts, application server, database or pre-existing user session.
+The independent Next.js App Router application renders the public landing page statically. Account access and the temporary welcome page validate sessions on the server at request time. The build uses local assets and starts no database migrations.
 
 ## Responsibilities
 
@@ -9,6 +9,10 @@ The new site is an independent Next.js App Router application. React server comp
 | `src/app/layout.tsx`, `globals.css` | Document language and metadata, local font preload, palette, sky, focus, motion and the shared Help bar |
 | `src/app/page.tsx`, `page.module.css` | The landing composition and single account entry link |
 | `src/app/login`, `register`, `forgot-password` | Unified account panel, tab URLs and compatibility redirects |
+| `src/app/api/account/route.ts` | Narrow POST interface for validated account operations and cookie forwarding |
+| `src/server` | Shared Better Auth schema, local database guard, server sessions, rate limits and development inbox |
+| `src/app/dashboard` | Server-protected temporary welcome and logout only |
+| `scripts/db.mjs`, `migrations` | Guarded schema verification, transaction and versioned SQL |
 | `src/app/not-found.tsx`, `error.tsx` | Unknown address recovery and retry for unexpected route failures, without displaying internal exceptions |
 | `src/components` | Shared wordmark and notice card |
 | `src/help` | Guide content, native dialog, topic filter and reusable hints |
@@ -22,11 +26,32 @@ The prototype's full Tailwind configuration and application dependencies would i
 
 Use the committed npm lockfile. The launcher binds only to loopback. It checks this workspace's Next dev lock for a live PID and occupied port before starting another dev process. For a busy preferred port, Next gets port zero and the OS selects a free port. The URL printed at startup is authoritative. Verify lock detection and fallback when upgrading Next.js. Tests have a separate fixed origin and refuse to reuse another server.
 
-Keep server secrets in the ignored local environment. Pass 1 has no public environment variables, database module, authenticated routes or API endpoints. The separately verified local database configuration is reserved for later authorized work. No application or test connects to it. Do not copy private settings into a clean checkout.
+See [environment settings](environment.md). Server credentials stay in the ignored local environment. Every new PostgreSQL connection checks the authorized database, role, owner, schema and loopback address. Migrations are explicit and never run at application startup.
 
 ## Account interface
 
-`AccountPanel` owns history and ordinary drafts. Keyed forms own password inputs, validation and pending status. `Field` and `Remember` supply labels, descriptions and independent visibility controls. Pass 2 uses a local-only `submitAccount` contract. Authentication will require server validation, a transport for confirmation, real session cookies and verified recovery links. No form can submit before hydration.
+`AccountPanel` owns history and ordinary drafts. Keyed forms own password inputs, validation and pending status. `Field` and `Remember` supply labels, descriptions and independent visibility controls. No form can submit before hydration. `submitAccount` sends only same-origin JSON. The route accepts bounded bodies, checks origin and host against the bound local port, checks fetch metadata when supplied, rejects cross-site submissions, selects known fields and reruns validation. It never accepts a destination URL. The browser receives limited status information and cookies. Framework endpoints are private.
+
+Registration keeps the display name and original username capitalization while normalizing email and sign-in username to lowercase. Unique constraints resolve races. Better Auth hashes credentials, issues a new signed session cookie, validates the PostgreSQL session and handles revocation. Username and email sign-in address the same user. The server checks the cookie again on protected renders. A signed-in user visiting Login or Create Account goes to /dashboard. Recover remains available. Expired or invalid sessions return to Login. Logout checks revocation, forwards clearing cookies and replaces the document with the landing page. A restored protected page revalidates and browser tabs receive an invalidation signal with no credentials.
+
+Session cookies are HttpOnly, SameSite=Lax, host-only and Secure for HTTPS. The prefix includes the local port. Registration and unchecked Remember Me use the framework's nonpersistent cookie with a 24-hour server lifetime. Browser restoration may retain this cookie. Remembered sessions last the configured number of days, initially 30. Refresh extension and cookie session caching are disabled. A restart on the same origin keeps unexpired sessions with the same database and secret. No credentials or authentication state are saved in web storage. See [Better Auth sessions](https://better-auth.com/docs/concepts/session-management).
+
+Server API calls need their own [rate limiting](https://better-auth.com/docs/concepts/rate-limit). Atomic PostgreSQL counters limit loopback to 90 operations per minute across login, creation, recovery, inspection and reset. Per normalized identifier, login allows six per minute. Registration allows five per email per minute and recovery four per address per 15 minutes. Per link, inspection allows 15 and reset six in ten minutes. Subjects are keyed with HMAC. Forwarding headers do not establish client identity. Expected authentication errors use generic messages.
+
+Only the Next development runtime can deliver a recovery email. Better Auth generates a single-use token and stores its identifier hashed. The mail writer invalidates earlier reset records for the same user. Only password recovery currently uses a bare user ID as its verification value. Revisit that assumption before adding other verification workflows. A link carries its token in the fragment, which the client removes before checking it by POST. The framework rechecks and consumes it during password reset and revokes all previous sessions in the transaction. Links expire after ten minutes. Old local messages are pruned on a later delivery. Follow the [local inbox procedure](../README.md).
+
+## Database and authorization
+
+| Table | Relationship and invariant |
+| --- | --- |
+| user | Permanent text primary key, display name, unique normalized username and email, display username, unverified default, optional image and timestamps |
+| account | Text primary key, user foreign key, unique provider and account pair, one credential per user, password hash and framework provider fields |
+| session | Text primary key, unique token, indexed user foreign key, expiry, timestamps and client metadata |
+| verification | Text primary key, indexed hashed identifier, subject, timestamps and indexed expiry |
+| auth_rate_limit | Keyed attempts and expiry, shared between processes |
+| auth_migration | Applied SQL version, checksum and time |
+
+The [PostgreSQL migration planner](https://better-auth.com/docs/adapters/postgresql) generated the core schema from the same username plugin configuration as the runtime. Versioned SQL adds integrity checks, indexes and the two operational tables. User deletion cascades only to its framework accounts and sessions. Authentication establishes ordinary access only. No first-user privilege, role field, administrative flag or username-based grant exists. Future authorization should evaluate explicit grants linking stable account IDs to multiple roles and permissions in website, campaign or other approved scopes. Keep staff, administrative, store and custom responsibilities independent of sign-in. The owner will decide the permission model.
 
 ## Help contract
 

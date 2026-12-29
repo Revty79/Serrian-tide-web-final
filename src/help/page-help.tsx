@@ -11,6 +11,7 @@ export function PageHelp() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [paused, setPaused] = useState(false);
   const guide = guideFor(pathname);
+  if (pathname === "/dashboard") return null;
 
   return (
     <aside className={styles.bar} aria-label="Page guidance">

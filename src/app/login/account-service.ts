@@ -1,30 +1,28 @@
 export type AccountRequest =
   | { kind: "login"; identifier: string; password: string; remember: boolean }
-  | { kind: "create"; name: string; username: string; email: string; password: string }
+  | { kind: "create"; name: string; username: string; email: string; password: string; confirmation: string }
   | { kind: "recover"; email: string }
-  | { kind: "reset"; password: string };
+  | { kind: "reset"; password: string; confirmation: string };
 
 export type AccountResult =
   | { status: "error"; message: string }
-  | { status: "created" | "requested" | "reset" };
+  | { status: "authenticated" | "requested" | "reset" | "expired" | "valid" | "signed-out" };
 
-// Replace this function in the authentication pass. No transport, identity
-// lookup, session or persistence belongs in the visual preview.
-export async function submitAccount(request: AccountRequest): Promise<AccountResult> {
-  if (process.env.NODE_ENV !== "development") {
-    return { status: "error", message: "Account services are temporarily unavailable. Nothing was sent or saved." };
+export async function submitAccount(
+  request: AccountRequest | { kind: "inspect" | "logout" }, token?: string,
+): Promise<AccountResult> {
+  const response = await fetch("/api/account", {
+    method: "POST",
+    credentials: "same-origin",
+    redirect: "error",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...request, token }),
+  });
+  const result: AccountResult = await response.json();
+  if (["authenticated", "reset"].includes(result.status) && "BroadcastChannel" in window) {
+    const channel = new BroadcastChannel("serrian-session");
+    channel.postMessage("changed");
+    channel.close();
   }
-
-  const kind = request.kind;
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  switch (kind) {
-    case "login":
-      return { status: "error", message: "Development preview only. Sign-in is unavailable. No session was started." };
-    case "create":
-      return { status: "created" };
-    case "recover":
-      return { status: "requested" };
-    case "reset":
-      return { status: "reset" };
-  }
+  return result;
 }

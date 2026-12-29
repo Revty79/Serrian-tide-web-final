@@ -7,6 +7,7 @@ import styles from "./account.module.css";
 
 type FormProps = {
   view: Destination;
+  token?: string;
   draft: Draft;
   updateDraft: (change: Partial<Draft>) => void;
   select: (view: Destination) => void;
@@ -20,7 +21,7 @@ const submitLabel = {
 };
 
 function Outcome({ state, select }: {
-  state: "created" | "requested" | "reset" | "expired";
+  state: "requested" | "reset" | "expired";
   select: FormProps["select"];
 }) {
   const message = useRef<HTMLDivElement>(null);
@@ -28,28 +29,19 @@ function Outcome({ state, select }: {
   return (
     <div className={styles.outcome}>
       <div ref={message} tabIndex={-1} role={state === "expired" ? "alert" : "status"}>
-        {state === "created" && <>
-          <h2>Account creation preview</h2>
-          <p>The form passed validation. This preview hasn’t created an account.</p>
-        </>}
         {state === "requested" && <>
           <h2>Check your email</h2>
-          <p>If an account uses that address, you’ll receive a link to reset your password.</p>
-          <p className={styles.secondary}>This preview sends no email. Try a sample link below.</p>
+          <p>If an account uses that address, a link will arrive in the local development inbox. It expires in ten minutes.</p>
         </>}
         {state === "reset" && <>
-          <h2>Password reset preview</h2>
-          <p>The sample reset was successful. Your real password hasn’t changed.</p>
+          <h2>Password reset</h2>
+          <p>Your password has changed. Sign in again with your new password.</p>
         </>}
         {state === "expired" && <>
           <h2>Invalid or expired link</h2>
           <p>Request a new recovery link and use the most recent email to reset your password.</p>
         </>}
       </div>
-      {state === "requested" && <>
-        <button type="button" className={styles.submit} onClick={() => select("reset")}>Preview reset link</button>
-        <button type="button" className={styles.link} onClick={() => select("expired")}>Preview expired link</button>
-      </>}
       {state === "expired" && (
         <button type="button" className={styles.submit} onClick={() => select("recover")}>Request a new link</button>
       )}
@@ -58,7 +50,7 @@ function Outcome({ state, select }: {
   );
 }
 
-export function AccountForm({ view, draft, updateDraft, select }: FormProps) {
+export function AccountForm({ view, token, draft, updateDraft, select }: FormProps) {
   const form = useRef<HTMLFormElement>(null);
   const feedback = useRef<HTMLParagraphElement>(null);
   const [pending, setPending] = useState(false);
@@ -97,7 +89,9 @@ export function AccountForm({ view, draft, updateDraft, select }: FormProps) {
   }, [result]);
 
   if (view === "expired") return <Outcome state="expired" select={select} />;
-  if (result && result.status !== "error") return <Outcome state={result.status} select={select} />;
+  if (result?.status === "reset" || result?.status === "requested" || result?.status === "expired") {
+    return <Outcome state={result.status} select={select} />;
+  }
 
   const creating = view === "create";
   const resetting = view === "reset";
@@ -127,7 +121,12 @@ export function AccountForm({ view, draft, updateDraft, select }: FormProps) {
     }
     setPending(true);
     try {
-      setResult(await submitAccount(state.request));
+      const outcome = await submitAccount(state.request, token);
+      if (outcome.status === "authenticated") {
+        window.location.replace("/dashboard");
+        return;
+      }
+      setResult(outcome);
     } catch {
       setResult({ status: "error", message: "Account services are unavailable. Please try again later." });
     } finally {

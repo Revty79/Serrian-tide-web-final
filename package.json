@@ -12,13 +12,21 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "pretest": "npm run build",
-    "test": "playwright test"
+    "test": "playwright test",
+    "db:check": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/db.mjs check",
+    "db:migrate": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/db.mjs migrate",
+    "inbox": "node scripts/inbox.mjs",
+    "test:auth": "node --experimental-strip-types tests/auth.mjs",
+    "test:restart": "node --experimental-strip-types tests/restart.mjs"
   },
   "dependencies": {
     "@floating-ui/react": "0.27.20",
+    "better-auth": "1.7.32",
     "next": "16.5.3",
+    "pg": "8.23.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -26,11 +34,13 @@
     "@next/eslint-plugin-next": "16.5.3",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.79.0"
-  }
+  },
+  "type": "module"
 }

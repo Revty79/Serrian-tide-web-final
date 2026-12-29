@@ -13,8 +13,8 @@ export default defineConfig({
   use: {
     baseURL,
     reducedMotion: "reduce",
-    screenshot: "only-on-failure",
-    trace: "retain-on-failure",
+    screenshot: "off",
+    trace: "off",
   },
   projects: [
     { name: "chromium", use: { browserName: "chromium", launchOptions: { args: ["--disable-gpu"] } } },

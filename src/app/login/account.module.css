@@ -53,6 +53,7 @@
 }
 
 .tabs {
+  margin-bottom: 1.25rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
   gap: 0.2rem;
@@ -84,7 +85,7 @@
 
 .tabs button:focus-visible { outline-offset: 1px; }
 
-.card .preview {
+.card .notice {
   margin: 0.75rem 0 1.25rem;
   font-size: 0.8125rem;
   color: var(--soft);
@@ -258,7 +259,8 @@ form > .link { margin-top: 0.75rem; }
   .heading p { margin-block: 0.65rem 1rem; }
   .fields { gap: 0.75rem; }
   .control input { padding-block: 0.625rem; }
-  .card .preview { margin-block: 0.5rem 1rem; }
+  .tabs { margin-bottom: 1rem; }
+  .card .notice { margin-block: 0.5rem 1rem; }
   .main:has(input[name="username"]) { padding-block: 0.75rem; }
   .card:has(input[name="username"]) { padding-block: 1rem; }
   .fields:has(input[name="username"]) { gap: 0.625rem; }

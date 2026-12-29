@@ -139,7 +139,7 @@ test.describe("touch access", () => {
     await help(page).tap();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeInViewport({ ratio: 1 });
-    await expect(dialog).toContainText("temporarily unavailable");
+    await expect(dialog).toContainText("separate development accounts");
     await dialog.getByRole("button", { name: "Close help" }).tap();
     await entrance(page).tap();
     await expect(page).toHaveURL("/login");

@@ -1,6 +1,6 @@
 # Account and data preservation
 
-Current production accounts and their retained information must survive the rebuild. The owner will authorize a separate planning and implementation pass. This document sets preservation requirements only. It defines no database schema and grants no data access.
+Current production accounts and their retained information must survive the rebuild. The owner will authorize a separate migration pass. This document records preservation requirements and source-level findings. It grants no data access.
 
 ## What must survive
 
@@ -20,6 +20,21 @@ Inventory approved sources and retention requirements without exposing personal 
 ## Interface continuity
 
 Preserve the permanent sign-in username, its display capitalization and the separate display name. Existing saved profile recovery codes require an explicit transition plan before replacing them with email recovery.
+
+## Pass 3 compatibility assessment
+
+The original local source at 59408b2a uses Better Auth 1.7.1, Drizzle and PostgreSQL. Reviewed src/lib/auth.ts, src/db/auth-schema.ts, authorization-schema.ts, password-recovery-schema.ts, the recovery service and representative campaign and world references. No production rows, hashes or credentials were accessed.
+
+| Source | Required mapping and review |
+| --- | --- |
+| user.id, name, username, display_username, image | Preserve text IDs and independent display names. Map display_username to displayUsername. Preserve case for display. Resolve null usernames, invalid formats, capitalization collisions and missing display usernames explicitly before import. The rebuild requires both username fields. |
+| email, email_verified | Normalize for comparison and preserve actual verified state as emailVerified. Resolve duplicate or inaccessible addresses through an approved identity check. Never infer verification. |
+| created_at, updated_at and expiries | Map snake case to framework camel case. Establish the source time zone before converting timestamps without time zone to timestamptz. Validate original creation dates. |
+| account | Preserve provider row IDs, user_id, account_id, provider_id and compatible credential hashes. Source uniqueness uses issuer plus account_id. Target uniqueness uses providerId plus accountId. Inventory issuer collisions first. Preserve issuer provenance in the migration manifest, map distinct issuers to distinct provider IDs where needed and quarantine ambiguous matches. Follow the [Better Auth upgrade guide](https://better-auth.com/docs/guides/1-7-upgrade-guide). Review any provider grants and require reauthorization where needed. |
+| user_role and retained content | Preserve every source user and role association for later permission mapping. The legacy player, god and admin list and automatic player assignment do not define new grants. Reconcile campaign creator and archive references, character ownership, world creators, collaboration and invite links, actor history, private assets and purchases by stable ID. Verify both allowed and denied access after mapping. |
+| session, verification and profile recovery codes | Exclude active sessions, reset tokens and temporary verifications. Require new sign-in at cutover. Plan owner-approved communication and recovery for legacy code holders, users without reliable email and exceptional identities. |
+
+The original configuration sets no custom password hashing implementation. Both installed releases delegate to Better Auth's Node scrypt implementation. Three synthetic credentials, including Unicode input, verified in both directions using the installed libraries. This supports preserving matching hashes without rehashing them as plaintext. It cannot certify every historical credential. An authorized isolated rehearsal must identify obsolete or unknown formats, duplicate credentials and orphaned provider rows. Preserve disputed records and require identity-verified recovery for incompatible cases. Never request plaintext passwords or silently merge identities. Exclude local test identities from the production migration.
 
 ## Pass 1 boundary
 

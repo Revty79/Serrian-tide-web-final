@@ -150,7 +150,7 @@ test("leaving the account page discards a revealed password even on Back", async
   await expect(password).toHaveAttribute("type", "password");
 });
 
-test("registration rules, mismatch, paste, validation and production boundary", async ({ page }) => {
+test("registration rules, mismatch, paste and validation", async ({ page }) => {
   await page.goto("/login?tab=create");
   const submit = page.getByRole("button", { name: "Create Account", exact: true });
   await submit.click();
@@ -185,9 +185,9 @@ test("registration rules, mismatch, paste, validation and production boundary", 
   await expect(confirmation).toBeFocused();
   await confirmation.fill("12345678");
   await expect(confirmation).toHaveAccessibleDescription(/Passwords match/);
-  await confirmation.press("Enter");
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("Nothing was sent or saved");
   await expect(username).toHaveValue("A_0.sample");
+  await page.getByRole("tab", { name: "Login" }).click();
+  await page.getByRole("tab", { name: "Create Account" }).click();
   await expect(password).toHaveValue("");
   await expect(confirmation).toHaveValue("");
 });
@@ -212,13 +212,14 @@ test("login help, required fields, email and keyboard submission without persist
   await user.fill("bad@");
   await expect(user).toHaveAttribute("aria-invalid", "true");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  for (const value of ["Sample_1", "sample@example.com"]) {
+  const name = "QA_" + crypto.randomUUID().slice(0, 8);
+  for (const value of [name, name + "@example.invalid"]) {
     await user.fill(value);
     await page.getByRole("checkbox", { name: "Remember Me" }).check();
     const pass = page.locator("#account-password");
     await pass.fill("sample-only");
     await pass.press("Enter");
-    await expect(page.getByRole("main").getByRole("alert")).toContainText("temporarily unavailable");
+    await expect(page.getByRole("main").getByRole("alert")).toContainText("is incorrect");
     await expect(pass).toHaveValue("");
     await expect(page).toHaveURL("/login");
     expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
@@ -237,7 +238,7 @@ test("recovery validates without resolving an address or accepting preview links
   await expect(email).toHaveAccessibleDescription(/complete email/);
   await email.fill("sample@example.com");
   await email.press("Enter");
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("Nothing was sent or saved");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("unavailable in this environment");
   await expect(page.getByText("Check your email")).toHaveCount(0);
 });
 
@@ -248,7 +249,7 @@ test("short keyboard viewport allows registration to scroll through confirmation
   await page.getByLabel("Username", { exact: true }).fill("test_name");
   await page.getByLabel("Email Address").fill("sample@example.com");
   await page.locator("#account-password").fill("sample-only");
-  await page.locator("#account-confirmation").fill("sample-only");
+  await page.locator("#account-confirmation").fill("different");
   await page.getByRole("button", { name: "Create Account", exact: true }).click();
-  await expect(page.getByRole("main").getByRole("alert")).toBeInViewport();
+  await expect(page.getByText("Passwords do not match.")).toBeInViewport();
 });
