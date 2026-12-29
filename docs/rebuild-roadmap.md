@@ -1,0 +1,29 @@
+# Rebuild roadmap
+
+The owner selects each pass and its scope. These groups record status and requirements without setting a future implementation order.
+
+## Completed in Pass 1
+
+- Independent project, local launch and production build, routes, shared layout, styles, assets, error recovery and browser tests.
+- Public landing page with the existing entry path, responsive composition and contextual help.
+- Sign-in, registration and recovery notices with working navigation. Account operations remain unavailable.
+- Isolated local PostgreSQL configuration and a read-only identity check. No schema or database integration.
+- [Verification record](pass-reports/pass-1.md) and matched screen captures for owner review.
+
+## Approved continuing requirements
+
+- Preserve production accounts, ownership, credentials where compatible, retained information and associated assets. Follow [data migration requirements](data-migration-requirements.md).
+- Keep unrelated work and independent services intact. Never connect the rebuild to the production database. Generate independent authentication secrets in the authorized authentication pass.
+- Keep the product usable on ordinary hardware and responsive across screen sizes. Use consistent controls, predictable navigation, accessible feedback, meaningful contextual help and reusable assets throughout.
+- Accommodate future field guidance, documentation search, walkthroughs and user preferences without scaffolding unrelated systems. Keep each pass independently verifiable.
+
+## Unresolved owner decisions
+
+- Visual acceptance of the landing page, including the darker button and revised guidance.
+- Scope and order of future passes, including when to design storage and authentication.
+- Long-term theme management, account migration and cutover strategy, and which retained records and assets need special handling.
+- Independent remote repository, publication, deployment and operational arrangements.
+
+## Deferred functionality
+
+Authentication, registration, recovery services, database design, migrations and imports, dashboards, Characters, campaigns, Worlds, Atlas, Convergence, Tabletop, combat, administration, store, payments, full Help Center, tours, persistent preferences and release work are deferred. Pass 2 has not begun.

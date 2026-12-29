@@ -1,0 +1,53 @@
+.main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  width: min(100%, 28rem);
+  padding: clamp(1.25rem, 6vw, 2.5rem);
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--page) 68%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+@media (min-width: 40rem) {
+  .brand { font-size: 3rem; }
+}
+
+.card h1 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.card p { margin: 0 0 1.5rem; }
+
+.card nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.card nav a, .card button {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.75rem 0.25rem;
+  border-radius: 0.35rem;
+}
+
+.card nav a:hover { color: white; }
+.back { color: var(--muted); }

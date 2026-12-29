@@ -1,0 +1,135 @@
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.3rem max(0.75rem, (100vw - 1500px) / 2);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  min-height: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.open span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--strong-border);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.open:hover, .dialog button {
+  background: var(--raised);
+}
+
+.dialog, .hint {
+  padding: min(1.25rem, 5vw);
+  background: var(--surface);
+  border: 1px solid var(--strong-border);
+  border-radius: 0.75rem;
+  color: var(--text);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 38%);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.hint {
+  z-index: 1;
+  width: min(19rem, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: min(0.65rem, 3vw) min(1rem, 4vw);
+  font-size: 0.9375rem;
+}
+
+.dialog {
+  margin: auto;
+  width: min(48rem, 100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  padding-top: 0;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--page) 75%, transparent);
+}
+
+.dialog header {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding-block: 1rem 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog h2, .dialog h3, .dialog section p {
+  margin: 0;
+}
+
+.dialog h2 { font-size: 1.35rem; }
+.dialog h3 { font-size: 1rem; color: var(--gold-text); }
+.dialog p { font-size: 0.9375rem; line-height: 1.6; }
+
+.dialog section {
+  padding-top: 0.75rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.dialog button, .search input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.65rem;
+  min-height: 2.75rem;
+}
+
+.dialog button:hover { border-color: var(--secondary); }
+
+.motion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  min-height: 2.75rem;
+}
+
+.motion input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  accent-color: var(--secondary);
+}
+
+.search {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.search input {
+  min-width: 0;
+  width: 100%;
+  background: var(--page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion { display: none; }
+}
+
+@media (max-height: 28rem), (max-width: 22rem) {
+  .dialog header { position: static; }
+}

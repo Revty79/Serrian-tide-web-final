@@ -1,0 +1,105 @@
+@font-face {
+  font-family: Evanescent;
+  src: url("/evanescent.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --page: #06080f;
+  --surface: #0a0f1e;
+  --primary: #8b5cf6;
+  --secondary: #f5ca73;
+  --text: #e2e8f0;
+  --muted: #9da9b7;
+  --gold-text: color-mix(in srgb, var(--secondary) 72%, white);
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --strong-border: color-mix(in srgb, var(--text) 22%, transparent);
+  --raised: color-mix(in srgb, var(--surface) 88%, var(--text));
+  --focus: color-mix(in srgb, var(--secondary) 88%, white);
+  --help-height: calc(2.75rem + 0.6rem + 1px);
+  background: var(--page);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  color: var(--text);
+  font: 1rem/1.5 Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clip only the artwork. The rotating corners must never widen the document. */
+.sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--page) 34%, transparent),
+      color-mix(in srgb, var(--page) 46%, transparent)
+    ),
+    url("/nebula.png") center / cover no-repeat,
+    linear-gradient(color-mix(in srgb, var(--surface) 72%, var(--primary)), var(--page));
+}
+
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 90vh, 1300px);
+  aspect-ratio: 1;
+  background: url("/alchemy.png") center / contain no-repeat;
+  opacity: 0.23;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky::before {
+    animation: turn 120s linear infinite;
+  }
+
+  body:has(#pause-art:checked) .sky::before {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes turn {
+  to { transform: rotate(1turn); }
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--gold-text);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--page);
+}
+
+::selection {
+  color: white;
+  background: #503991;
+}
