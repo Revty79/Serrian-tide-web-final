@@ -1,31 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
-
-const test = base.extend({
-  page: async ({ page, baseURL }, use) => {
-    const problems: string[] = [];
-    page.on("pageerror", (error) => problems.push(error.message));
-    page.on("console", (message) => {
-      if (message.type() === "error") problems.push(message.text());
-    });
-    page.on("response", (response) => {
-      if (response.status() >= 400) problems.push(response.status() + " " + response.url());
-    });
-    page.on("request", (request) => {
-      const url = new URL(request.url());
-      if (url.origin !== baseURL || request.method() !== "GET" || url.pathname.startsWith("/api/")) {
-        problems.push(request.method() + " " + url.pathname);
-      }
-    });
-    await use(page);
-    expect(problems).toEqual([]);
-  },
-});
-
-const sizes = [
-  [1920, 1080], [1600, 900], [1366, 768], [1280, 720],
-  [1024, 768], [768, 1024], [390, 844], [360, 800],
-];
+import { sizes, test } from "./browser";
 
 const entrance = (page: Page) => page.getByRole("link", { name: "Enter Your Imagination" });
 const help = (page: Page) => page.getByRole("button", { name: "Help with this page" });
@@ -35,6 +10,7 @@ async function loadHome(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole("heading", { name: "SERRIAN TIDE" })).toBeVisible();
   await expect(entrance(page)).toHaveAttribute("href", "/login");
+  await expect(entrance(page)).toHaveAttribute("data-interactive", "true");
 }
 
 for (const [width, height] of sizes) {
@@ -96,6 +72,10 @@ test("keyboard focus, searchable page help, Escape and the entrance hint", async
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Finding your way" });
   await expect(dialog.getByRole("button", { name: "Close help" })).toBeFocused();
+  for (const name of ["Login", "Create Account", "Recover"]) {
+    await page.keyboard.press("Tab");
+    await expect(dialog.getByRole("link", { name, exact: true })).toBeFocused();
+  }
   await page.keyboard.press("Tab");
   const search = dialog.getByRole("searchbox");
   await expect(search).toBeFocused();
@@ -110,19 +90,17 @@ test("keyboard focus, searchable page help, Escape and the entrance hint", async
   await page.keyboard.press("Tab");
   await expect(entrance(page)).toBeFocused();
   await expect(entrance(page)).toHaveCSS("outline-style", "solid");
-  await expect(entrance(page)).toHaveAccessibleDescription(/temporarily unavailable/);
+  await expect(entrance(page)).toHaveAccessibleDescription(/account creation/);
   await expect(page.getByRole("tooltip")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tooltip")).toBeHidden();
   await expect(entrance(page)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/login");
-  await expect(page.getByRole("heading", { name: "Enter the Realms" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Login", selected: true })).toBeVisible();
   await help(page).focus();
-  for (const name of ["Serrian Tide home", "Forgot your password?", "Create Account", "Return to the beginning"]) {
-    await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name })).toBeFocused();
-  }
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("link", { name: "Back to Home" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/");
 });
@@ -156,7 +134,7 @@ test("large text on a narrow screen keeps the entire hint clear of its link", as
 test.describe("touch access", () => {
   test.use({ hasTouch: true, viewport: { width: 360, height: 800 } });
 
-  test("help and all account destinations work without hover or credentials", async ({ page }) => {
+  test("help and all account destinations work on touch", async ({ page }) => {
     await loadHome(page);
     await help(page).tap();
     const dialog = page.getByRole("dialog");
@@ -164,17 +142,15 @@ test.describe("touch access", () => {
     await expect(dialog).toContainText("temporarily unavailable");
     await dialog.getByRole("button", { name: "Close help" }).tap();
     await entrance(page).tap();
-    for (const [path, link] of [
-      ["/login", "Create Account"], ["/register", "Already have an account? Sign in"],
-      ["/login", "Forgot your password?"], ["/forgot-password", "Return to sign in"],
-      ["/login", "Return to the beginning"],
-    ]) {
-      await expect(page).toHaveURL(path);
-      await expect(page.getByRole("main")).toContainText("temporarily unavailable");
-      await expect(page.locator("main input, main form")).toHaveCount(0);
-      await expect(page.getByRole("link", { name: link })).toBeInViewport({ ratio: 1 });
-      await page.getByRole("link", { name: link }).tap();
-    }
+    await expect(page).toHaveURL("/login");
+    await page.getByRole("button", { name: "About Remember Me" }).tap();
+    await expect(page.getByRole("tooltip")).toContainText("private device");
+    await page.getByRole("button", { name: "Forgot password?" }).tap();
+    await expect(page).toHaveURL("/login?tab=recover");
+    await page.getByRole("button", { name: "Return to Login" }).tap();
+    await page.getByRole("tab", { name: "Create Account" }).tap();
+    await expect(page).toHaveURL("/login?tab=create");
+    await page.getByRole("link", { name: "Back to Home" }).tap();
     await expect(page).toHaveURL("/");
   });
 });
@@ -198,7 +174,7 @@ test("the 120-second circle can be paused and respects reduced motion", async ({
   await expect.poll(animation).toEqual(["0s", "running"]);
 });
 
-test("home, open guidance and account notices pass automated accessibility checks", async ({ page }) => {
+test("home, open guidance and account forms pass automated accessibility checks", async ({ page }) => {
   await loadHome(page);
   const audit = async () => {
     const result = await new AxeBuilder({ page }).analyze();
@@ -208,8 +184,9 @@ test("home, open guidance and account notices pass automated accessibility check
   await help(page).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await audit();
-  for (const path of ["/login", "/register", "/forgot-password"]) {
+  for (const path of ["/login", "/login?tab=create", "/login?tab=recover"]) {
     await page.goto(path);
+    await expect(page.getByRole("tabpanel")).toBeVisible();
     await audit();
   }
 });

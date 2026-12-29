@@ -10,6 +10,10 @@ The owner selects each pass and its scope. These groups record status and requir
 - Isolated local PostgreSQL configuration and a read-only identity check. No schema or database integration.
 - [Verification record](pass-reports/pass-1.md) and matched screen captures for owner review.
 
+## Completed in Pass 2
+
+The owner approved the landing page and unified account interface. See [Pass 2](pass-reports/pass-2.md) for the preview boundary. Pass 3 authorizes functional authentication and a minimal protected welcome page only. Pause there for owner testing and dashboard planning.
+
 ## Approved continuing requirements
 
 - Preserve production accounts, ownership, credentials where compatible, retained information and associated assets. Follow [data migration requirements](data-migration-requirements.md).
@@ -19,11 +23,10 @@ The owner selects each pass and its scope. These groups record status and requir
 
 ## Unresolved owner decisions
 
-- Visual acceptance of the landing page, including the darker button and revised guidance.
-- Scope and order of future passes, including when to design storage and authentication.
+- Dashboard design, roles and scope of later passes.
 - Long-term theme management, account migration and cutover strategy, and which retained records and assets need special handling.
 - Independent remote repository, publication, deployment and operational arrangements.
 
 ## Deferred functionality
 
-Authentication, registration, recovery services, database design, migrations and imports, dashboards, Characters, campaigns, Worlds, Atlas, Convergence, Tabletop, combat, administration, store, payments, full Help Center, tours, persistent preferences and release work are deferred. Pass 2 has not begun.
+Account imports, the actual dashboard, Characters, campaigns, Worlds, Atlas, Convergence, Tabletop, combat, administration, store, payments, full Help Center, tours, persistent preferences and release work are deferred.

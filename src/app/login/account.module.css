@@ -1,0 +1,272 @@
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 28rem);
+  place-content: center;
+  padding: clamp(1rem, 3vh, 3rem) min(1.5rem, 4vw);
+  overflow-wrap: anywhere;
+}
+
+.card {
+  --edge: color-mix(in srgb, var(--text) 18%, transparent);
+  --soft: color-mix(in srgb, var(--text) 54%, var(--muted));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 2rem 2.5rem;
+  text-align: center;
+}
+
+/* Keep the backdrop on a sibling layer so fixed hints follow the viewport. */
+.card::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--page) 48%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 25%);
+}
+
+.heading h1, .card p, .card h2 {
+  margin: 0;
+}
+
+.heading h1 {
+  font-size: min(3rem, 16vw);
+  line-height: 1;
+  font-weight: 400;
+}
+
+.heading a {
+  text-decoration: none;
+  border-radius: 0.4rem;
+}
+
+.heading p {
+  margin: 0.9rem 0 1.35rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+}
+
+.tabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 0.4rem 0.1rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.tabs button:hover { background: var(--raised); }
+
+.tabs button[aria-selected="true"] {
+  color: var(--surface);
+  background: var(--secondary);
+  box-shadow: 0 0.25rem 1.25rem rgb(245 202 115 / 20%);
+}
+
+.tabs button:focus-visible { outline-offset: 1px; }
+
+.card .preview {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.fields > p, .secondary, .progress {
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+.field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--soft);
+  margin-bottom: 0.4rem;
+}
+
+.control {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--edge);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--page) 48%, transparent);
+}
+
+.control:has([aria-invalid="true"]) { border-color: #ffb2b6; }
+
+.control:focus-within {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 2px rgb(245 202 115 / 30%);
+}
+
+.control input, .control button, .link, .remember button {
+  border: 0;
+  background: transparent;
+  border-radius: 0.65rem;
+  min-height: 2.75rem;
+}
+
+.control input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  scroll-margin-block: 5rem;
+}
+
+.control input::placeholder { color: var(--muted); }
+.control input:focus { outline: none; box-shadow: none; }
+
+.control button {
+  flex: 0 0 4.75rem;
+  min-width: max-content;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.control button:hover, .link:hover { color: white; }
+.control button:focus-visible { outline-offset: -4px; }
+
+.note, .options, .link {
+  font-size: 0.875rem;
+}
+
+.note {
+  color: var(--soft);
+  line-height: 1.4;
+}
+
+.note:not(:empty), .progress:not(:empty) { margin-top: 0.375rem; }
+.card .error { display: block; color: #ffb2b6; }
+.pass { color: #8fe5bc; }
+
+.options, .remember, .remember label, .remember button {
+  display: flex;
+  align-items: center;
+}
+
+.options {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-block: -0.25rem;
+}
+
+.remember label {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--secondary);
+  flex: none;
+}
+
+.remember button {
+  justify-content: center;
+  min-width: 2.75rem;
+  color: var(--gold-text);
+}
+
+.remember button span {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.link {
+  padding: 0;
+  color: var(--gold-text);
+  text-underline-offset: 0.2em;
+}
+
+.link:hover { text-decoration: underline; }
+form > .link { margin-top: 0.75rem; }
+
+.submit {
+  scroll-margin-block: 2rem;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+  border-radius: 100rem;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+  color: var(--gold-text);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 25%);
+}
+
+.submit:hover:enabled {
+  border-color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 18%, transparent);
+}
+
+.fields:disabled :is(button, input) { cursor: wait; }
+.submit:disabled { background: var(--raised); }
+.outcome { display: grid; gap: 0.75rem; }
+.outcome h2 { font-size: 1.25rem; color: var(--gold-text); }
+.outcome p { margin: 0.6rem 0; }
+
+@media (max-width: 30rem) {
+  .card { padding: 1.5rem min(1.25rem, 5vw); }
+  .heading h1 { font-size: min(2.25rem, 16vw); }
+  .tabs button { font-size: 0.875rem; }
+  .control input { padding-inline: 0.75rem; }
+}
+
+@media (max-height: 57rem) {
+  .card { padding-block: 1.25rem; }
+  .heading p { margin-block: 0.65rem 1rem; }
+  .fields { gap: 0.75rem; }
+  .control input { padding-block: 0.625rem; }
+  .card .preview { margin-block: 0.5rem 1rem; }
+  .main:has(input[name="username"]) { padding-block: 0.75rem; }
+  .card:has(input[name="username"]) { padding-block: 1rem; }
+  .fields:has(input[name="username"]) { gap: 0.625rem; }
+  .fields:has(input[name="username"]) label { margin-bottom: 0.25rem; }
+}
+
+@media (forced-colors: active) {
+  .card::before { background: Canvas; }
+  .tabs button[aria-selected="true"] { border: 2px solid Highlight; }
+  .control:focus-within { outline: 2px solid Highlight; }
+}

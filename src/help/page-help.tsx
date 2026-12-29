@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { guideFor, type Guide } from "./guides";
 import styles from "./help.module.css";
@@ -13,6 +14,7 @@ export function PageHelp() {
 
   return (
     <aside className={styles.bar} aria-label="Page guidance">
+      {pathname === "/login" && <Link href="/" className={styles.back} tabIndex={0}>← Back to Home</Link>}
       <button
         type="button"
         className={styles.open}
@@ -48,6 +50,13 @@ export function PageHelp() {
           />
           Pause background animation
         </label>
+        {guide.links && (
+          <nav className={styles.shortcuts} aria-label="Account shortcuts">
+            {guide.links.map(({ label, href }) => (
+              <Link key={href} href={href} tabIndex={0} onClick={() => dialog.current?.close()}>{label}</Link>
+            ))}
+          </nav>
+        )}
         <Topics guide={guide} />
       </dialog>
     </aside>

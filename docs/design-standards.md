@@ -16,6 +16,10 @@ Follow the approved visual reference for each authorized section. Inspect its ac
 
 The entry label must stay readable over moving and bright artwork. Keep the darker glass correction, visible keyboard ring, high-contrast text fallback, and motion controls unless the owner approves a tested alternative. Preserve the visual center while allowing vertical scrolling when enlarged text needs it.
 
+## Account access
+
+Retain the Classic glass panel, linked Evanescent title, Begin your journey, gold active tab and Login, Create Account, Recover order. Keep Back to Home in the help bar. Use the full page scroll on short screens. Reserve at least 4.75rem and the unbroken label width for Show and Hide in every password field. Keep input space independent of the action and check both states.
+
 ## Interaction
 
 - Make the main action and return path predictable. Use links for navigation, buttons for actions and explicit notices for unavailable destinations. Never imply a save, sign-in or account change happened when it did not.

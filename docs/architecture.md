@@ -8,7 +8,7 @@ The new site is an independent Next.js App Router application. React server comp
 | --- | --- |
 | `src/app/layout.tsx`, `globals.css` | Document language and metadata, local font preload, palette, sky, focus, motion and the shared Help bar |
 | `src/app/page.tsx`, `page.module.css` | The landing composition and single account entry link |
-| `src/app/login`, `register`, `forgot-password` | Directly addressable temporary notices with return links |
+| `src/app/login`, `register`, `forgot-password` | Unified account panel, tab URLs and compatibility redirects |
 | `src/app/not-found.tsx`, `error.tsx` | Unknown address recovery and retry for unexpected route failures, without displaying internal exceptions |
 | `src/components` | Shared wordmark and notice card |
 | `src/help` | Guide content, native dialog, topic filter and reusable hints |
@@ -23,6 +23,10 @@ The prototype's full Tailwind configuration and application dependencies would i
 Use the committed npm lockfile. The launcher binds only to loopback. It checks this workspace's Next dev lock for a live PID and occupied port before starting another dev process. For a busy preferred port, Next gets port zero and the OS selects a free port. The URL printed at startup is authoritative. Verify lock detection and fallback when upgrading Next.js. Tests have a separate fixed origin and refuse to reuse another server.
 
 Keep server secrets in the ignored local environment. Pass 1 has no public environment variables, database module, authenticated routes or API endpoints. The separately verified local database configuration is reserved for later authorized work. No application or test connects to it. Do not copy private settings into a clean checkout.
+
+## Account interface
+
+`AccountPanel` owns history and ordinary drafts. Keyed forms own password inputs, validation and pending status. `Field` and `Remember` supply labels, descriptions and independent visibility controls. Pass 2 uses a local-only `submitAccount` contract. Authentication will require server validation, a transport for confirmation, real session cookies and verified recovery links. No form can submit before hydration.
 
 ## Help contract
 

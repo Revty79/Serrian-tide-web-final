@@ -1,16 +1,26 @@
 import Link from "next/link";
-import { Notice } from "@/components/notice";
+import { Suspense } from "react";
+import { Wordmark } from "@/components/wordmark";
+import { AccountPanel } from "./account-panel";
+import styles from "./account.module.css";
 
-export const metadata = { title: "Sign in" };
+export const metadata = { title: "Account access" };
 
-export default function LoginNotice() {
+export default function AccountAccess() {
   return (
-    <Notice
-      title="Enter the Realms"
-      message="Sign-in is temporarily unavailable on this version of Serrian Tide. Your existing account is unchanged."
-    >
-      <Link href="/forgot-password" tabIndex={0}>Forgot your password?</Link>
-      <div>New to Serrian Tide? <Link href="/register" tabIndex={0}>Create Account</Link></div>
-    </Notice>
+    <main className={styles.main}>
+      <section className={styles.card} aria-label="Account access">
+        <header className={styles.heading}>
+          <h1>
+            <Link href="/" tabIndex={0} aria-label="Serrian Tide home"><Wordmark /></Link>
+          </h1>
+          <p>Begin your journey</p>
+        </header>
+        <Suspense fallback={<p role="status">Loading account options…</p>}>
+          <AccountPanel />
+        </Suspense>
+        <noscript>Enable JavaScript to use the account forms.</noscript>
+      </section>
+    </main>
   );
 }

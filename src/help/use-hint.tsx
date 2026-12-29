@@ -2,13 +2,13 @@
 
 import {
   autoUpdate, flip, hide, offset, safePolygon, shift, useDismiss,
-  useFloating, useFocus, useHover, useInteractions,
+  useClick, useFloating, useFocus, useHover, useInteractions,
 } from "@floating-ui/react";
 import { useId, useState } from "react";
 import styles from "./help.module.css";
 
 /** Pair with visible guidance for touch and for controls that cannot receive focus. */
-export function useHint(text: string) {
+export function useHint(text: string, { clickable = false, gap = 10 } = {}) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const { refs: { setReference, setFloating }, floatingStyles, middlewareData, context } = useFloating({
@@ -17,7 +17,7 @@ export function useHint(text: string) {
     placement: "bottom",
     strategy: "fixed",
     middleware: [
-      offset(10),
+      offset(gap),
       flip({ padding: 12 }),
       shift({ padding: 12, crossAxis: true }),
       hide(),
@@ -27,6 +27,7 @@ export function useHint(text: string) {
   const { getReferenceProps, getFloatingProps } = useInteractions([
     useHover(context, { mouseOnly: true, delay: { open: 350 }, handleClose: safePolygon() }),
     useFocus(context),
+    useClick(context, { enabled: clickable }),
     useDismiss(context),
   ]);
 

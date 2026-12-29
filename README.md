@@ -1,6 +1,6 @@
 # Serrian Tide
 
-This is the independent website rebuild in `D:\Serrian-tide-web-final`. Pass 1 covers the public landing page, contextual help and temporary account notices. The original website remains separate.
+This is the independent website rebuild in `D:\Serrian-tide-web-final`. Pass 2 unifies the three account forms. The original website remains separate.
 
 ## Open the rebuild
 
@@ -15,7 +15,7 @@ Open the **Local** URL in the terminal. The default is [127.0.0.1 on port 3100](
 
 On a fresh checkout run `npm ci` before starting. Stop this project's running servers before reinstalling packages because Windows can lock native compiler files. To prefer another port for the current PowerShell session, set `$env:PORT = '3200'` before launching. Run `Remove-Item Env:PORT` to return to the defaults.
 
-**Enter Your Imagination** opens the sign-in notice. Registration and password recovery are one step further. No credentials are collected. **Help with this page** explains the options, searches this page's topics and lets you pause the moving background.
+**Enter Your Imagination** opens Login. Use the Create Account and Recover tabs or go straight there from landing Help. Use sample details only. Development simulates outcomes and the production build declines submissions. **Help with this page** explains the options, searches this page's topics and lets you pause the moving background.
 
 ## Check the project
 
@@ -36,6 +36,7 @@ For another workstation use the placeholder in `.env.example` and supply private
 
 ## Project records
 
+- [Pass 2 report](docs/pass-reports/pass-2.md) and [account comparison](artifacts/pass-2/comparison.html)
 - [Pass 1 report](docs/pass-reports/pass-1.md) and [local visual comparison](artifacts/pass-1/comparison.html) on the review machine
 - [Architecture](docs/architecture.md) and [design standards](docs/design-standards.md)
 - [Roadmap and open decisions](docs/rebuild-roadmap.md)

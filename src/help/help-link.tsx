@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { useHint } from "./use-hint";
 
 type HelpLinkProps = {
@@ -11,12 +11,15 @@ type HelpLinkProps = {
   className?: string;
 };
 
+const subscribe = () => () => {};
+
 export function HelpLink({ href, hint, children, className }: HelpLinkProps) {
   const { triggerProps, description } = useHint(hint);
+  const interactive = useSyncExternalStore(subscribe, () => true, () => false);
 
   return (
     <>
-      <Link href={href} tabIndex={0} className={className} {...triggerProps}>
+      <Link href={href} tabIndex={0} className={className} data-interactive={interactive} {...triggerProps}>
         {children}
       </Link>
       {description}
