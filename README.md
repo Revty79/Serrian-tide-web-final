@@ -35,6 +35,10 @@ Hover over a card or press Tab to see its action. Select a closed card to see it
 
 The [Phase 1 report](docs/pass-reports/phase-1.md) links to local review screenshots. [Pass 4A](docs/pass-reports/pass-4a.md) records the approved design.
 
+## Practice account migration
+
+[Migration Center](docs/migration-owner.md) is reserved for the Website Owner. The operator can start a private synthetic lab with `npm run transfer -- center`. For fully automated review run `npm run test:transfer`, `npm run transfer -- verify` and `npm run transfer -- test-center`. These use disposable databases and the installed reference checkout for synthetic sign-up. No real import is enabled.
+
 ## Install and verify
 
 Use Node.js 24 and npm. Stop this project's servers before a fresh `npm ci` on Windows to avoid locked compiler files. Follow [environment configuration](docs/environment.md) for a new checkout. This workstation already has the private settings and migration.
@@ -70,6 +74,7 @@ The authentication, dashboard and restart suites create disposable accounts and 
 
 ## Project records
 
+- [Phase 1-M](docs/pass-reports/phase-1m.md), [engine contracts](docs/migration.md), [owner guide](docs/migration-owner.md) and [migration register](docs/migration-register.md)
 - [Phase 1 implementation and verification](docs/pass-reports/phase-1.md) and [account, authority and hosting contracts](docs/accounts-and-authority.md)
 - [Pass 4A final dashboard](docs/pass-reports/pass-4a.md), [Pass 4 comparison history](docs/pass-reports/pass-4.md) and [contextual guidance](docs/contextual-guidance.md)
 - [Pass 3 report and screenshots](docs/pass-reports/pass-3.md)

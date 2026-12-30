@@ -49,3 +49,7 @@ The private local configuration targets only `serrian_tide_dev_rebuild` under `s
 5. Compare source and target counts, crosswalk coverage, uniqueness, orphan queries, owner count, effective capacity and access, sampled sign-ins, denials, private visibility, asset availability and rollback evidence. Record the operator, input versions, redacted exceptions, decisions and owner acceptance. Keep ambiguous records quarantined for reconciliation. Future content tables and a verified billing source are still absent.
 
 This is a plan only. No existing website data was imported and no source credentials were accessed for this phase.
+
+## Selective transfer
+
+The [account engine](migration.md) and [Owner guide](migration-owner.md) supersede the tentative full restoration approach for account migration. The typed source register pins the newer original release. Use an independently approved, encrypted account and reference pair. Keep disaster recovery separate. See [synthetic results](pass-reports/phase-1m.md) for outcomes and boundaries.

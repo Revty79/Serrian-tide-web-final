@@ -30,6 +30,10 @@ The owner selected Layout B as the permanent dashboard. [Pass 4A](pass-reports/p
 
 [Phase 1](pass-reports/phase-1.md) introduces account settings, staff tools, four membership definitions, permission checks, recurring hosting, pooled storage, dedicated World entitlements, audit history and account-backed guidance. See [integration contracts](accounts-and-authority.md). Stop for review. A separate existing-user rehearsal and Phase 2 both need explicit authorization.
 
+## Phase 1-M · Account rehearsal
+
+The [Migration Center](migration-owner.md) is Owner-only. The [synthetic rehearsal](pass-reports/phase-1m.md) uses a selective encrypted package and a controlled reference source. Real-data rehearsal and live source activation require separate decisions.
+
 ## Approved continuing requirements
 
 - Preserve production accounts, ownership, credentials where compatible, retained information and associated assets. Follow [data migration requirements](data-migration-requirements.md).
