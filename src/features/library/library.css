@@ -22,3 +22,11 @@
 .author :where(.mechanics-editor,.spell-builder) :where(div,p,section,label,article){min-width:0;max-width:100%}
 .author .filters:empty{display:none}
 @media(max-width:700px){.author :where(.spell-builder section,.mechanics-rule,.tile){padding:.7rem}.author .author-fields{grid-template-columns:minmax(0,1fr)}}
+.author .derived-ability-editor__content,.author .derived-ability-card,.author .derived-ability-form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+.author .derived-ability-form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.author .derived-ability-field.is-wide{grid-column:1/-1}
+.author .derived-ability-card{border:1px solid var(--line);padding:1rem;border-radius:1rem}
+.author .derived-ability-card header{background:none;position:static;border:none}
+.author .derived-ability-card :where(div,article,fieldset){min-width:0}
+.author .derived-ability-card button{margin:.25rem}
+.author [style*="grid-area"] .sprite{background:transparent}

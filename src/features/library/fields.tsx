@@ -2,7 +2,8 @@
 import {useCallback,useEffect,useRef,useState,type ReactNode} from "react";
 import {Tip} from "../members/workspace";
 import {ancestry,defaults,keyOf,names,pin,rows,str,titleOf,visible,type Data,type Entry,type Field,type Kind} from "./model";
-import {frameworks} from "./definitions";
+import {DerivedAbilityConstructor} from "@/app/heavens/derived-abilities/derived-ability-constructor";
+import {ability,skillOptions,frameworks} from "./definitions";
 import {MechanicsEditor} from "../special-abilities/mechanics-editor";
 import {SPECIAL_ABILITY_MECHANICS_EXTENSION as family} from "../special-abilities/models";
 import {SpellConstructionEditor} from "@/app/heavens/skills/spell-construction-editor";
@@ -51,6 +52,17 @@ export function Fields({fields,d,change,ctx}:{fields:Field[];d:Data;change:(data
     const v=str(d,f.key),set=(value:string|Data[])=>change({...d,[f.key]:value});
     const custom=ctx.render?.(f,d,set);
     if(custom)return <div key={f.key} className="wide">{custom}</div>;
+    if(f.key==="ability"&&!f.type){
+      const options=ctx.entries.filter(e=>e.id!==ctx.id&&e.use&&!e.archived);
+      const doc=ability(d);
+      return <div className="wide stack" key={f.key}>
+        <DerivedAbilityConstructor draft={{...doc,id:ctx.id,core:{...doc.core,name:ctx.name??""}}} onChange={next=>set(JSON.stringify(next))}
+          references={{skills:skillOptions(options),abilities:options.filter(e=>e.kind==="derived-abilities").map(e=>({id:e.id,name:titleOf(e)}))}}/>
+        <div className="row">{(["skills","derived-abilities"] as const).map(k=><button key={k} onClick={()=>ctx.create?.(k,item=>{
+          set(JSON.stringify({...doc,requirements:[...doc.requirements,{requirementScope:"acquisition",groupNumber:0,requirementType:k==="skills"?"skill":"derived-ability",skillId:k==="skills"?item.id:null,requiredDerivedAbilityId:k==="skills"?null:item.id,operator:k==="skills"?"gte":"possessed",attributeKey:null,requiredValue:k==="skills"?1:null,sortOrder:doc.requirements.length,notes:""}]}));
+        })}>Create prerequisite {names[k]}</button>)}</div></div>;
+    }
+    if(fields.some(x=>x.key==="ability"&&!x.type))return null;
     if(f.key==="mechanics"||f.key==="spell")return <Construction key={f.key} f={f} d={d} set={set} ctx={ctx}/>;
     if(f.type==="many"){
       const children=rows(d,f.key);
@@ -87,7 +99,7 @@ export function Readout({d,fields,entries}:{d:Data;fields:Field[];entries:Entry[
   return <div className="readout">{fields.map(f=>{
     const v=str(d,f.key);
     if(f.type==="many")return rows(d,f.key).map((child,i)=><div className="tile" key={f.key+i}><strong>{f.label} {i+1}</strong><Readout d={child} fields={f.fields!} entries={entries}/></div>);
-    if(!v)return null;
+    if(!v||f.key==="ability"&&!f.type)return null;
     const ref=entries.find(x=>x.id===pin(v).id);
     return <p key={f.key}><strong>{f.label}</strong> · {f.type==="link"?(ref?.name??"Restricted")+" #"+v+(ref?.archived?" · archived":""):f.key==="mechanics"||f.key==="spell"?"Attached":v}</p>;
   })}</div>;

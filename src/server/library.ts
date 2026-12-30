@@ -54,18 +54,18 @@ async function checkLinks(tx:PoolClient,actor:Actor,data:Data,kind:Kind,before?:
     if(field.type==="link")links.push({path,value,kinds:field.kinds!});
   });}catch(e){throw new Refusal((e as Error).message);}
   const previous=before?(await tx.query("SELECT field,target||'@'||version AS value FROM library_link WHERE record=$1 AND rev=$2",[before.id,before.rev])).rows:[];
-  if(data.mechanics||data.spell){
+  if(data.mechanics||data.spell||data.ability){
     const entries=await catalog(tx,actor);
     for(const [i,ref] of embedded(data).entries()){
-      const current=entries.find(e=>e.id===ref.id&&e.kind===ref.kind);
+      const current=entries.find(e=>e.id===ref.id&&(e.kind===ref.kind||ref.kind==="equipment"&&e.kind==="inventory"));
       requireThat(current&&(!ref.tradition||frameworks(entries,ref.tradition).some(x=>x.id===ref.id)),"Check the mechanics and framework references.");
-      links.push({path:"construction."+i,value:current.id+"@"+current.rev,kinds:[ref.kind]});
+      links.push({path:"construction."+i,value:current.id+"@"+current.rev,kinds:[current.kind]});
     }
   }
   for(const {value,path,kinds:allowed} of links){
     const p=pin(value);
     const parts=path.split(".");
-    const parent=parts.slice(0,-1).reduce((obj,key)=>Reflect.get(obj,key),data);
+    const parent=parts.slice(0,-1).reduce<Data>((obj,key)=>Reflect.get(obj,key) as unknown as Data,data);
     requireThat(p.id!==before?.id,"A definition cannot link to itself.");
     const retained=previous.some(l=>l.field===path&&l.value===value);
     if(retained&&parts.at(-1)!=="art"&&parts.at(-1)!=="skill")continue;
@@ -132,7 +132,7 @@ async function mutate(tx:PoolClient,actor:Actor,b:RequestBody){
   const name=state?before!.name:b.name.trim();
   requireThat(name.length&&name.length<=200,"Enter a name of up to 200 characters.");
   const body=state?before!.body:b.body;
-  if(!state)try{normalize(kind,body);}catch(e){throw new Refusal((e as Error).message);}
+  if(!state)try{normalize(kind,body,name,before?.id);}catch(e){throw new Refusal((e as Error).message);}
   const links=await checkLinks(tx,actor,body,kind,before,official);
   const rev=(before?.rev??0)+1;
   const id:number=before?.id??(await tx.query("INSERT INTO library_record(kind,owner,official) VALUES($1,$2,$3) RETURNING id",[kind,actor.id,official])).rows[0].id;

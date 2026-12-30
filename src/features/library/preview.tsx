@@ -1,4 +1,7 @@
 "use client";
+import {useState} from "react";
+import {ability} from "./definitions";
+import {evaluateDerivedAbilityRequirementScope as evaluate} from "../derived-abilities/qualification";
 import {calculateSpell} from "../spell-construction/engine/calculateSpell";
 import {statistics,effective} from "./beings";
 import {guidance} from "../creatures/guidance";
@@ -6,6 +9,7 @@ import {Sprite} from "./fields";
 import {rows,pin,type Data,type Entry,type Kind,str} from "./model";
 
 export function Preview({kind,d,entries}:{kind:Kind;d:Data;entries:Entry[]}){
+  if(kind==="derived-abilities")return <Qualification d={d} entries={entries}/>;
   if(kind==="skills"){
     const calc=d.spell?calculateSpell(JSON.parse(str(d,"spell"))):null;
     return <section className="panel stack"><h3>Skill preview</h3><p>{!d.primary&&!d.secondary?"Special Ability · N/A":str(d,"classification")+" · Tier "+(d.tier||"N/A")} · {entries.filter(e=>e.kind==="skills").length} visible skills</p>
@@ -24,9 +28,36 @@ export function Preview({kind,d,entries}:{kind:Kind;d:Data;entries:Entry[]}){
         <small>Offense {cr.offenseRating} · Defense {cr.defenseRating} · Mobility +{cr.mobilityBonus} · Special +{cr.specialImpact} · Adjustment {cr.adjustment}</small>
         <p>{hp.statistics.attributes.map(a=>a.attributeKey+" "+a.effectiveValue).join(" · ")} {hp.pools.map(p=>p.canonicalId+" "+p.maximumHp+" HP").join(" · ")}</p>
         {guide&&<small>CR {guide.challengeRating} guidance · attack {guide.attackTargetGuidance} · damage {guide.damageGuidance} · initiative {guide.initiativeGuidance} · soak {guide.soakGuidance}</small>}
-      </>:<p>{rows(form,"caps").map(c=>c.attribute+" ≤ "+c.max).join(" · ")} · Base magic {form.baseMagic||"unspecified"}</p>}
+      </>:<p>{rows(form,"caps").map(c=>c.attribute+" ≤ "+c.max).join(" · ")} · Base magic {str(form,"baseMagic")||"unspecified"}</p>}
       <p>{hp.statistics.movement.map(m=>m.movementMode+" "+m.effectiveValue).join(" · ")} · {rows(form,"skills").length} skill links · {rows(form,"attacks").length} attacks</p>
     </div>;
   })}</section>;
   return null;
+}
+
+function Qualification({d,entries}:{d:Data;entries:Entry[]}){
+  const [facts,change]=useState<Record<string,string>>({});
+  const doc=ability(d);
+  const context={attributes:factsToNumbers(),skillPoints:new Map<number,number>(),possessedDerivedAbilityIds:new Set<number>()};
+  function factsToNumbers(){return Object.fromEntries(Object.entries(facts).filter(([k,v])=>v&&!k.includes("#")).map(([k,v])=>[k,Number(v)]));}
+  const inputs=new Map<string,string>();
+  for(const r of doc.requirements){
+    if(r.attributeKey)inputs.set(r.attributeKey,r.attributeKey);
+    const id=r.skillId||r.requiredDerivedAbilityId;
+    if(id){
+      const key="#"+id;
+      inputs.set(key,(entries.find(e=>e.id===id)?.name??"Restricted")+" "+key+(r.skillId?" points":" possessed"));
+      if(r.skillId&&facts[key])context.skillPoints.set(id,+facts[key]);
+      if(r.requiredDerivedAbilityId&&facts[key])context.possessedDerivedAbilityIds.add(id);
+    }
+  }
+  return <div className="panel stack"><h3>Qualification preview</h3><p>{doc.core.description} {doc.core.mechanicalEffect}</p>
+    <small>Test example scores here. These values are never saved or granted. Manual conditions still require a ruling.</small>
+    <div className="filters">{Array.from(inputs).map(([k,label])=><label key={k}>{label}{label.endsWith(" possessed")?
+      <input type="checkbox" checked={!!facts[k]} onChange={e=>change({...facts,[k]:e.target.checked?"1":""})}/>:
+      <input type="number" value={facts[k]??""} onChange={e=>change({...facts,[k]:e.target.value})}/>}</label>)}</div>
+    <strong>Acquisition · {evaluate(doc.requirements,"acquisition",context)} / Live · {evaluate(doc.requirements,"live",context)}</strong>
+    <p>{doc.requirements.length} requirements · {doc.costs.length} costs · {doc.useLimits.length} limits · {doc.effects.length} effects</p>
+    {doc.costs.map((cost,i)=><small key={i}>{cost.amount} {cost.costType}</small>)}
+  </div>;
 }

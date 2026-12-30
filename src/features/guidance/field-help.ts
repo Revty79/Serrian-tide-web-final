@@ -1,0 +1,20 @@
+const derived: Record<string, string> = {
+  "Requirement Type": "Choose what must be true to acquire or retain the Ability, such as an Attribute, Skill, possession or manual requirement.",
+  Attribute: "Select the Attribute tested by this requirement, then choose the comparison and required value.",
+  Operator: "Choose how to compare the actual value with the authored requirement, for example Greater than or equal to.",
+  Value: "Enter the threshold for the selected requirement. Its meaning comes from Requirement Type and Operator.",
+  Skill: "Choose the Skill this Ability requires from the library. The game checks points bought in that exact Skill; another Skill with a similar name does not count.",
+  "Required Skill #": "Enter required purchased points in the selected Skill. This checks stored points, not calculated Rank.",
+  "Derived Ability": "Choose another existing Derived Ability required by this entry. This creates a reference rather than a copy.",
+  Possession: "State whether the referenced requirement must be possessed or absent, according to the written rule.",
+  "Requirement Text": "Explain the prerequisite in plain language. For a manual requirement, the G.O.D. must determine whether it is satisfied.",
+  "Condition Type": "Choose the kind of fact checked when using the Ability. Supported events, equipment and states can be checked; a manual condition needs a ruling.",
+  "Manual Condition": "Describe exactly what the G.O.D. must decide before use, such as only while standing in moonlight.",
+  "Cost Type": "Choose the resource spent when the Ability is committed. Add separate rows for each resource required by the rule.",
+  Amount: "Enter the amount spent for this cost. The selected Cost Type determines the resource and unit.",
+  "Refresh Event Key": "Enter an exact event identifier or explain a manual reset in Recharge Notes.",
+  "Acquisition Type": "Choose the existing method for gaining this Ability. Review its requirements separately; selecting a type does not grant it to Characters.",
+  "Activation Type": "Passive effects apply while their conditions are met. Activated actions are chosen deliberately. Triggered and Reaction abilities require an appropriate event or response window and a choice by the person using it.",
+  "Rules Text": "Keep the full tabletop rule here. Supported automatic results are authored separately as Mechanical Effects; this text is the explanation.",
+};
+export const fieldHelp=(scope:string,label:string)=>scope==="derived"?derived[label]:undefined;

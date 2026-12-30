@@ -15,7 +15,7 @@ const modes=many("movement","Movement mode",required(field("mode","Movement mode
 const impact=choice("impact","CR impact",Object.keys(CREATURE_CR_IMPACT_POINTS),"None");
 export const effects=many("effects","Effect",field("type","Effect type"),field("target","Target"),field("amount","Amount"),field("duration","Duration"),field("damageType","Damage type"),link("ability","Derived ability",["derived-abilities"]),notes);
 const attacks=many("attacks","Attack",named,choice("mode","Mode",["melee","ranged","hybrid","aoe"]),link("skill","Attack skill",["skills"]),decimal("percentage","Attack percentage"),field("damage","Damage"),field("damageType","Damage type"),decimal("initiative","Initiative cost"),field("range","Range / reach"),field("anatomy","Required anatomy"),field("requirements","Requirements"),field("recharge","Uses / recharge"),note("special","Special effect"),effects,notes);
-export const locations=NATURAL_PROTECTION_LOCATIONS.map(x=>x.name);
+export const locations:string[]=NATURAL_PROTECTION_LOCATIONS.map(x=>x.name);
 export const coverage=many("locations","Location",required(choice("location","Location",locations)));
 const protection=many("protection","Natural protection",named,required(decimal("soak","Natural soak",0)),choice("coverage","Coverage",["All","Locations"],"All"),coverage);
 const cap=many("caps","Attribute cap",required(field("attribute","Attribute")),required(decimal("max","Maximum")));

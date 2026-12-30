@@ -1,3 +1,5 @@
+import {normalizeDerivedAbilityAuthoringDraft,createDefaultDerivedAbilityDraft,type DerivedAbilityAuthoringDraft} from "../derived-abilities/derived-ability-authoring.ts";
+export const ability=(d:Data):DerivedAbilityAuthoringDraft=>d.ability?JSON.parse(str(d,"ability")):createDefaultDerivedAbilityDraft();
 import {beings,validateBody} from "./beings.ts";
 import {choice,field,group,link,many,note,num,pin,rows,str,type Data,type Entry,type Group,type Kind} from "./model.ts";
 import {validateCanonicalSkillPath} from "../skills/recursive-skill-library.ts";
@@ -30,12 +32,25 @@ export function frameworks(entries:Entry[],tradition:Tradition){
 }
 export function sections(kind:Kind):Group[]{
   if(kind==="races"||kind==="creatures")return beings(kind);
+  if(kind==="derived-abilities")return [group("Ability constructor","Set acquisition and live requirements separately. Preview disposable scores below.",field("ability","Constructor"),field("activation","Activation"),field("acquisition","Acquisition"))];
   if(kind==="skills")return skills;
   if(kind==="art")return [group("Sprite Appearance","Use one frame and direction for a still image. Sheet columns contain frames. Each direction uses one row.",{...num("frames","Frames across",1),initial:"1"},{...num("directions","Direction rows",1),initial:"1"},field("credit","Creator and rights"),note("description","Description"))];
   return [];
 }
 export function embedded(data:Data){
   const links:{id:number;kind:Kind;tradition?:Tradition}[]=[];
+  if(data.ability){
+    const doc=ability(data);
+    for(const r of doc.requirements){
+      if(r.skillId)links.push({id:r.skillId,kind:"skills"});
+      if(r.requiredDerivedAbilityId)links.push({id:r.requiredDerivedAbilityId,kind:"derived-abilities"});
+    }
+    for(const c of doc.useConditions){
+      const match=c.conditionKey?.match(/^equipment\.item:(\d+):/);
+      if(match)links.push({id:Number(match[1]),kind:"equipment"});
+    }
+    for(const effect of doc.effects)if(effect.kind==="modifier.apply"&&effect.channel==="skill")links.push({id:Number(effect.targetKey.slice(6)),kind:"skills"});
+  }
   if(data.mechanics){
     const doc=parseSpecialAbilityMechanics(JSON.parse(str(data,"mechanics")));
     for(const ref of collectMechanicsReferences(doc))links.push(ref.kind==="skill"?{id:ref.skillId,kind:"skills"}:{id:ref.derivedAbilityId,kind:"derived-abilities"});
@@ -46,7 +61,12 @@ export function embedded(data:Data){
   }
   return links;
 }
-export function normalize(kind:Kind,data:Data){
+export function normalize(kind:Kind,data:Data,name="",id?:number){
+  if(kind==="derived-abilities"){
+    const doc=ability(data);
+    const clean=normalizeDerivedAbilityAuthoringDraft({...doc,core:{...doc.core,name},id});
+    data.ability=JSON.stringify(clean);data.acquisition=clean.acquisitionType;data.activation=clean.activationType;
+  }
   if(kind==="races"||kind==="creatures")validateBody(data);
   if(kind==="skills"){
     if(!data.primary&&!data.secondary){data.classification="special ability";data.tier="";}
