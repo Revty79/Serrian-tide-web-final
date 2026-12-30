@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { URL } from "node:url";
 
 export const files = ["0001-auth.sql","0002-foundation.sql"];
 export async function migration(client, apply) {
