@@ -29,6 +29,12 @@ The read-only check reports the local database, role, owner, permissions, struct
 
 Stop if identity, ownership or schema checks fail. Correct the dedicated development settings before retrying. Never use legacy migrations, external databases, resets or automatic schema writes at startup. See [local review instructions](../README.md) for recovery and tests.
 
+## Existing development installation
+
+Before an authorized upgrade run `npm run db:check` to verify identity and pending SQL, then `npm run db:backup`. Stop on failure. The backup tool uses PostgreSQL 18 under Program Files and writes outside the repository to `%USERPROFILE%\.serrian-tide-web-final\backups`. It checks every public table data entry, decodes the custom archive to NUL and reports size and SHA-256. A readable archive is one check. Rehearse restoration separately before any real cutover. Protect these archives as private account data.
+
+Run `npm run db:migrate` once and repeat `npm run db:check`. Migration 0001 is the existing authentication baseline. 0002 adds the profile, membership, staff and grant foundation. 0003 configures hosting and preserves permanent grants. The ledger rejects altered SQL and unexpected history. On the prepared workstation all three are already present. The owner command is an optional one-time operation documented in [Website Owner setup](accounts-and-authority.md#one-time-website-owner-setup).
+
 ## Before launch
 
 Obtain separate authorization. Provision isolated production secrets and infrastructure, a reviewed backup and migration procedure, TLS, explicit production origins, trusted proxy policy, secure cookies and monitored abuse controls. Configure mail delivery, sender protections, verification and recovery operations. Review privacy, retention, log redaction, password policy, session lifetimes, authorization, accessibility and independent security tests. The current database guard accepts local development only.

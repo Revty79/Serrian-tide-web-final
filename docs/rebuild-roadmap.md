@@ -24,7 +24,11 @@ The [dashboard comparison](pass-reports/pass-4.md) introduced seven Coming Soon 
 
 ## Pass 4A · Animated Windows approved
 
-The owner selected Layout B as the permanent dashboard. [Pass 4A](pass-reports/pass-4a.md) retired the compact variant and all comparison controls. Keep the seven large animated scenes in the approved order. The owner will determine the next section. No Pass 5 or destination implementation is authorized.
+The owner selected Layout B as the permanent dashboard. [Pass 4A](pass-reports/pass-4a.md) retired the compact variant and all comparison controls. Keep the seven large animated scenes in the approved order. The visual standard continues in the Admin directory.
+
+## Phase 1 · Accounts and authority
+
+[Phase 1](pass-reports/phase-1.md) introduces account settings, staff tools, four membership definitions, permission checks, recurring hosting, pooled storage, dedicated World entitlements, audit history and account-backed guidance. See [integration contracts](accounts-and-authority.md). Stop for review. A separate existing-user rehearsal and Phase 2 both need explicit authorization.
 
 ## Approved continuing requirements
 
@@ -41,4 +45,4 @@ The owner selected Layout B as the permanent dashboard. [Pass 4A](pass-reports/p
 
 ## Deferred functionality
 
-Authorization design, verification enforcement, external mail, account imports, all seven destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, additional tours, server-stored preferences and release work are deferred.
+Verification enforcement and delivery, external mail, account imports, six remaining destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, retention and export workflows, billing and release work are deferred.

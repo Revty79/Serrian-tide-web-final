@@ -1,6 +1,6 @@
 # Serrian Tide
 
-Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. All seven destinations remain Coming Soon. The owner will choose the next section.
+Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. Phase 1 adds account management and a permission-controlled Admin directory. The other six destinations remain Coming Soon. Work stops for owner review.
 
 ## Open the rebuild
 
@@ -24,9 +24,16 @@ The private local inbox is under `%USERPROFILE%\.serrian-tide-web-final\inbox`. 
 
 After sign-in, [the dashboard](http://127.0.0.1:3100/dashboard) opens directly to seven large animated scenes on the development server. Use the port printed at startup if it differs. No layout selection or browser reset is needed.
 
-Hover over a card or press Tab to see its action. Select it to see why it’s closed. Choose its question mark for details. The pause button stops the scenes and the sky. With reduced motion enabled, the artwork stays still. **Take a Tour** works any time. Use the arrow keys or the on-screen buttons. Escape exits. The first invitation can be dismissed separately for each account on this device.
+Hover over a card or press Tab to see its action. Select a closed card to see its status. Staff can enter **Admin** from the fourth card. Choose its question mark for details. The pause button stops the scenes and the sky. With reduced motion enabled, the artwork stays still. **Take a Tour** works any time. Use the arrow keys or the on-screen buttons. Escape exits. Invitation choices follow your account.
 
-The [Pass 4A report](docs/pass-reports/pass-4a.md) links to local screenshots and a recording on the review workstation. The production build has no destination visibility or access grants yet.
+## Manage an account
+
+- Choose **My Account** next to your username. Open My Profile, Account Settings, Membership & Benefits, Security or Personal Preferences. Compare included slots, recurring hosting, storage, grants and dedicated Worlds. Prices are reference values only.
+- **Admin → User Management → Inspect** opens another account. Under **Administrative roles**, choose **Assign role**, select the role, give a reason and choose **Review assignment → Confirm change**. Remove an assignment in the same section. To inspect adjustments, open **Activity Logs**.
+- **Administrator** is a protected role. Only the **Website Owner** can grant Administrator, define roles or award Ascendant. Administrators can assign eligible custom roles to other accounts. If none qualify, the page explains why. To create one as Owner, use **Admin → Roles & Permissions → Create role**, select Open Admin and the necessary permissions, then review and confirm.
+- To deliberately establish the single Website Owner, follow [the one-time local procedure](docs/accounts-and-authority.md#one-time-website-owner-setup). Skip it for ordinary testing.
+
+The [Phase 1 report](docs/pass-reports/phase-1.md) links to local review screenshots. [Pass 4A](docs/pass-reports/pass-4a.md) records the approved design.
 
 ## Install and verify
 
@@ -34,15 +41,18 @@ Use Node.js 24 and npm. Stop this project's servers before a fresh `npm ci` on W
 
 ```powershell
 npm run db:check
-npm run db:migrate
-npm run db:check
 npx playwright install --only-shell chromium firefox webkit
 npm run lint
 npm run typecheck
 npm run test:directory
+npm run test:migrations
+npm run test:foundation
 npm test
+npm run test:phase1
 npm run test:restart
 ```
+
+The migration, foundation and Phase 1 suites use PostgreSQL 18 binaries under Program Files and private temporary loopback clusters. Run `npm run test:phase1` after the build. It boots a separate local server with disposable accounts. Leave the build intact until it exits.
 
 `npm test` builds a local production bundle and uses a separate server on port 3102. Keep that test port free. `npm run test:restart` uses the completed build, a temporary port and its own Chromium profile. For manual production-build inspection run `npm run build` then `npm start`. The preview prefers 3101 and declines recovery delivery. These commands deploy nothing.
 
@@ -60,6 +70,7 @@ The authentication, dashboard and restart suites create disposable accounts and 
 
 ## Project records
 
+- [Phase 1 implementation and verification](docs/pass-reports/phase-1.md) and [account, authority and hosting contracts](docs/accounts-and-authority.md)
 - [Pass 4A final dashboard](docs/pass-reports/pass-4a.md), [Pass 4 comparison history](docs/pass-reports/pass-4.md) and [contextual guidance](docs/contextual-guidance.md)
 - [Pass 3 report and screenshots](docs/pass-reports/pass-3.md)
 - [Pass 2 report](docs/pass-reports/pass-2.md) and [Pass 1 report](docs/pass-reports/pass-1.md)

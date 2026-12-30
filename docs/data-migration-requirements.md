@@ -39,3 +39,13 @@ The original configuration sets no custom password hashing implementation. Both 
 ## Pass 1 boundary
 
 The private local configuration targets only `serrian_tide_dev_rebuild` under `serrian_tide_app`. The landing application is independent of PostgreSQL. The authorized verification read only database and role metadata in a read-only transaction and rolled back. No tables, user records, credentials from production, migrations, synchronization, imports or authentication secrets are part of this pass. Keep local secrets out of Git and never expose connection strings.
+
+## Phase 1 target for a separately authorized rehearsal
+
+1. Start from separately approved protected backups in an isolated environment. Verify restore and rollback of the database and matching assets. Inventory the target ledger, local development identities and owner designation. Keep the local test and operator accounts separate from imported identities. An identical email, username or ID is a conflict to review, never an instruction to merge.
+2. Rehearse a stable source-to-target crosswalk, including original case, normalized uniqueness, email verification, provider keys and credential format compatibility. Test compatible sign-in with consented fixtures. Seek a decision about unsupported credentials and recovery cases. Exclude sessions, outstanding challenges and bootstrap requests.
+3. Ensure each mapped user has exactly one profile and free baseline. Reconcile defaults before restoring distinct approved membership history. A legacy G.O.D. designation may describe a Campaign host. It supplies no evidence of payment. Hold legacy staff and privilege mappings for explicit review. No legacy administrator acquires Website Owner or Administrator through import.
+4. Reconcile each creator, owner, collaborator, participant, character controller, private asset and authorized usage right by stable reference. Preserve purchase evidence, license scope, expiry and reversal history independently. Classify any legacy grant with an explicit review record. Never silently convert permanent records into hosting terms or count the same entitlement twice.
+5. Compare source and target counts, crosswalk coverage, uniqueness, orphan queries, owner count, effective capacity and access, sampled sign-ins, denials, private visibility, asset availability and rollback evidence. Record the operator, input versions, redacted exceptions, decisions and owner acceptance. Keep ambiguous records quarantined for reconciliation. Future content tables and a verified billing source are still absent.
+
+This is a plan only. No existing website data was imported and no source credentials were accessed for this phase.

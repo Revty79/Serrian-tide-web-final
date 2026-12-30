@@ -4,10 +4,11 @@ Work in this independent project only. The existing Revty79/serrian-tide-website
 
 ## Owner boundaries
 
-- Pass 4A finalizes the owner’s choice of Animated Windows. Stop here until the owner authorizes another section. No Pass 5, destination implementation, release or deployment follows automatically.
-- Preserve the approved landing and account interface, real server session checks and logout. Keep the seven ordered Coming Soon cards, large environments, responsive proportions and interactive behavior. The development visibility override grants no access. Never infer access from a badge, visible card, account name or local preference.
-- The only development database is `serrian_tide_dev_rebuild`, owned by `serrian_tide_app`. Read [environment settings](docs/environment.md) first. Use the guarded `npm run db:check` and reviewed `npm run db:migrate` only within authorized work. Never connect to production, reset a database, modify owner accounts during tests or import production sessions.
+- Phase 1 covers accounts, memberships and staff administration, including the revised hosting rules. Stop for owner review. No existing-user rehearsal, Phase 2, future feature implementation, billing, release or deployment follows automatically. Treat STActual as read-only too.
+- Preserve the approved landing and account interface, real server session checks and logout. Keep the seven ordered cards (six Coming Soon and staff-only Admin), large environments, responsive proportions and interactive behavior. The development visibility override grants no access. Never infer access from a badge, visible card, account name or local preference.
+- The only development database is `serrian_tide_dev_rebuild`, owned by `serrian_tide_app`. Read [environment settings](docs/environment.md) first. Use the guarded `npm run db:check`, verified `npm run db:backup` and reviewed `npm run db:migrate` only within authorized work. Never connect to production, reset a database, modify owner accounts during tests or import production sessions.
 - Preserve the independent secret and private `.env.local`. Keep `.env.example` placeholder-only. Never print credentials, recovery links or full connection strings. Keep the development inbox outside the public app. Never expose raw framework responses or bypass server-side checks.
+- Read [account authority and hosting](docs/accounts-and-authority.md) before extending protected routes. Resolve fresh server permissions and scoped resource rights. Keep membership, dedicated licenses, recurring hosting, staff and ownership separate. Never bootstrap a real owner in tests.
 - Preserve every production identity and ownership link. Read [migration requirements](docs/data-migration-requirements.md) before any data planning. Do not invent a replacement schema or settle unresolved game rules.
 
 ## Implementation and verification
