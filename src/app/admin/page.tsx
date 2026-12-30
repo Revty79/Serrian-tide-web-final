@@ -23,7 +23,11 @@ export default function AdminPage(){
     if(access(actor).length)cards.push({id:"community",order:8,title:"Community Management",subtitle:"Rooms & moderation",
       description:"Manage public conversations, announcements and community safety.",scene:"office-community",
       status:"available",help:"Your role determines which room settings, reports, restrictions and moderation decisions you can manage.",href:"/admin/community"});
-    const username=(await db.query('SELECT "displayUsername" FROM "user" WHERE id=$1',[actor.id])).rows[0].displayUsername;
-    return <Dashboard username={username} cards={cards} settings={actor.settings} admin />;
+    const {rows:[account]}=await db.query(`SELECT "displayUsername" AS username,
+      NOT EXISTS(SELECT FROM website_owner) AND EXISTS(
+        SELECT FROM staff_assignment a JOIN staff_role r ON r.id=a.role_id
+        WHERE a.user_id=$1 AND r.protected AND NOT r.retired
+      ) AS setup FROM "user" WHERE id=$1`,[actor.id]);
+    return <Dashboard username={account.username} cards={cards} settings={actor.settings} admin ownerSetup={account.setup} />;
   });
 }

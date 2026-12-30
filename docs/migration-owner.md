@@ -4,6 +4,8 @@
 
 Phase 1-M is a local rehearsal with made-up people. Your development accounts and the original website stay separate. The existing Administrator role cannot open Migration Center. Only the deliberately [confirmed Website Owner](accounts-and-authority.md#one-time-website-owner-setup) can use it. The browser tests create their own isolated Owner and require no change to your account.
 
+If no Website Owner has been confirmed, a protected Administrator can follow **Open Website Owner setup** in Admin. Requesting confirmation is the first step. Complete the private local confirmation within ten minutes and refresh Account Settings. The confirmed Owner sees **Open Migration Center** beside the Website Owner badge and the animated card in Admin. The same account can keep its Administrator role.
+
 In D:\Serrian-tide-web-final, run `npm run dev` and keep that terminal open. In a second terminal at the same location run `npm run transfer -- center`. This uses the read-only original checkout, its installed dependencies and local PostgreSQL 18 tools to prepare a private practice database. Wait for the ready message.
 
 1. Open **Admin → Migration Center**. Check the isolated destination label. Choose **Connect Source** to try the local reference connection. **Inspect Source → Compare Records** shows noncredential summaries. A live website is not connected.

@@ -83,14 +83,22 @@ export function Account({area,data}:{area:AccountPage;data:AccountData}){
         <dl><dt>Username</dt><dd>{m.username}</dd><dt>Email</dt><dd>{m.email}</dd>
           <dt>Email verification</dt><dd>{m.verified?"Verified":"Unverified"}</dd>
           <dt>Status</dt><dd>{states[m.status]}</dd><dt>Created</dt><dd>{date(m.created)}</dd><dt>Last sign-in</dt><dd>{date(m.last_login)}</dd></dl>
-        {data.isOwner&&<span className="badge">Website Owner</span>}
+        {data.isOwner&&<>
+          <span className="badge">Website Owner</span>
+          <Link prefetch={false} href="/admin/migration">Open Migration Center</Link>
+        </>}
         <small>Username and email changes are unavailable until identity verification and recovery safeguards are in place.</small>
       </section>
       <section className="panel stack">
         <h2 id="controls">Account controls</h2><Link prefetch={false} href="/account/security">Password and active sessions</Link>
         <Link prefetch={false} href="/account/preferences">Motion, guidance and tours</Link><Link prefetch={false} href="/account/membership">Allowances and benefits</Link>
-        {data.showRequest&&<details><summary>Local Website Owner setup</summary>
-          <p>Only the site operator should request this. Confirm your identity, then run <code>npm run owner:assign</code> locally. This request alone grants no access.</p>
+        {data.showRequest&&<details id="owner-setup" open={data.admin}><summary>Local Website Owner setup</summary>
+          <p>Only the site operator should complete this one-time setup. Confirm that <strong>@{m.username}</strong> is the intended permanent Website Owner.</p>
+          <ol>
+            <li>Enter your current password below and choose Request local confirmation.</li>
+            <li>Stay signed in. Within ten minutes, run <code>npm run owner:assign</code> in the local project terminal. Keep the request ID private.</li>
+            <li>After confirmation, refresh this page to see your Website Owner badge and Migration Center link.</li>
+          </ol>
           <Action personal action="owner.request" label="Request local confirmation"><Password name="current" label="Current password"/></Action>
         </details>}
       </section>

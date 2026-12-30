@@ -69,8 +69,8 @@ function DestinationCard({ card, open }: { card: Card; open: (step: GuideStep) =
   </article>;
 }
 
-export function Dashboard({ username, cards, tourKey,settings,admin=false }: {
-  username:string; cards:Card[]; tourKey?:string; settings:Settings; admin?:boolean;
+export function Dashboard({ username, cards, tourKey,settings,admin=false,ownerSetup=false }: {
+  username:string; cards:Card[]; tourKey?:string; settings:Settings; admin?:boolean; ownerSetup?:boolean;
 }) {
   const area=admin?"admin":"dashboard";
   const legacy=useSyncExternalStore(subscribe,()=>{
@@ -160,6 +160,11 @@ export function Dashboard({ username, cards, tourKey,settings,admin=false }: {
             </div>}
           </div>
         </div>
+        {admin&&ownerSetup&&<aside className={styles.ownerSetup}>
+          <strong>Website Owner setup is incomplete.</strong>{" "}
+          Only the confirmed Website Owner can open the Migration Center.{" "}
+          <Link prefetch={false} href="/account/settings#owner-setup">Open Website Owner setup</Link>
+        </aside>}
         <div ref={grid} className={styles.grid}>
           {cards.map(card => <DestinationCard key={card.id} card={card} open={step => setSteps([step])} />)}
           {!cards.length && <p>No destinations are open to this account yet.</p>}

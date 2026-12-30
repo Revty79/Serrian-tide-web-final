@@ -78,6 +78,15 @@
 .invitation button span { color: var(--gold-text); font-weight: 600; }
 .invitation button:last-child { font-size: 1.2rem; }
 .invitation button:hover { color: white; text-decoration: underline; }
+.ownerSetup {
+  max-width: 72rem;
+  margin: 0 auto 1rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: #140e24ed;
+}
+.ownerSetup strong {color: var(--gold-text);}
 .grid {
   --columns: 4;
   --gap: clamp(.9rem,1.5vw,1.55rem);
