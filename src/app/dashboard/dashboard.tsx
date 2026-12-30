@@ -1,15 +1,19 @@
 "use client";
+import Link from "next/link";
 
-import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FloatingDelayGroup } from "@floating-ui/react";
 import { Wordmark } from "@/components/wordmark";
 import { GuidedTour, visibleSteps, type GuideStep } from "@/help/guided-tour";
-import { useHint } from "@/help/use-hint";
-import { labels, type Card } from "@/features/directory/destinations";
+import { HintPreference, useHint } from "@/help/use-hint";
+import { badgeFor, type Card } from "@/features/directory/destinations";
 import { availability, cardGuide, dashboardHelp, dashboardTour } from "@/features/directory/guidance";
 import { createPlayback } from "@/features/directory/playback";
 import { Logout } from "./logout";
 import styles from "./dashboard.module.css";
+
+import { submit } from "@/features/members/client";
+import type { Settings } from "@/features/members/model";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
 function watchMotion(update: () => void) {
@@ -18,17 +22,6 @@ function watchMotion(update: () => void) {
   return () => query.removeEventListener("change", update);
 }
 const subscribe = () => () => {};
-function usePreference(key: string, fallback: string) {
-  const [chosen, setChosen] = useState<string>();
-  const initial = useSyncExternalStore(subscribe, () => {
-    try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
-  }, () => fallback);
-  return [chosen ?? initial, (value: string) => {
-    setChosen(value);
-    try { localStorage.setItem(key, value); } catch { /* Private browsing can block storage. */ }
-  }] as const;
-}
-
 type ControlProps = {
   hint: string; label?: string; id?: string; className?: string; children: ReactNode;
   onClick: () => void;
@@ -60,15 +53,15 @@ function DestinationCard({ card, open }: { card: Card; open: (step: GuideStep) =
       <div id={name + "-copy"}>
         <p className={styles.subtitle}>{card.subtitle}</p>
         <p>{card.description}</p>
-        <span hidden>{labels[card.status]}</span>
+        <span hidden>{badgeFor(card)}</span>
       </div>
     </div>
     {card.href ? <a {...props} href={card.href} /> :
       <button {...props} type="button" onClick={() => open(cardGuide(card, false))} />}
     {hint.description}
-    {labels[card.status] && <Control className={styles.badge} label={labels[card.status] + " · " + card.title}
+    {badgeFor(card) && <Control className={styles.badge} label={badgeFor(card) + " · " + card.title}
       hint={availability(card)} onClick={() => open(cardGuide(card, false))}>
-      <span>{labels[card.status]}</span>
+      <span>{badgeFor(card)}</span>
     </Control>}
     <Control className={styles.info} label={"Help with " + card.title}
       hint={"Find out who uses " + card.title + " and what they can do."}
@@ -76,11 +69,23 @@ function DestinationCard({ card, open }: { card: Card; open: (step: GuideStep) =
   </article>;
 }
 
-export function Dashboard({ username, cards, tourKey }: { username: string; cards: Card[]; tourKey: string }) {
-  const [seen, remember] = usePreference(tourKey, "new");
+export function Dashboard({ username, cards, tourKey,settings,admin=false }: {
+  username:string; cards:Card[]; tourKey?:string; settings:Settings; admin?:boolean;
+}) {
+  const area=admin?"admin":"dashboard";
+  const legacy=useSyncExternalStore(subscribe,()=>{
+    try{return !!tourKey && settings.seen===null && localStorage.getItem(tourKey)==="seen";}catch{return false;}
+  },()=>false);
+  useEffect(()=>{
+    if(legacy)void submit({action:"tour",tour:area,legacy:true});
+    if(tourKey && settings.seen!==null)try{localStorage.removeItem(tourKey);}catch{/* Storage can be unavailable. */}
+  },[legacy,area,tourKey,settings.seen]);
+  const [dismissed,dismiss]=useState(false);
+  const invite=settings.invitations && !settings.seen?.includes(area) && !legacy && !dismissed;
   const [steps, setSteps] = useState<GuideStep[]>([]);
-  const [paused, setPaused] = useState(false);
-  const reduced = useSyncExternalStore(watchMotion, () => window.matchMedia(motionQuery).matches, () => false);
+  const [paused, setPaused] = useState(!settings.animations);
+  const byDevice = useSyncExternalStore(watchMotion, () => window.matchMedia(motionQuery).matches, () => false);
+  const reduced = byDevice || settings.reduced;
   const grid = useRef<HTMLDivElement>(null);
   const playback = useRef<ReturnType<typeof createPlayback> | null>(null);
   useLayoutEffect(() => {
@@ -92,19 +97,37 @@ export function Dashboard({ username, cards, tourKey }: { username: string; card
     playback.current?.update(paused, reduced);
   }, [cards, paused, reduced]);
 
-  function startTour() { setSteps(visibleSteps(dashboardTour(cards))); }
+  function remember() {
+    if(!invite)return;
+    dismiss(true);
+    if(tourKey && settings.seen===null)try{localStorage.setItem(tourKey,"seen");}catch{/* Server saves the choice. */}
+    void submit({action:"tour",tour:area});
+  }
+  function startTour() {
+    const tour=admin?[
+      {target:"welcome",title:"Administration",content:"These areas reflect your current staff permissions. Changes require confirmation and a reason."},
+      ...cards.map(card=>({target:"card-"+card.id,title:card.title,content:card.help})),
+      {target:"dashboard-help",title:"Help",content:"Use the question marks for details. Each management section explains its controls."},
+      {target:"start-tour",title:"Ready to begin",content:"Return here to replay the tour at any time."}
+    ]:dashboardTour(cards);
+    setSteps(visibleSteps(tour));
+  }
   function close() {
-    if (steps.length > 1) remember("seen");
+    if (steps.length > 1) remember();
     setSteps([]);
   }
   const animationLabel = reduced ? "Reduced motion" : paused ? "Resume animations" : "Pause animations";
-  return <FloatingDelayGroup delay={{ open: 350 }}>
-    <main className={styles.dashboard} data-paused={paused || reduced}>
+  return <HintPreference value={settings.hints}><FloatingDelayGroup delay={{ open: 350 }}>
+    <main className={styles.dashboard} data-paused={paused || reduced} data-admin={admin}>
       <header className={styles.header}>
         <div className={styles.bar}>
           <div className={styles.identity}>
             <h1><Wordmark /></h1>
-            <p id="welcome">Welcome, <strong>{username}</strong></p>
+            <div className={styles.welcome}>
+              <p id="welcome">Welcome, <strong>{username}</strong></p>
+              <Link prefetch={false} id="my-account" href="/account/profile">My Account</Link>
+              {admin&&<a href="/dashboard">Dashboard</a>}
+            </div>
           </div>
           <div className={styles.tools}>
             <Control id="start-tour" className={styles.tour} hint="Walk through the destinations. You can skip or replay the tour at any time." onClick={startTour}>
@@ -116,9 +139,9 @@ export function Dashboard({ username, cards, tourKey }: { username: string; card
               Take a Tour
             </Control>
             <Control id="dashboard-help" hint="Learn which path to choose and how to check availability."
-              onClick={() => setSteps([dashboardHelp])}>Help</Control>
-            <Control className={styles.motion} label={animationLabel} hint={reduced ? "Your device’s reduced motion setting keeps the artwork still." : animationLabel + " on the cards and in the background."}
-              onClick={() => reduced ? setSteps([{title: "Reduced motion", content: "Your device has requested still artwork. Turn off reduced motion in your device settings to allow dashboard animations."}]) : setPaused(!paused)}>
+              onClick={() => setSteps([admin?{title:"Administration help",content:"Select an area to open it. Only areas permitted by your current roles appear. Use the question marks for guidance. Changes are reviewed before saving. Membership never grants staff authority."}:dashboardHelp])}>Help</Control>
+            <Control className={styles.motion} label={animationLabel} hint={reduced ? "Your reduced motion setting keeps the artwork still." : animationLabel + " on the cards and in the background."}
+              onClick={() => reduced ? setSteps([{title: "Reduced motion", content: "Your device or Personal Preferences requests still artwork. Both must allow motion to animate the dashboard."}]) : setPaused(!paused)}>
               <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d={reduced || paused ? "M4 2v12l10-6z" : "M3 2h3v12H3zM10 2h3v12h-3z"} />
               </svg>
@@ -130,10 +153,10 @@ export function Dashboard({ username, cards, tourKey }: { username: string; card
       <div className={styles.content}>
         <div className={styles.heading}>
           <div className={styles.invitation}>
-            <h2>Choose Your Path</h2>
-            {seen === "new" && <div>
+            <h2>{admin?"Administration":"Choose Your Path"}</h2>
+            {invite && <div>
               <button type="button" onClick={startTour}>New here? <span>Take a Tour</span></button>
-              <button type="button" aria-label="Dismiss tour invitation" onClick={() => remember("seen")}>×</button>
+              <button type="button" aria-label="Dismiss tour invitation" onClick={() => remember()}>×</button>
             </div>}
           </div>
         </div>
@@ -145,5 +168,5 @@ export function Dashboard({ username, cards, tourKey }: { username: string; card
       {steps.length > 0 && <GuidedTour steps={steps} onExit={close}
         returnTarget={steps.length > 1 ? "start-tour" : undefined} />}
     </main>
-  </FloatingDelayGroup>;
+  </FloatingDelayGroup></HintPreference>;
 }

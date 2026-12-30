@@ -1,0 +1,69 @@
+.workspace { flex:1; min-width:0; overflow-wrap:anywhere; --paper:#191633cc; --veil:#0b0d20ed; --line:#aa97da50; color:#e7e5f5; }
+body:has(.workspace[data-still=true]) .sky::before {animation-play-state:paused}
+.workspace .wrap {width:min(92%,78rem);margin:auto}
+.workspace>header {background:linear-gradient(110deg,#080b1dec,#140e24df);border-bottom:1px solid var(--line);box-shadow:0 6px 25px #07041470}
+.workspace header .wrap {justify-content:space-between;padding:.9rem 0}
+.workspace .mark {font-size:clamp(2rem,3.35vw,3.1rem);line-height:1.1;text-decoration:none}
+.workspace .body {padding:clamp(1.3rem,4vw,3.3rem) 0 5rem}
+.workspace :where(h1,h2,h3,p,dl) {margin:0}
+.workspace h1 {font-size:clamp(1.8rem,3vw,2.5rem);font-weight:500;letter-spacing:-.03em;line-height:1.22;margin-top:.28rem}
+.workspace h2 {font-size:1.25rem;font-weight:600;color:#fcf7ff}
+.workspace h3 {font-size:1.1rem;color:var(--gold-text)}
+.workspace :where(small,.muted) {font-size:.91rem;color:#c8c5dd}
+.workspace .eyebrow {font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#e5c2ff;font-weight:700}
+.workspace strong {color:var(--gold-text)}
+.workspace .row {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.workspace .apart {justify-content:space-between;margin-bottom:1.35rem}
+.workspace .stack {display:flex;flex-direction:column;gap:.95rem;min-width:0}
+.workspace .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.workspace .split {display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2fr);gap:1.25rem;align-items:start}
+.workspace :where(.panel,dialog) {background:linear-gradient(145deg,#181831f2,#0d1022eb 55%,#180e26f5);border:1px solid var(--line);border-radius:1.35rem;box-shadow:0 12px 36px #03021259;backdrop-filter:blur(16px);padding:clamp(1rem,2.1vw,1.8rem);min-width:0}
+.workspace .tile {border:1px solid var(--line);background:linear-gradient(130deg,#33225580,#13152a99);border-radius:1rem;padding:1.1rem;min-width:0}
+.workspace .selected {border-color:var(--secondary);background:linear-gradient(150deg,#f5ca7319,#301f508c)}
+.workspace .amount {font-size:1.85rem;color:var(--gold-text);font-weight:600}
+.workspace .avatar {width:9rem;height:9rem;background:#121029;border-radius:50%;border:2px solid #f5ca73bb;object-fit:cover;box-shadow:0 0 2rem #8b5cf642}
+.workspace .badge {border-radius:2rem;color:#efe2ff;background:#6438ad55;border:1px solid #ac86e896;padding:.2rem .75rem;font-size:.83rem;display:inline-block;max-width:100%;width:fit-content}
+.workspace :where(button,a.link,nav a){display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;min-width:44px;max-width:100%;padding:.48rem 1rem;line-height:1.35;border-radius:2rem;border:1px solid #f5ca7380;background:#f5ca7310;font-size:.94rem;font-weight:600;text-decoration:none;color:var(--gold-text)}
+.workspace :where(button,a.link,nav a):hover {background:#f5ca7329;color:white}
+.workspace button:disabled {opacity:.68;cursor:default}
+.workspace nav a {color:#dddaed;border-color:transparent;background:transparent}
+.workspace .tabs {background:#0a0c1cda;border:1px solid var(--line);border-radius:1.4rem;padding:.4rem;margin-bottom:1.2rem}
+.workspace :is(.primary,[aria-current=page]) {background:var(--secondary);color:#151024}
+.workspace .primary:hover {background:#ffdd9b;color:#171022}
+.workspace .tip {border:0;background:transparent;color:var(--gold-text);font-size:1rem;padding:.4rem}
+.workspace .tip::before {content:"";position:absolute;width:1.65rem;height:1.65rem;border-radius:50%;border:1px solid var(--line)}
+.workspace .tip:hover {background:#c28fff24}
+.workspace label {font-size:.91rem;color:#ddd9f0;display:block;min-width:0}
+.workspace :where(input:not([type=checkbox]),textarea,select) {display:block;width:100%;min-width:0;max-width:100%;background:#090c1dd9;font:1rem/1.4 Arial,sans-serif;color:var(--text);padding:.68rem .8rem;border:1px solid #b2a3d352;border-radius:.8rem;margin-top:.28rem;min-height:46px}
+.workspace :where(input,textarea)::placeholder {color:#b2adc8}
+.workspace textarea {resize:vertical;min-height:6rem}
+.workspace .check {display:flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer}
+.workspace input[type=checkbox] {width:1.16rem;height:1.16rem;accent-color:var(--secondary);flex-shrink:0}
+.workspace dl {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.workspace dt {color:#c8c5dd}
+.workspace dd {margin:0;text-align:right}
+.workspace .events {display:grid;gap:.75rem}
+.workspace .events>div {border-bottom:1px solid var(--line);padding:.8rem 0}
+.workspace summary {cursor:pointer;color:var(--gold-text);padding:.55rem 0;min-height:44px}
+.workspace dialog {color:var(--text);width:min(92%,31rem);max-height:90dvh;overflow:auto;background:#13132a}
+.workspace dialog::backdrop {background:#030511bb}
+.workspace dialog :where(p,ul) {margin:1rem 0}
+.workspace .notice,.workspace .warning {background:#282545;border:1px solid #8c80b6;padding:.8rem;border-radius:.8rem}
+.workspace .warning {color:#ffdfd9;background:#451e32}
+.workspace .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.8rem),1fr));align-items:end;gap:.7rem}
+.workspace .permission {display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:.25rem}
+.workspace .avatarBlock {align-items:center;text-align:center}
+.workspace .password {position:relative}
+.workspace .password input {padding-right:5rem}
+.workspace .password button {position:absolute;right:.3rem;bottom:1px;border:none;background:none;width:4.6rem;white-space:nowrap}
+.workspace pre {white-space:pre-wrap;font:inherit;font-size:.9rem;color:#d2cce8}
+@media(max-width:48rem){
+ .workspace .split {grid-template-columns:minmax(0,1fr)}
+ .workspace header .wrap {justify-content:center}
+ .workspace nav.row {justify-content:center;gap:.2rem}
+ .workspace nav :where(a,button) {padding:.45rem .65rem;font-size:.86rem}
+ .workspace .body {width:94%}
+ .workspace .panel {border-radius:1rem}
+ .workspace .tabs a {flex-grow:1}
+ .workspace .grid {gap:.75rem}
+}

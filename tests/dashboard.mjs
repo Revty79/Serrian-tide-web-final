@@ -11,7 +11,7 @@ const { hostname, port } = JSON.parse(await readFile(".next/dev/lock", "utf8"));
 if (hostname !== "127.0.0.1" || !Number.isInteger(port)) throw new Error("Run npm run dev first");
 const origin = "http://" + hostname + ":" + port;
 const sizes = [[1920,1080],[1600,900],[1366,768],[1280,720],[1024,768],[768,1024],[390,844],[360,800]];
-const out = "artifacts/pass-4a/";
+const out = "artifacts/phase1/";
 const profiles = [];
 const failures = [];
 const engines = { chromium, firefox, webkit };
@@ -63,7 +63,9 @@ async function verify(engine) {
     const invitation = button("Dismiss tour invitation");
     await invitation.waitFor();
     await shot("invitation");
+    const saved=page.waitForResponse(r=>r.url()===origin+"/api/manage");
     await invitation.click();
+    check((await (await saved).json()).ok,"save tour invitation");
     stage = "saved compact preference cannot override Animated Windows";
     await page.evaluate(()=>globalThis.localStorage.setItem("serrian.dashboard.layout","A"));
     await page.reload(); await checkWindows();
@@ -83,7 +85,7 @@ async function verify(engine) {
         return {
           width:d.documentElement.scrollWidth,
           titles:cards.map(el=>el.querySelector("h2").innerText),
-          badges:cards.every(el=>el.querySelector("button span")?.innerText==="COMING SOON"),
+          badges:cards.every(el=>el.querySelector("button span")?.innerText===(el.id==="card-admin"?"STAFF ONLY":"COMING SOON")),
           centered:Math.abs(last[0].left+last.at(-1).right-d.documentElement.clientWidth)<2,
           clipped:[...d.querySelectorAll("button,article,h2,article p")].some(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1),
           equal: Math.max(...bounds.map(b=>b.height))-Math.min(...bounds.map(b=>b.height))<2,
@@ -122,7 +124,7 @@ async function verify(engine) {
           await button("Next").click();
           await dialog.getByText("Step 3 of 10").waitFor();
         }
-        const target=["welcome",...directory.map(d=>"card-"+d.id),"dashboard-help","start-tour"][n-1];
+        const target=["welcome","my-account",...directory.filter(d=>d.id!=="admin").map(d=>"card-"+d.id),"dashboard-help","start-tour"][n-1];
         const positions=await page.evaluate(id=>{
           const d=globalThis.document;
           const a=d.getElementById(id).getBoundingClientRect(), b=d.querySelector("[data-guide-panel]").getBoundingClientRect();
@@ -157,7 +159,7 @@ async function verify(engine) {
       stage = engine + " help " + item.id;
       const card=button(item.title);
       await card.tap();
-      await page.getByRole("dialog").getByText(/This area is under construction/).waitFor();
+      await page.getByRole("dialog").getByText(item.id==="admin"?/requires access/:/This area is under construction/).waitFor();
       if(item.id==="realms") await shot("coming-soon");
       await page.keyboard.press("Escape");
       await button("Help with "+item.title).tap();

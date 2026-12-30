@@ -208,3 +208,15 @@
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
 }
+.welcome { display: flex; flex-wrap: wrap; gap: .12rem .9rem; align-items: center; min-width: 0; }
+.welcome a { font-size: .91rem; padding: .55rem .15rem; }
+.dashboard[data-admin="true"] .card h2 { font-size: clamp(1.12rem,1.33vw,1.42rem); letter-spacing: .01em; }
+@media(min-width: 57.01rem) {
+  .dashboard[data-admin="true"] .grid { --columns: 3; max-width: 72rem; margin: auto; }
+}
+@media(max-width: 57rem) {
+  .welcome a { padding-block: .3rem; }
+}
+@media(max-width: 43rem) {
+  .welcome { justify-content: center; }
+}

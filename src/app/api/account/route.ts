@@ -112,6 +112,9 @@ export async function POST(request: Request) {
     }
     if (action.kind === "login") {
       if (!await allowed(pool, "login", action.identifier)) return limited();
+      const blocked=await pool.query(`SELECT FROM member_profile p JOIN "user" u ON p.user_id=u.id
+        WHERE (u.username=$1 OR u.email=$1) AND p.status<>'active'`,[action.identifier]);
+      if (blocked.rowCount) return failure(invalid);
       const body = { password: action.password, rememberMe: action.remember };
       const response = action.identifier.includes("@")
         ? await auth.api.signInEmail({ ...options, body: { ...body, email: action.identifier } })

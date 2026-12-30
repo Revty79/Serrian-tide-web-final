@@ -1,5 +1,5 @@
 import type { GuideStep } from "@/help/guided-tour";
-import { labels, type Card } from "./destinations";
+import { badgeFor, type Card } from "./destinations";
 
 export function availability(card: Card) {
   if (card.status === "coming-soon") return "This area is under construction. You can read about it here, but it isn’t open yet.";
@@ -10,11 +10,11 @@ export function availability(card: Card) {
 export function cardGuide(card: Card, details: boolean): GuideStep {
   return {
     target: "card-" + card.id,
-    title: details ? card.title : labels[card.status] || card.title,
+    title: details ? card.title : badgeFor(card) || card.title,
     content: <>
       <p><strong>{details ? card.subtitle : card.title}</strong></p>
       <p>{details ? card.help : card.description}</p>
-      <p>{availability(card)}</p>
+      {!card.href && <p>{availability(card)}</p>}
     </>,
   };
 }
@@ -23,6 +23,7 @@ export const dashboardHelp: GuideStep = {
   title: "Finding your way",
   content: <>
     <p>Your dashboard brings together the places you’ll use to prepare and play. Select a card to check access or use its question mark for more detail.</p>
+    <p>Choose My Account beside your username for your profile, benefits, security and preferences. Staff Only requires a separate grant.</p>
     <p><strong>The Heavens</strong> is where a G.O.D. prepares campaigns. <strong>The Realms</strong> is where players manage characters.</p>
     <p><strong>Worlds</strong> is for building settings and maps. <strong>Convergence</strong> is for playing or running a live session.</p>
     <p><strong>Coming Soon</strong> means an area is under construction. Its illustration previews its purpose.</p>
@@ -44,7 +45,8 @@ export function dashboardTour(cards: Card[]): GuideStep[] {
   return [
     { target: "welcome", title: "Welcome to Serrian Tide.",
       content: "This dashboard is your starting point for creating characters, building worlds, running campaigns and joining adventures." },
-    ...cards.map(card => ({
+    { target:"my-account",title:"My Account",content:"Manage your profile, membership, security and personal preferences here." },
+    ...cards.filter(card=>card.id!=="admin"||card.href).map(card => ({
       target: "card-" + card.id, title: card.title,
       content: <>
         <p>{tourCopy[card.id] ?? card.help}</p>

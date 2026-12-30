@@ -60,7 +60,7 @@ async function open() {
 async function welcome() {
   await page.waitForURL(origin + "/dashboard");
   await page.getByText("Welcome, " + username, { exact: true }).waitFor();
-  if (await page.locator("main article").count()) {
+  if (await page.locator("main article").count()!==6 || await page.locator("#card-admin").count()) {
     throw new Error("Development directory appeared without a production visibility grant.");
   }
 }

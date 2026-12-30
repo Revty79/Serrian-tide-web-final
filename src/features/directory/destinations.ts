@@ -35,7 +35,7 @@ export const directory: readonly Destination[] = [
     id: "admin", order: 4, title: "ADMIN", subtitle: "System Administration",
     description: "Manage website users, permissions, official content and system administration.",
     help: "Administrative tools for authorized staff responsible for managing Serrian Tide, its official content and website operations.",
-    route: "/admin", scene: "admin", permission: null, status: "coming-soon",
+    route: "/admin", scene: "admin", permission: "admin.enter", status: "available",
   },
   {
     id: "commons", order: 5, title: "THE COMMONS", subtitle: "Community & Communication",
@@ -59,6 +59,7 @@ export const directory: readonly Destination[] = [
 
 export const labels = { "coming-soon": "COMING SOON", "in-development": "IN DEVELOPMENT", available: "" };
 export type Card = Omit<Destination, "route" | "permission"> & { href?: string };
+export const badgeFor = (card:Card) => labels[card.status] || (card.href ? "" : "STAFF ONLY");
 type Decision = { visible: boolean; enter: boolean; preview: boolean };
 
 // Presentation only. Future destinations must also enforce access at their own server boundaries.

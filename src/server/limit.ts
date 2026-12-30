@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import type { Pool } from "pg";
 
 const limits = {
+  confirm: [6, 60],
   login: [6, 60],
   create: [5, 60],
   recover: [4, 900],

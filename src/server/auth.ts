@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { createPool } from "./database";
 import { deliverReset, localInboxEnabled, resetSeconds } from "./inbox";
 import { authSchema } from "./schema";
+import { principal } from "./authority";
 
 export function localOrigin() {
   // Next sets PORT to the actual bound port, including the busy-port fallback.
@@ -64,10 +65,11 @@ export function accounts() {
 
 export async function currentAccount() {
   const request = await headers();
-  const { auth, prefix, requireVerification } = accounts();
+  const { auth, prefix, pool, requireVerification } = accounts();
   if (!request.get("cookie")?.includes(prefix + ".session_token=")) return { user: null, expired: false };
   const session = await auth.api.getSession({ headers: request, query: { disableRefresh: true } })
     .catch(() => { throw new Error("Session verification unavailable."); });
-  const user = session && (!requireVerification || session.user.emailVerified) ? session.user : null;
-  return { user, expired: !user };
+  const actor = session && await principal(pool,session.user.id,session.session.id,requireVerification);
+  if (!session || !actor) return { user:null, expired:true };
+  return { user:session.user, expired:false, actor, sessionId:session.session.id };
 }
