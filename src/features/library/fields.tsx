@@ -2,6 +2,8 @@
 import {useCallback,useEffect,useRef,useState,type ReactNode} from "react";
 import {Tip} from "../members/workspace";
 import {ancestry,defaults,keyOf,names,pin,rows,str,titleOf,visible,type Data,type Entry,type Field,type Kind} from "./model";
+import {MechanicalEffectEditor} from "@/app/heavens/items/mechanical-effect-editor";
+import {newEffect} from "./items";
 import {DerivedAbilityConstructor} from "@/app/heavens/derived-abilities/derived-ability-constructor";
 import {ability,skillOptions,frameworks} from "./definitions";
 import {MechanicsEditor} from "../special-abilities/mechanics-editor";
@@ -52,6 +54,8 @@ export function Fields({fields,d,change,ctx}:{fields:Field[];d:Data;change:(data
     const v=str(d,f.key),set=(value:string|Data[])=>change({...d,[f.key]:value});
     const custom=ctx.render?.(f,d,set);
     if(custom)return <div key={f.key} className="wide">{custom}</div>;
+    if(f.key==="effectDoc")return <div key={f.key} className="wide grid"><MechanicalEffectEditor effect={JSON.parse(v)} skills={skillOptions(ctx.entries.filter(e=>e.use&&!e.archived))}
+      allowedKinds={d.state?["condition.apply","modifier.apply"]:undefined} onChange={next=>set(JSON.stringify(next))} onKindChange={k=>set(JSON.stringify(newEffect(k)))}/></div>;
     if(f.key==="ability"&&!f.type){
       const options=ctx.entries.filter(e=>e.id!==ctx.id&&e.use&&!e.archived);
       const doc=ability(d);
@@ -101,6 +105,6 @@ export function Readout({d,fields,entries}:{d:Data;fields:Field[];entries:Entry[
     if(f.type==="many")return rows(d,f.key).map((child,i)=><div className="tile" key={f.key+i}><strong>{f.label} {i+1}</strong><Readout d={child} fields={f.fields!} entries={entries}/></div>);
     if(!v||f.key==="ability"&&!f.type)return null;
     const ref=entries.find(x=>x.id===pin(v).id);
-    return <p key={f.key}><strong>{f.label}</strong> · {f.type==="link"?(ref?.name??"Restricted")+" #"+v+(ref?.archived?" · archived":""):f.key==="mechanics"||f.key==="spell"?"Attached":v}</p>;
+    return <p key={f.key}><strong>{f.label}</strong> · {f.type==="link"?(ref?.name??"Restricted")+" #"+v+(ref?.archived?" · archived":""):f.key==="mechanics"||f.key==="spell"?"Attached":f.key==="effectDoc"?JSON.parse(v).kind:v}</p>;
   })}</div>;
 }

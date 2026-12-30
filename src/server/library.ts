@@ -54,7 +54,7 @@ async function checkLinks(tx:PoolClient,actor:Actor,data:Data,kind:Kind,before?:
     if(field.type==="link")links.push({path,value,kinds:field.kinds!});
   });}catch(e){throw new Refusal((e as Error).message);}
   const previous=before?(await tx.query("SELECT field,target||'@'||version AS value FROM library_link WHERE record=$1 AND rev=$2",[before.id,before.rev])).rows:[];
-  if(data.mechanics||data.spell||data.ability){
+  if(data.mechanics||data.spell||data.ability||data.effects||data.passive||data.powers){
     const entries=await catalog(tx,actor);
     for(const [i,ref] of embedded(data).entries()){
       const current=entries.find(e=>e.id===ref.id&&(e.kind===ref.kind||ref.kind==="equipment"&&e.kind==="inventory"));

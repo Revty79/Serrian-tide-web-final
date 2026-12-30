@@ -3,6 +3,7 @@ import {useState} from "react";
 import {ability} from "./definitions";
 import {evaluateDerivedAbilityRequirementScope as evaluate} from "../derived-abilities/qualification";
 import {calculateSpell} from "../spell-construction/engine/calculateSpell";
+import {timings} from "./items";
 import {statistics,effective} from "./beings";
 import {guidance} from "../creatures/guidance";
 import {Sprite} from "./fields";
@@ -32,6 +33,12 @@ export function Preview({kind,d,entries}:{kind:Kind;d:Data;entries:Entry[]}){
       <p>{hp.statistics.movement.map(m=>m.movementMode+" "+m.effectiveValue).join(" · ")} · {rows(form,"skills").length} skill links · {rows(form,"attacks").length} attacks</p>
     </div>;
   })}</section>;
+  if(kind==="equipment"&&d.group==="weapon"){
+    let summary:string[];
+    try{summary=timings(d).map(m=>m.name+" · "+m.timing?.followUpPreparationInitiativeCost+" preparation · "+m.timing?.totalThroughNextTriggerPullInitiativeCost+" through next trigger pull");}
+    catch(e){summary=[(e as Error).message];}
+    return <div className="tile stack"><h3>Weapon preview</h3><p>{str(d,"damage")} {str(d,"damageType")} · {str(d,"rangeMode")||"Range unconfigured"}</p>{summary.map(line=><p key={line}>{line}</p>)}</div>;
+  }
   return null;
 }
 

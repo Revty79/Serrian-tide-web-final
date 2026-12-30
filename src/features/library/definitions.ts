@@ -1,3 +1,4 @@
+import {items,validateItem,effectLinks} from "./items.ts";
 import {normalizeDerivedAbilityAuthoringDraft,createDefaultDerivedAbilityDraft,type DerivedAbilityAuthoringDraft} from "../derived-abilities/derived-ability-authoring.ts";
 export const ability=(d:Data):DerivedAbilityAuthoringDraft=>d.ability?JSON.parse(str(d,"ability")):createDefaultDerivedAbilityDraft();
 import {beings,validateBody} from "./beings.ts";
@@ -33,6 +34,7 @@ export function frameworks(entries:Entry[],tradition:Tradition){
 export function sections(kind:Kind):Group[]{
   if(kind==="races"||kind==="creatures")return beings(kind);
   if(kind==="derived-abilities")return [group("Ability constructor","Set acquisition and live requirements separately. Preview disposable scores below.",field("ability","Constructor"),field("activation","Activation"),field("acquisition","Acquisition"))];
+  if(kind==="inventory"||kind==="equipment")return items(kind);
   if(kind==="skills")return skills;
   if(kind==="art")return [group("Sprite Appearance","Use one frame and direction for a still image. Sheet columns contain frames. Each direction uses one row.",{...num("frames","Frames across",1),initial:"1"},{...num("directions","Direction rows",1),initial:"1"},field("credit","Creator and rights"),note("description","Description"))];
   return [];
@@ -59,6 +61,7 @@ export function embedded(data:Data){
     const doc=parseSpellDocument(JSON.parse(str(data,"spell")));
     if(doc.frameworkSkillId)links.push({id:doc.frameworkSkillId,kind:"skills",tradition:doc.tradition});
   }
+  if(data.powers||data.passive||data.effects)links.push(...effectLinks(data));
   return links;
 }
 export function normalize(kind:Kind,data:Data,name="",id?:number){
@@ -68,6 +71,7 @@ export function normalize(kind:Kind,data:Data,name="",id?:number){
     data.ability=JSON.stringify(clean);data.acquisition=clean.acquisitionType;data.activation=clean.activationType;
   }
   if(kind==="races"||kind==="creatures")validateBody(data);
+  if(kind==="inventory"||kind==="equipment")validateItem(data);
   if(kind==="skills"){
     if(!data.primary&&!data.secondary){data.classification="special ability";data.tier="";}
     else if(!str(data,"classification").trim())data.classification="standard";
