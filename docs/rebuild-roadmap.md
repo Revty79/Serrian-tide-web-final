@@ -28,11 +28,15 @@ The owner selected Layout B as the permanent dashboard. [Pass 4A](pass-reports/p
 
 ## Phase 1 · Accounts and authority
 
-[Phase 1](pass-reports/phase-1.md) introduces account settings, staff tools, four membership definitions, permission checks, recurring hosting, pooled storage, dedicated World entitlements, audit history and account-backed guidance. See [integration contracts](accounts-and-authority.md). Stop for review. A separate existing-user rehearsal and Phase 2 both need explicit authorization.
+[Phase 1](pass-reports/phase-1.md) introduces account settings, staff tools, four membership definitions, permission checks, recurring hosting, pooled storage, dedicated World entitlements, audit history and account-backed guidance. See [integration contracts](accounts-and-authority.md). The owner subsequently authorized the account rehearsal and The Commons.
 
 ## Phase 1-M · Account rehearsal
 
 The [Migration Center](migration-owner.md) is Owner-only. The [synthetic rehearsal](pass-reports/phase-1m.md) uses a selective encrypted package and a controlled reference source. Real-data rehearsal and live source activation require separate decisions.
+
+## Phase 2A · The Commons
+
+[Community communication](community.md) is In Development pending owner review. See the [implementation report](pass-reports/phase-2a.md). Retain separate Campaign and Session boundaries for future approved integration. The interactive environment, historical message import and later phases remain deferred.
 
 ## Approved continuing requirements
 
@@ -49,4 +53,4 @@ The [Migration Center](migration-owner.md) is Owner-only. The [synthetic rehears
 
 ## Deferred functionality
 
-Verification enforcement and delivery, external mail, account imports, six remaining destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, retention and export workflows, billing and release work are deferred.
+Verification enforcement and delivery, external mail, account imports, five remaining destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, retention and export workflows, billing and release work are deferred.

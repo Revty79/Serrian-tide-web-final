@@ -40,11 +40,11 @@ Better Auth retains the stable ID, credential provider, username, original capit
 
 Local registration allows unverified email. Verification delivery and username or email changes remain closed. Changing a password or revoking other sessions requires the current password. A password change clears outstanding recovery records and owner requests. Recovery continues via the development inbox. See [OWASP authentication guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
 
-Portrait uploads allow 2 MiB and 16 million pixels. The server decodes and checks the claimed PNG, JPEG or WebP format and single-page metadata, rotates, crops and re-encodes to 320 × 320 WebP up to 256 KiB. Only sanitized bytes count toward storage. The fallback uses local official artwork. See [OWASP file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). Only a private profile exists. Future public responses must project approved display fields separately and exclude IDs, email, private notes, sessions, credentials and verification details.
+Portrait uploads allow 2 MiB and 16 million pixels. The server decodes and checks the claimed PNG, JPEG or WebP format and single-page metadata, rotates, crops and re-encodes to 320 × 320 WebP up to 256 KiB. Only sanitized bytes count toward storage. The fallback uses local official artwork. See [OWASP file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). The private account view remains separate. The Commons shows display name and username. Biography, sanitized artwork and a profile-enabled badge need explicit public sharing. Public summaries omit internal IDs, email, private notes, sessions, credentials and verification details.
 
 ## Final permission matrix
 
-Use the registry in `src/features/members/model.ts`. The Owner has every supported capability. Administrator includes all 14 rows with the limits below. Active custom roles combine by stable key. Each operation requires Open Admin, its own grant and all transitive prerequisites. Membership supplies no staff permissions. Only the Owner changes role definitions, grants Administrator or manages Ascendant. No one can use an administrative form to grant themselves rights, edit the Owner account, transfer ownership or permanently delete accounts.
+Use the registry in `src/features/members/model.ts`. The Owner has every supported capability. Administrator includes all 20 rows with the limits below. Active custom roles combine by stable key. Each operation requires Open Admin, its own grant and all transitive prerequisites. Membership supplies no staff permissions. Only the Owner changes role definitions, grants Administrator or manages Ascendant. No one can use an administrative form to grant themselves rights, edit the Owner account, transfer ownership or permanently delete accounts.
 
 | Permission | Allows | Additional requirements or limits | Sensitive |
 | --- | --- | --- | --- |
@@ -61,6 +61,12 @@ Use the registry in `src/features/members/model.ts`. The Owner has every support
 | roles.read | Review roles and grants | Account inspection needs users.detail | Yes |
 | roles.assign | Delegate permitted custom roles | roles.read and users.detail, within existing authority | Yes |
 | audit.read | Search activity and open prior and resulting values | Read only | Yes |
+| community.rooms | Configure public rooms and posting | No private room editing | Yes |
+| community.announce | Post announcements | Restricted announcement rooms | Yes |
+| community.moderate | Remove public posts | Protected targets remain protected | Yes |
+| community.reports | Review open cases | Reported excerpts only | Yes |
+| community.restrict | Mute, restrict and restore | Protected targets remain protected | Yes |
+| community.history | Review moderation decisions | Community events only | Yes |
 | overview.read | Review aggregate counts and service responsiveness | Recent activity needs audit.read | No |
 
 Each protected request checks the signed session and active profile. `protectedRead` reads authority in a fresh read-only snapshot. `can` checks the registry. Filter fields and search conditions before returning data. Never trust UI visibility or browser role claims. Revocation applies to the next request. A previously authorized document may retain old data until refreshed. See [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
@@ -71,7 +77,7 @@ Use same-origin JSON POST to `/api/manage` for changes and `/api/browse` for pri
 
 ## Plans, terms and hosting
 
-All four plans allow unlimited Campaign participation. Joining costs no hosting slot. Benefits cover gameplay, authorized characters, future community access and eligible products. No character quotas or unfinished destinations are enabled. Use stable IDs in rules and read names, badges, features, prices, availability and allowances from the database.
+All four plans allow unlimited Campaign participation. Joining costs no hosting slot. Benefits cover gameplay, authorized characters, community access and eligible products. No character quotas or unfinished destinations are enabled. Use stable IDs in rules and read names, badges, features, prices, availability and allowances from the database.
 
 | Initial plan | Monthly USD | Annual USD | Hosted Campaigns | Personal Worlds | Pool | Publishing eligibility |
 | --- | --- | --- | --- | --- | --- | --- |

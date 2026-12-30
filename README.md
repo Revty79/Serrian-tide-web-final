@@ -1,6 +1,6 @@
 # Serrian Tide
 
-Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. Phase 1 adds account management and a permission-controlled Admin directory. The other six destinations remain Coming Soon. Work stops for owner review.
+Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. Phase 1 adds account management and a permission-controlled Admin directory. Phase 2A opens **The Commons** as In Development. The other five destinations remain Coming Soon. Work stops for owner review.
 
 ## Open the rebuild
 
@@ -25,6 +25,12 @@ The private local inbox is under `%USERPROFILE%\.serrian-tide-web-final\inbox`. 
 After sign-in, [the dashboard](http://127.0.0.1:3100/dashboard) opens directly to seven large animated scenes on the development server. Use the port printed at startup if it differs. No layout selection or browser reset is needed.
 
 Hover over a card or press Tab to see its action. Select a closed card to see its status. Staff can enter **Admin** from the fourth card. Choose its question mark for details. The pause button stops the scenes and the sky. With reduced motion enabled, the artwork stays still. **Take a Tour** works any time. Use the arrow keys or the on-screen buttons. Escape exits. Invitation choices follow your account.
+
+## Use The Commons
+
+Choose [The Commons](http://127.0.0.1:3100/commons) for community rooms and private conversations. In **People → Members**, find a member and choose **Add friend**. The other account can accept in **Friends**. Private messaging and presence start as friends-only. Open **Privacy** to change these settings. **Admin → Community Management** uses separate community permissions. See the [member and staff guide](docs/community.md).
+
+Run `npm run test:community` for database and policy tests. After a build run `npm run test:commons` for authenticated browser sessions, mobile layouts, delivery and permission changes. Both create their own disposable PostgreSQL instances.
 
 ## Manage an account
 
@@ -73,6 +79,8 @@ Remove-Item Env:SERRIAN_PREVIEW_PORT
 The authentication, dashboard and restart suites create disposable accounts and remove their own fixtures. Rate counters expire on their normal schedule. `npm run art:dashboard` regenerates the committed sheets offline from art/dashboard when authoring changes are approved. Ordinary startup requires no artwork build.
 
 ## Project records
+
+- [Phase 2A results and screenshots](docs/pass-reports/phase-2a.md) and [communication services](docs/community.md)
 
 - [Phase 1-M](docs/pass-reports/phase-1m.md), [engine contracts](docs/migration.md), [owner guide](docs/migration-owner.md) and [migration register](docs/migration-register.md)
 - [Phase 1 implementation and verification](docs/pass-reports/phase-1.md) and [account, authority and hosting contracts](docs/accounts-and-authority.md)

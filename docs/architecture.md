@@ -60,13 +60,17 @@ The [PostgreSQL migration planner](https://better-auth.com/docs/adapters/postgre
 
 ## Dashboard directory
 
-`src/features/directory/destinations.ts` is the single source of order, stable ID, title, subtitle, description, help, route, scene, status and future permission reference. The authenticated server page passes a filtered projection to the client. Development review can show all seven cards. A separate decision for each item controls visibility, entry and preview. Admin requires admin.enter. Development can show an inert Staff Only preview to others. The local production bundle omits that preview. Six ordinary areas remain Coming Soon. Each permitted staff section rechecks its own permission.
+`src/features/directory/destinations.ts` is the single source of order, stable ID, title, subtitle, description, help, route, scene, status and future permission reference. The authenticated server page passes a filtered projection to the client. Development review can show all seven cards. A separate decision for each item controls visibility, entry and preview. Admin requires admin.enter. Development can show an inert Staff Only preview to others. The local production bundle omits that preview. Five areas remain Coming Soon. The Commons permits development preview for authenticated active users. Each permitted staff section rechecks its own permission.
 
 For a future authorized release, update only the entry's status to `in-development` or `available` after the target and its server-side access checks exist. Extend the existing decision in page.tsx with the approved per-user policy and assign permission references. A Coming Soon item never gets a link. A preview requires explicit visibility and preview approval. An available item needs visibility and entry approval. Authorized cards use an ordinary link without waiting for animation. Unavailable ones are buttons. The independent help and badge controls are siblings. Keep authorization checks at each future resource.
 
 The owner approved Animated Windows in Pass 4A. The server-rendered markup declares each canvas at 176 × 96 from the first render. The scene fills the card width and retains that aspect ratio. There is no layout flag or stored layout choice. Invitation history is account-backed with a bridge for the old browser marker. Development visibility affects which cards appear and never changes their presentation.
 
 Each WebP stores a 176 × 96 environmental backdrop followed by four rows of eight 96 × 88 transparent frames. The player draws the backdrop and places the pose at (40, 4). The shared 125 ms clock updates visible canvases directly. IntersectionObserver, visibilitychange, the motion setting and explicit pause gate the clock. Action frames 8 through 31 play once and return to staggered idle frames 0 through 7. Reduced motion shows frame zero even when an image finishes loading later. Cleanup removes the clock, observers and event handlers. No React frame state or game runtime is involved.
+
+## Community communication
+
+See [The Commons](community.md) for the real-time service, context policy, history pagination, privacy, moderation and transfer design. The existing account is authoritative. Community Management reuses the permission registry and administration audit trail. A signed-in client uses server-sent events for invalidation, then fetches only its authorized projections. The protected account rehearsal remains independently isolated.
 
 ## Help contract
 

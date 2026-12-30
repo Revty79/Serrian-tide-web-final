@@ -24,6 +24,10 @@ The main and staff directories offer separate invitations. Dismissal, skipping, 
 
 Account and administrative pages use Shell, stepsFor, Tip and the same GuidedTour dialog. Provide specific explanations next to consequential changes. Build steps only from permitted, visible targets. Keep Help and question marks operable on touch and with optional hints disabled. Mention the difference between a plan and a Campaign host, publication and redistribution rights, monthly hosting, permanent exceptions and dedicated licenses. Explain when an action depends on the Website Owner or another account. No private session or identity data belongs in hints.
 
+## Community
+
+The Commons offers a first-visit invitation using the same account setting and a replayable eight-step tour for rooms, sending, private contact, friends, privacy and reports. The dashboard introduces these choices before entry. Short help buttons explain room access, unread numbers, message actions, presence, notices, blocking and reporting. Community Management filters the moderation tour to authorized controls. Reset invitations from Personal Preferences.
+
 ## Review checklist
 
 Verify header controls, status buttons and question marks by keyboard, mouse and touch. Check hint dismissal, focus restoration, the first and last cards, short screens, mobile positioning and replay. Run npm run test:dashboard with the local development server active. Run npm run test:phase1 after a build for account, staff and mobile tour verification. The full Help Center remains deferred.

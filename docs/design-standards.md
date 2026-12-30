@@ -33,12 +33,16 @@ Retain the Classic glass panel, linked Evanescent title, Begin your journey, gol
 The owner selected Layout B as the permanent dashboard in [Pass 4A](pass-reports/pass-4a.md). Use its large animated cards as the standard for future destination directories where they suit the task. Reuse the card, motion and guidance components where helpful. Other screens can use simpler controls and still artwork.
 
 - Maintain the Classic fantasy styling, glass panels, gold accents, authenticated welcome and compact header. Preserve the approved card dimensions, borders, lighting, typography, spacing and focus behavior.
-- Use the centralized destination definitions for order, titles, subtitles, descriptions, help, artwork, status and permission references. Six main destinations show Coming Soon. Admin opens only with permission. A development preview may show it as Staff Only. Keep each badge visible and each help control independent. Use a button to explain an unavailable area. Reserve links for destinations that the server permits the visitor to enter.
+- Use the centralized destination definitions for order, titles, subtitles, descriptions, help, artwork, status and permission references. Five main destinations show Coming Soon. The Commons shows In Development. Admin opens only with permission. A development preview may show it as Staff Only. Keep each badge visible and each help control independent. Use a button to explain an unavailable area. Reserve links for destinations that the server permits the visitor to enter.
 - Fill the card width with a 176 × 96 top-down pixel-art miniature environment. Keep its proportions, the divider above the text and the original framing. The artwork occupies roughly 50–54% of card height at the review sizes. Allow vertical scrolling on short screens.
 - Center each wrapped row. Start with four cards above three and step down to three, two and one column as space permits. Preserve the reading order, visible focus rings and 44px touch targets.
 - Keep sprite credits with the source art. Use crisp pixel edges, subtle staggered idle cycles and a short representative action on hover or keyboard focus. Return naturally to idle. Keep touch activation immediate. Provide accessible pause and resume controls and static reduced-motion poses.
 - Keep CPU use low with one eight-frame-per-second clock. Draw cached sheets directly to visible canvases and stop work in hidden tabs. Avoid per-frame React updates.
 - Provide contextual tooltips throughout, with keyboard and touch alternatives. Keep interactive tours optional and replayable. Highlight the actual target while keeping the instructions and controls reachable.
+
+## Communication
+
+Use Animated Windows for the Community Management entry. Keep the conversation itself readable with a quiet center column and the shared pixel-art tavern in navigation. Preserve the dark transparent panels, gold controls, visible focus, account motion settings and local pause. Use the same Rooms, Chat and People choices for a wide three-panel workspace and a single-panel phone view. Keep real names, text search, consent controls and delivery feedback usable without motion.
 
 ## Visual review
 
