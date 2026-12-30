@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { URL } from "node:url";
 
-export const files = ["0001-auth.sql","0002-foundation.sql"];
+export const files = ["0001-auth.sql","0002-foundation.sql","0003-hosting.sql"];
 export async function migration(client, apply) {
   const done = [];
   await client.query(apply ? "BEGIN" : "BEGIN READ ONLY");
@@ -31,6 +31,7 @@ export async function migration(client, apply) {
         (SELECT count(*) FROM "user")=(SELECT count(*) FROM membership_term WHERE source='free') AND
         (SELECT count(*) FROM membership_plan WHERE id IN ('god','creator','player','ascendant'))=4 AND
         (SELECT count(*) FROM staff_role WHERE protected)=1 AND
+        (SELECT count(*) FROM hosting_product)=3 AND
         (SELECT count(*) FROM pg_trigger WHERE tgname IN ('admit_session','member_defaults') AND tgenabled='O')=2 AS intact`);
       if (!r.intact) throw Error();
     }

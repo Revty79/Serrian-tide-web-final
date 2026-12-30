@@ -17,9 +17,15 @@ for (const upgrade of [false,true]) {
           await c.query(sql);
           await c.query("INSERT INTO auth_migration(version,checksum) VALUES($1,$2)",[files[0],createHash("sha256").update(sql).digest("hex")]);
           await c.query(`INSERT INTO "user"(id,name,email,username,"displayUsername") VALUES ('fixture','QA','qa@example.invalid','fixture','Fixture')`);
+          const second=(await readFile("migrations/"+files[1],"utf8")).replaceAll("\r\n","\n");
+          await c.query(second);
+          await c.query("INSERT INTO auth_migration(version,checksum) VALUES($1,$2)",[files[1],createHash("sha256").update(second).digest("hex")]);
+          await c.query("INSERT INTO allowance_grant(reference,user_id,resource,quantity,source,reason) VALUES('existing','fixture','worlds',2,'development','Preserve grant')");
         }
         step="apply";
-        if((await migration(c,true)).length!==(upgrade?1:2))throw Error();
+        if((await migration(c,true)).length!==(upgrade?1:3))throw Error();
+        if(upgrade&&(!(await c.query("SELECT FROM allowance_grant WHERE reference='existing' AND source='development' AND quantity=2 AND ends_at IS NULL")).rowCount||
+          (await c.query("SELECT FROM hosting_term")).rowCount))throw Error();
         if((await migration(c,true)).length)throw Error();
         step="integrity";
         if(!upgrade)await c.query(`INSERT INTO "user"(id,name,email,username,"displayUsername") VALUES ('fixture','QA','qa@example.invalid','fixture','Fixture')`);
