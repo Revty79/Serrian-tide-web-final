@@ -179,12 +179,12 @@ async function exercise({pool,env,restart}){
     await blocked(second);
     assert.notEqual(await login(second,username,current),"authenticated");
     assert.equal(await login(second,username,next),"authenticated");
-    step("staff-only destination and six animation cycles");
+    step("staff-only destination and seven animation cycles");
     await go("/dashboard");await shot("staff-dashboard");
     await page.getByRole("link",{name:"ADMIN",exact:true}).click();
     await page.waitForURL(origin+"/admin");
-    await page.waitForFunction(()=>globalThis.document.querySelectorAll("canvas[data-frame]").length===6);
-    await page.setViewportSize({width:1600,height:1080});await page.mouse.move(0,0);
+    await page.waitForFunction(()=>globalThis.document.querySelectorAll("canvas[data-frame]").length===7);
+    await page.setViewportSize({width:1600,height:1520});await page.mouse.move(0,0);
     await click("Dismiss tour invitation");
     await page.waitForTimeout(500);
     await shot("admin");

@@ -1,0 +1,8 @@
+.transfer :where(.panel,.tile) {scroll-margin-top:1.25rem}
+.transfer .tile>button {justify-self:start}
+.transfer progress {width:100%;accent-color:#ffdb83}
+.transfer .notice {position:sticky;bottom:1rem;z-index:1}
+.transfer .tile .check {color:var(--gold-text);font-weight:700}
+.transfer [id] {scroll-margin:1rem}
+.transfer .tile {overflow-wrap:anywhere}
+.transfer input[type=file]{max-width:100%}

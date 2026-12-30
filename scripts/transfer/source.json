@@ -1,0 +1,5783 @@
+{
+ "commit": "694f31a75492fe9c042d954e3ae5304915d30d3c",
+ "tag": "0195_campaign_creatures",
+ "history": "9e7156c60e13126083a54fc7c972b9a2c91bf11c58a3e8b03eeeef2d4739bac0",
+ "version": 1,
+ "tables": {
+  "account": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "issuer": "text",
+    "account_id": "text",
+    "provider_id": "text",
+    "user_id": "text",
+    "access_token": "text",
+    "refresh_token": "text",
+    "id_token": "text",
+    "access_token_expires_at": "timestamp",
+    "refresh_token_expires_at": "timestamp",
+    "scope": "text",
+    "password": "text",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+   },
+   "disposition": "T"
+  },
+  "armor_location_reference": {
+   "pk": [
+    "location_code"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "armor_locations": {
+   "pk": [
+    "item_id",
+    "location_code"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "armor_profiles": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "artwork_collection": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "owner_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "D"
+  },
+  "artwork_collection_asset": {
+   "pk": [
+    "collection_id",
+    "collection_version",
+    "asset_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "artwork_collection_version": {
+   "pk": [
+    "collection_id",
+    "version"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "collection_id": "text",
+    "version": "integer",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "artwork_grant": {
+   "pk": [
+    "collection_id",
+    "version",
+    "recipient_id"
+   ],
+   "refs": [
+    "recipient_id",
+    "issuer_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "collection_id": "text",
+    "version": "integer",
+    "recipient_id": "text",
+    "issuer_id": "text"
+   },
+   "disposition": "D"
+  },
+  "artwork_license_review": {
+   "pk": [
+    "asset_id",
+    "version",
+    "review_revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "artwork_operation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "P"
+  },
+  "artwork_publication": {
+   "pk": [
+    "collection_id",
+    "version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_asset": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "owner_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "D"
+  },
+  "atlas_asset_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "owner_id": "text"
+   },
+   "disposition": "P"
+  },
+  "atlas_asset_preference": {
+   "pk": [
+    "owner_id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "owner_id": "text"
+   },
+   "disposition": "D"
+  },
+  "atlas_asset_usage": {
+   "pk": [
+    "world_id",
+    "kind",
+    "map_id",
+    "revision",
+    "asset_id",
+    "asset_version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_asset_version": {
+   "pk": [
+    "asset_id",
+    "version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "atlas_composition": {
+   "pk": [
+    "world_id",
+    "kind",
+    "map_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_composition_version": {
+   "pk": [
+    "world_id",
+    "kind",
+    "map_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "atlas_pixel_artwork": {
+   "pk": [
+    "asset_id",
+    "version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_pixel_bundled_artwork": {
+   "pk": [
+    "asset_id",
+    "version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_source_parent": {
+   "pk": [
+    "source_id",
+    "parent_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_source_review": {
+   "pk": [
+    "source_id",
+    "revision"
+   ],
+   "refs": [
+    "reviewer_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "source_id": "text",
+    "revision": "integer",
+    "reviewer_id": "text"
+   },
+   "disposition": "D"
+  },
+  "atlas_source_rights": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "owner_id": "text"
+   },
+   "disposition": "D"
+  },
+  "atlas_source_use": {
+   "pk": [
+    "world_id",
+    "source_id",
+    "kind",
+    "target_id",
+    "version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_template": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "owner_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "D"
+  },
+  "atlas_template_asset_usage": {
+   "pk": [
+    "template_id",
+    "template_revision",
+    "asset_id",
+    "asset_version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "atlas_template_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "owner_id": "text"
+   },
+   "disposition": "P"
+  },
+  "atlas_template_version": {
+   "pk": [
+    "template_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "attribute_score_reference": {
+   "pk": [
+    "attribute_key",
+    "score"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "created_by_user_id": "text",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_allowed_derived_ability": {
+   "pk": [
+    "campaign_id",
+    "derived_ability_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_allowed_race": {
+   "pk": [
+    "campaign_id",
+    "race_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_allowed_system": {
+   "pk": [
+    "campaign_id",
+    "system"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "player_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "is_npc",
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "player_user_id": "text",
+    "is_npc": "boolean",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_character_active_condition": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_active_form": {
+   "pk": [
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_active_health": {
+   "pk": [
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_active_health_pool": {
+   "pk": [
+    "character_id",
+    "pool_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_active_mana": {
+   "pk": [
+    "character_id",
+    "system"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_active_modifier": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_attribute": {
+   "pk": [
+    "character_id",
+    "attribute_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_currency_holding": {
+   "pk": [
+    "character_id",
+    "currency_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_firearm_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_character_firearm_preparation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id",
+    "resolved_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "created_by_user_id": "text",
+    "resolved_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_character_firearm_state": {
+   "pk": [
+    "item_instance_id"
+   ],
+   "refs": [
+    "initialized_by_user_id",
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "item_instance_id": "integer",
+    "initialized_by_user_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_character_injury": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_item": {
+   "pk": [
+    "character_id",
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_item_equipment_state": {
+   "pk": [
+    "character_id",
+    "item_id",
+    "state"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_item_instance": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_profile": {
+   "pk": [
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_skill_allocation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_spell_document": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_character_weapon_override": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_creature": {
+   "pk": [
+    "campaign_id",
+    "creature_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_creature_npc_profile": {
+   "pk": [
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_creature_selection": {
+   "pk": [
+    "campaign_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_derived_currency": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_inventory_item": {
+   "pk": [
+    "campaign_id",
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_inventory_tag": {
+   "pk": [
+    "campaign_id",
+    "tag_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_invitation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor",
+    "recipient"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text",
+    "recipient": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_player": {
+   "pk": [
+    "campaign_id",
+    "user_id"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "campaign_id": "integer",
+    "user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_race": {
+   "pk": [
+    "campaign_id",
+    "race_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_called_check_batch": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "issued_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "issued_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_called_check_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_called_check_request": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "revealed_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "revealed_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_effect_duration_binding": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_action_declaration": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id",
+    "locked_by_user_id",
+    "committed_by_user_id",
+    "ended_by_user_id",
+    "defense_resolved_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "defense_resolved_by_user_id": "text",
+    "created_by_user_id": "text",
+    "locked_by_user_id": "text",
+    "committed_by_user_id": "text",
+    "ended_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_encounter_action_declaration_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_encounter_declaration_checkpoint": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_effect": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "amended_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "amended_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_encounter_effect_plan": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id",
+    "reviewed_by_user_id",
+    "applied_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "created_by_user_id": "text",
+    "reviewed_by_user_id": "text",
+    "applied_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_encounter_effect_plan_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_encounter_firearm_attack": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id",
+    "fired_by_user_id",
+    "cancelled_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "created_by_user_id": "text",
+    "fired_by_user_id": "text",
+    "cancelled_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_encounter_firearm_attack_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_encounter_firearm_bullet": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_initiative": {
+   "pk": [
+    "encounter_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_initiative_participant": {
+   "pk": [
+    "encounter_id",
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_participant": {
+   "pk": [
+    "encounter_id",
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_pending_action": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_pending_action_source": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_reaction": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "declared_by_user_id",
+    "god_approved_by_user_id",
+    "ruled_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "declared_by_user_id": "text",
+    "god_approved_by_user_id": "text",
+    "ruled_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_encounter_reaction_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_encounter_responder_opportunity": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id",
+    "reconciled_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "created_by_user_id": "text",
+    "reconciled_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_encounter_reward": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_encounter_reward_decision": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "awarded_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "awarded_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_high_low_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_high_low_request": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "caller_user_id",
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "caller_user_id": "text",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_periodic_health_effect": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_player_ruling_request": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "requested_by_user_id",
+    "resolved_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "requested_by_user_id": "text",
+    "resolved_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_player_ruling_request_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "campaign_session_prepared_shop": {
+   "pk": [
+    "session_id",
+    "shop_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_prepared_town": {
+   "pk": [
+    "session_id",
+    "town_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_roll": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "recorded_by_user_id",
+    "voided_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "recorded_by_user_id": "text",
+    "voided_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_roll_amendment": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_roster": {
+   "pk": [
+    "session_id",
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene_member": {
+   "pk": [
+    "scene_id",
+    "character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene_shop": {
+   "pk": [
+    "scene_id",
+    "shop_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene_shop_visit": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "started_by_user_id",
+    "ended_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "started_by_user_id": "text",
+    "ended_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_scene_shop_visit_member": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "entered_by_user_id",
+    "exited_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "entered_by_user_id": "text",
+    "exited_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "campaign_session_scene_town": {
+   "pk": [
+    "scene_id",
+    "town_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene_town_npc": {
+   "pk": [
+    "scene_id",
+    "town_id",
+    "npc_character_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene_town_place": {
+   "pk": [
+    "scene_id",
+    "town_id",
+    "place_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_session_scene_town_shop": {
+   "pk": [
+    "scene_id",
+    "town_id",
+    "shop_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "campaign_skill_exclusion": {
+   "pk": [
+    "campaign_id",
+    "path_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "catalog_visibility_activation": {
+   "pk": [
+    "manifest_hash"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "catalog_visibility_scope_activation": {
+   "pk": [
+    "catalog_key"
+   ],
+   "refs": [
+    "activated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "catalog_key": "text",
+    "activated_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "challenge_rating_reference": {
+   "pk": [
+    "challenge_rating"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "character_derived_ability": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "acquired_by_user_id",
+    "revoked_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "acquired_by_user_id": "text",
+    "revoked_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "character_derived_ability_recharge": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "character_derived_ability_use": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "chat_message": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_user_id",
+    "deleted_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "deleted_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "author_user_id": "text",
+    "deleted_at": "timestamp",
+    "deleted_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "chat_room": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "chat_room_member": {
+   "pk": [
+    "room_id",
+    "user_id"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "room_id": "integer",
+    "user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "companion_disposition_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "companion_profile": {
+   "pk": [
+    "character_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "character_id": "integer",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "companion_profile_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "companion_profile_role": {
+   "pk": [
+    "character_id",
+    "role"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "container_profiles": {
+   "pk": [
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_abilities": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_ability_effects": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_attacks": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_attributes": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_defenses": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_evolution_events": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "executed_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "executed_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "creature_evolution_paths": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_evolution_requirements": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_form_access_requirements": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_form_skill_links": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_forms": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_hit_locations": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_hp_pools": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_movement": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_skill_links": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_uses": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_variants": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creature_vessel_profile": {
+   "pk": [
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "creatures": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "canon_marked_by_user_id",
+    "created_by_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "canon_marked_by_user_id": "text",
+    "created_by_user_id": "text",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "defense_skill_path_mapping": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "derived_ability": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "canon_marked_by_user_id",
+    "created_by_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "canon_marked_by_user_id": "text",
+    "created_by_user_id": "text",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "derived_ability_cost": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "derived_ability_effect": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "derived_ability_requirement": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "derived_ability_trigger": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "derived_ability_use_condition": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "derived_ability_use_limit": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "evolution_destination_creation": {
+   "pk": [
+    "request_key"
+   ],
+   "refs": [],
+   "soft": [
+    "actor_user_id"
+   ],
+   "markers": [],
+   "signatures": {
+    "request_key": "text",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "firearm_magazine_attachment": {
+   "pk": [
+    "weapon_instance_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "form_transition_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "form_transition_request": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "form_use_reset_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "inventory_container_access": {
+   "pk": [
+    "instance_id"
+   ],
+   "refs": [],
+   "soft": [
+    "actor_user_id"
+   ],
+   "markers": [],
+   "signatures": {
+    "instance_id": "integer",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "inventory_container_substance": {
+   "pk": [
+    "instance_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "inventory_custody_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [
+    "actor_user_id"
+   ],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "inventory_instance_custody": {
+   "pk": [
+    "instance_id"
+   ],
+   "refs": [],
+   "soft": [
+    "actor_user_id"
+   ],
+   "markers": [],
+   "signatures": {
+    "instance_id": "integer",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "inventory_instance_location": {
+   "pk": [
+    "instance_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "inventory_stack_custody": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [
+    "actor_user_id"
+   ],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "inventory_stack_location": {
+   "pk": [
+    "character_id",
+    "item_id",
+    "container_instance_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_armor_damage_modifiers": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_creature_grant": {
+   "pk": [
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_effects": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_passive_effects": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_power_constructions": {
+   "pk": [
+    "item_power_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_power_effects": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_power_resources": {
+   "pk": [
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_power_sources": {
+   "pk": [
+    "item_power_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_powers": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_properties": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_rules": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_runtime_profiles": {
+   "pk": [
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_tag_links": {
+   "pk": [
+    "item_id",
+    "tag_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "item_tags_catalog": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "items": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "canon_marked_by_user_id",
+    "created_by_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "canon_marked_by_user_id": "text",
+    "created_by_user_id": "text",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "lifecycle_audit_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [
+    "owner_user_id_snapshot"
+   ],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "owner_user_id_snapshot": "text",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "magazine_ammunition": {
+   "pk": [
+    "magazine_item_id",
+    "ammunition_item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "magazine_inventory_operation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "magazine_profiles": {
+   "pk": [
+    "item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "owned_creature_disposition": {
+   "pk": [
+    "character_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "character_id": "integer",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "race_attribute_caps": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_evolution_events": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "executed_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "executed_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "race_evolution_paths": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_evolution_requirements": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_form_access_requirements": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_form_movement_modes": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_form_natural_attacks": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_form_natural_protection_locations": {
+   "pk": [
+    "protection_id",
+    "location_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_form_natural_protections": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_form_skill_links": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_forms": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_movement_modes": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_natural_attacks": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_natural_protection_locations": {
+   "pk": [
+    "protection_id",
+    "location_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_natural_protections": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "race_skill_links": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "races": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "canon_marked_by_user_id",
+    "created_by_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "canon_marked_by_user_id": "text",
+    "created_by_user_id": "text",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "session": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "R"
+  },
+  "session_chat_message": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "D"
+  },
+  "shop": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "shop_commerce_operation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "shop_money_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "shop_offering": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "shop_resale_creature": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "shop_resale_item_instance": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "shop_staff_assignment": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "shop_transaction": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "completed_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "completed_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "shop_transaction_creature": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "shop_transaction_line": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "shop_transaction_request": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "requested_by_user_id",
+    "resolved_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "requested_by_user_id": "text",
+    "resolved_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "shop_transaction_request_line": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "site_appearance_setting": {
+   "pk": [
+    "key"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "key": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "skill": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "canon_marked_by_user_id",
+    "created_by_user_id",
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "canon_marked_by_user_id": "text",
+    "created_by_user_id": "text",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "skill_extension": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "skill_relationship": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "sprite_appearance_pin": {
+   "pk": [
+    "target_id",
+    "revision",
+    "collection_id",
+    "collection_version",
+    "asset_id",
+    "asset_version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "sprite_appearance_target": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "sprite_appearance_version": {
+   "pk": [
+    "target_id",
+    "revision"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "target_id": "text",
+    "revision": "integer",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "sprite_bundled_asset": {
+   "pk": [
+    "asset_id",
+    "version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "tabletop_award_supplement": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "D"
+  },
+  "tabletop_closeout_award": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "tabletop_closeout_award_decision": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "awarded_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "awarded_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "tabletop_live_decision": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "P"
+  },
+  "tabletop_map_state": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "D"
+  },
+  "tabletop_moment": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "D"
+  },
+  "tabletop_preparation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "D"
+  },
+  "tabletop_receipt": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor": "text"
+   },
+   "disposition": "P"
+  },
+  "tabletop_source_use_event": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "tabletop_source_use_request": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "requested_by_user_id",
+    "ruled_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "requested_by_user_id": "text",
+    "ruled_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "town": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "town_npc_association": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "town_place": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "archived_by_user_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "serial",
+    "archived_at": "timestamp",
+    "archived_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "town_shop_membership": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "user": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "name": "text",
+    "email": "text",
+    "email_verified": "boolean",
+    "image": "text",
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "username": "text",
+    "display_username": "text"
+   },
+   "disposition": "T"
+  },
+  "user_catalog_preferences": {
+   "pk": [
+    "user_id"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "user_id": "text",
+    "race_visibility": "text",
+    "creature_visibility": "text",
+    "skill_visibility": "text",
+    "derived_ability_visibility": "text",
+    "equipment_visibility": "text",
+    "inventory_visibility": "text",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+   },
+   "disposition": "T"
+  },
+  "user_password_recovery_code": {
+   "pk": [
+    "code_hash"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "R"
+  },
+  "user_role": {
+   "pk": [
+    "user_id",
+    "role"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "user_id": "text",
+    "role": "serrian_role",
+    "created_at": "timestamp"
+   },
+   "disposition": "T"
+  },
+  "verification": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "R"
+  },
+  "weapon_firing_modes": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "weapon_magazines": {
+   "pk": [
+    "weapon_profile_id",
+    "magazine_item_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "weapon_profiles": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "weapon_skill_path_mappings": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "owner_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "text",
+    "owner_id": "text",
+    "archived_at": "timestamp"
+   },
+   "disposition": "D"
+  },
+  "world_access_audit": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id",
+    "target_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "actor_id": "text",
+    "target_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_access_invitation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "inviter_id",
+    "invitee_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "inviter_id": "text",
+    "invitee_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_access_participant": {
+   "pk": [
+    "world_id",
+    "user_id"
+   ],
+   "refs": [
+    "user_id",
+    "granted_by"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "world_id": "text",
+    "user_id": "text",
+    "granted_by": "text"
+   },
+   "disposition": "D"
+  },
+  "world_agreement_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_appointment_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_artwork": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_artwork_version": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "revision": "integer",
+    "created_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_assignment_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_atlas_connection": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_atlas_drawing": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_atlas_dungeon_shape": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_atlas_feature": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_atlas_interior_shape": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_atlas_map": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_atlas_milestone_receipt": {
+   "pk": [
+    "world_id",
+    "timeline_id",
+    "request_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_atlas_settlement_shape": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_authoring_selection": {
+   "pk": [
+    "user_id"
+   ],
+   "refs": [
+    "user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_belief_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_building_floor": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_building_floor_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_building_floor_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_building_interior": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_building_interior_source": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar_adoption": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar_anchor": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar_entry_date": {
+   "pk": [
+    "entry_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar_history": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_calendar_preference": {
+   "pk": [
+    "world_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar_reform": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_calendar_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_campaign_context": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_campaign_context_change": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_campaign_continuity": {
+   "pk": [
+    "context_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_campaign_home": {
+   "pk": [
+    "campaign_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_canon_copy": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_canon_copy_identity": {
+   "pk": [
+    "request_id",
+    "source_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_canon_copy_row": {
+   "pk": [
+    "request_id",
+    "family",
+    "record_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_categorical_raster_view": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_celestial_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_chronology_preference": {
+   "pk": [
+    "world_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_civilization_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_claim_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_classification_tag": {
+   "pk": [
+    "world_id",
+    "tag_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_conflict_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_continuity_operation": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_continuity_preview": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_continuity_record": {
+   "pk": [
+    "context_id",
+    "source_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_continuity_unit": {
+   "pk": [
+    "context_id",
+    "unit_key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_cosmic_connection_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_cosmic_framework_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_cosmic_principle_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_craft": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_craft_connection": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_craft_connection_version": {
+   "pk": [
+    "connection_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_craft_deck": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_craft_deck_version": {
+   "pk": [
+    "deck_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_craft_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_craft_placement": {
+   "pk": [
+    "craft_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_craft_version": {
+   "pk": [
+    "craft_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_creation_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_culture_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_dating_system": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_day_reference": {
+   "pk": [
+    "world_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_dungeon_entity": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_dungeon_level": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_dungeon_site": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_editor_lease": {
+   "pk": [
+    "world_id"
+   ],
+   "refs": [
+    "holder_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "world_id": "text",
+    "holder_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_entry_era": {
+   "pk": [
+    "entry_id",
+    "era_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_environment": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_environment_version": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "revision": "integer",
+    "created_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_gameplay_mapping": {
+   "pk": [
+    "context_id",
+    "family",
+    "definition_id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "context_id": "text",
+    "family": "text",
+    "definition_id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_geo_dataset": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "importer_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "importer_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_geo_feature": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_geo_head": {
+   "pk": [
+    "feature_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_geo_part": {
+   "pk": [
+    "version_id",
+    "part",
+    "box",
+    "algorithm_version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_geo_surface": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_geo_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "author_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "P"
+  },
+  "world_geo_view": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_geography": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_government_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_historical_entry": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_historical_era": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_history_head": {
+   "pk": [
+    "timeline_id",
+    "entity_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_history_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_history_version_entity": {
+   "pk": [
+    "version_id",
+    "target_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_history_version_era": {
+   "pk": [
+    "version_id",
+    "era_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_hydrology": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_hydrology_version": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "revision": "integer",
+    "created_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_individual_name": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_individual_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_institution_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_interior_entity": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_interior_floor": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_labels": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_labels_version": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "revision": "integer",
+    "created_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_language_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_link_head": {
+   "pk": [
+    "timeline_id",
+    "link_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_link_identity": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_link_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "author_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "P"
+  },
+  "world_lore_change": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "serial",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_lore_geography": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_lore_head": {
+   "pk": [
+    "timeline_id",
+    "entity_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_lore_history": {
+   "pk": [
+    "version_id",
+    "entity_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_lore_identity": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_lore_participant": {
+   "pk": [
+    "version_id",
+    "position"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_lore_period": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_lore_section": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_lore_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "author_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "P"
+  },
+  "world_map_appearance": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_map_canvas": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_connection_head": {
+   "pk": [
+    "timeline_id",
+    "connection_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_connection_history": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_map_connection_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [
+    "author_id"
+   ],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "archived": "boolean",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_map_place": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_region": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_map_region_footprint": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_map_state": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_asset_pin": {
+   "pk": [
+    "component_id",
+    "asset_id",
+    "asset_version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_component": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "author_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_map_state_component_ref": {
+   "pk": [
+    "version_id",
+    "key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_geography": {
+   "pk": [
+    "version_id",
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_head": {
+   "pk": [
+    "timeline_id",
+    "state_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_native_dependency": {
+   "pk": [
+    "version_id",
+    "source_version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_native_request": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_map_state_object": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_state_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [
+    "author_id"
+   ],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "archived": "boolean",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_map_style": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_map_territory": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_territory_boundary": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_map_territory_history": {
+   "pk": [
+    "version_id",
+    "territory_id",
+    "entity_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_map_territory_lore": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_membership_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_network_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_office_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_organization_role_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_organization_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_origin_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_people_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_pixel_appearance": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_appearance_choice": {
+   "pk": [
+    "location_id",
+    "world_id",
+    "timeline_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_asset_use": {
+   "pk": [
+    "map_id",
+    "revision",
+    "asset_id",
+    "asset_version"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_chunk": {
+   "pk": [
+    "hash"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_chunk_overview": {
+   "pk": [
+    "hash"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "B"
+  },
+  "world_pixel_construction_use": {
+   "pk": [
+    "map_id",
+    "revision",
+    "instance_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_map": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id",
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text",
+    "author_id": "text",
+    "archived_at": "timestamp"
+   },
+   "disposition": "D"
+  },
+  "world_pixel_map_checkpoint": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_pixel_map_version": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "revision": "integer",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_pixel_parent_use": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_structure_use": {
+   "pk": [
+    "map_id",
+    "revision",
+    "object_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_pixel_transition": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "creator_id",
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {
+    "id": "text",
+    "creator_id": "text",
+    "author_id": "text",
+    "archived_at": "timestamp"
+   },
+   "disposition": "D"
+  },
+  "world_pixel_transition_version": {
+   "pk": [
+    "transition_id",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_place_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_place_person": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_polity_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_population_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_raster_asset": {
+   "pk": [
+    "version_id",
+    "key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_raster_head": {
+   "pk": [
+    "source_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_raster_source": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_raster_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "id": "text",
+    "author_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "P"
+  },
+  "world_raster_view": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_realm_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_region_hierarchy": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_region_hierarchy_change": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_regional_edit": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "created_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_relationship_period": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_relationship_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_settlement_entity": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_settlement_history": {
+   "pk": [
+    "geography_id",
+    "entry_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_settlement_membership": {
+   "pk": [],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_settlement_profile": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_shop": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_shop_location": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_shop_offering": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_sky_calendar_binding": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_sky_calendar_link_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_sky_cycle_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_sky_observation_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_sky_phase": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_sky_rule": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_source_blob": {
+   "pk": [
+    "hash"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_source_record": {
+   "pk": [
+    "release_id",
+    "key"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_source_release": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "owner_id",
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "owner_id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_species_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_story_context": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_story_source": {
+   "pk": [
+    "version_id",
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_story_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_terrain": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_terrain_material": {
+   "pk": [
+    "map_id"
+   ],
+   "refs": [
+    "updated_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "updated_by_user_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_terrain_material_version": {
+   "pk": [
+    "map_id",
+    "revision"
+   ],
+   "refs": [
+    "created_by_user_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "map_id": "text",
+    "revision": "integer",
+    "created_by_user_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_terrain_refinement": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_terrain_refinement_geometry": {
+   "pk": [
+    "refinement_id",
+    "from_revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_terrain_refinement_tile": {
+   "pk": [
+    "refinement_id",
+    "lod",
+    "tile_x",
+    "tile_y",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_terrain_refinement_version": {
+   "pk": [
+    "refinement_id",
+    "revision"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "refinement_id": "text",
+    "revision": "integer",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_terrain_relief_group": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "author_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_terrain_tile": {
+   "pk": [
+    "terrain_id",
+    "detail_level",
+    "tile_x",
+    "tile_y",
+    "revision"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_terrain_transfer": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_terrain_transfer_tile": {
+   "pk": [
+    "request_id",
+    "tile_x",
+    "tile_y"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_terrain_version": {
+   "pk": [
+    "terrain_id",
+    "revision"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "terrain_id": "text",
+    "revision": "integer",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_timeline": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_town_map": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_town_map_version": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text",
+    "archived": "boolean"
+   },
+   "disposition": "P"
+  },
+  "world_town_place": {
+   "pk": [
+    "geography_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_town_resident": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived_at"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_tradition_version": {
+   "pk": [
+    "version_id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_underground_connection": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_underground_level": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_underground_operation": {
+   "pk": [
+    "request_id"
+   ],
+   "refs": [
+    "author_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "request_id": "text",
+    "author_id": "text"
+   },
+   "disposition": "P"
+  },
+  "world_underground_site": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [
+    "archived"
+   ],
+   "signatures": {},
+   "disposition": "D"
+  },
+  "world_underground_version": {
+   "pk": [
+    "id"
+   ],
+   "refs": [],
+   "soft": [],
+   "markers": [],
+   "signatures": {},
+   "disposition": "P"
+  },
+  "world_usage_change": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "actor_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "actor_id": "text"
+   },
+   "disposition": "D"
+  },
+  "world_usage_grant": {
+   "pk": [
+    "id"
+   ],
+   "refs": [
+    "recipient_id",
+    "issuer_id"
+   ],
+   "soft": [],
+   "markers": [],
+   "signatures": {
+    "id": "text",
+    "recipient_id": "text",
+    "issuer_id": "text"
+   },
+   "disposition": "D"
+  }
+ },
+ "views": [
+  "public.world_lore_display"
+ ],
+ "enums": [
+  "public.serrian_role",
+  "public.campaign_currency_system",
+  "public.campaign_fate_point_method",
+  "public.campaign_system",
+  "public.character_derived_ability_acquisition_method",
+  "public.derived_ability_acquisition_type",
+  "public.derived_ability_activation_type",
+  "public.derived_ability_requirement_scope",
+  "public.campaign_session_called_check_source_kind",
+  "public.campaign_session_called_check_status",
+  "public.campaign_session_effect_duration_binding_status",
+  "public.campaign_session_encounter_action_declaration_status",
+  "public.campaign_session_encounter_action_resolution_status",
+  "public.campaign_session_encounter_action_source_kind",
+  "public.campaign_session_encounter_effect_plan_status",
+  "public.campaign_session_encounter_effect_status",
+  "public.campaign_session_encounter_initiative_participant_status",
+  "public.campaign_session_encounter_initiative_status",
+  "public.campaign_session_encounter_pending_action_status",
+  "public.campaign_session_encounter_reaction_status",
+  "public.campaign_session_encounter_reaction_type",
+  "public.campaign_session_encounter_responder_opportunity_source",
+  "public.campaign_session_encounter_responder_opportunity_status",
+  "public.campaign_session_encounter_reward_kind",
+  "public.campaign_session_encounter_status",
+  "public.campaign_session_encounter_type",
+  "public.campaign_session_high_low_mode",
+  "public.campaign_session_high_low_side",
+  "public.campaign_session_player_ruling_request_status",
+  "public.campaign_session_player_ruling_request_type",
+  "public.campaign_session_roll_amendment_kind",
+  "public.campaign_session_roll_method",
+  "public.campaign_session_roll_purpose",
+  "public.campaign_session_roll_status",
+  "public.campaign_session_roll_visibility",
+  "public.campaign_session_scene_status",
+  "public.campaign_session_status",
+  "public.shop_commerce_operation_kind",
+  "public.shop_money_event_kind",
+  "public.shop_resale_instance_status",
+  "public.shop_transaction_kind",
+  "public.shop_transaction_request_kind",
+  "public.shop_transaction_request_status",
+  "public.shop_visit_member_exit_kind",
+  "public.shop_visit_member_status",
+  "public.shop_visit_mode",
+  "public.shop_visit_placement_kind",
+  "public.shop_visit_status",
+  "public.tabletop_source_use_status",
+  "public.chat_message_status",
+  "public.chat_room_scope"
+ ]
+}

@@ -19,12 +19,13 @@ export async function sparePort(){
 }
 
 // Test-only cluster. Never reuse a service, its files, credentials or inherited PG settings.
-export async function isolated(run) {
+export async function temporaryPostgres(run) {
   const root=await mkdtemp(join(tmpdir(),"serrian-phase1-"));
   const data=join(root,"data");
   const port=await sparePort();
   const key=randomBytes(32).toString("hex");
-  const host="127.0.0.1",user="serrian_tide_app",database="serrian_tide_dev_rebuild";
+  const host="127.0.0.1",user="serrian_tide_app";
+  const database="serrian_tide_dev_rebuild";
   const env={SERRIAN_ENV:"local-development",DATABASE_URL:"postgresql://"+user+":"+key+"@"+host+":"+port+"/"+database,
     BETTER_AUTH_SECRET:randomBytes(48).toString("base64url"),AUTH_LOCAL_INBOX:"false",AUTH_REQUIRE_VERIFICATION:"false",AUTH_HTTPS:"false"};
   function pg(command,args,input) {
@@ -43,7 +44,6 @@ export async function isolated(run) {
     pg("pg_ctl",["-D",data,"-m","fast","-w","stop"]);
     up=false;
   }
-  let pool;
   try{
     const temp=join(root,"private");
     await writeFile(temp,key+"\n",{mode:0o600});
@@ -51,14 +51,24 @@ export async function isolated(run) {
     await unlink(temp);
     start();
     const connect=["-h",host,"-p",String(port),"-U",user,"--no-password"];
-    pg("createdb",[...connect,"--owner="+user,database]);
+    await run({root,pg,host,port,key,user,connect,start,stop,env});
+  }finally{
+    if(up)stop();
+    if(!up&&dirname(root)===tmpdir()&&/^serrian-phase1-[\w-]+$/.test(basename(root)))await rm(root,{recursive:true,maxRetries:5});
+  }
+}
+
+export async function isolated(run){
+ return temporaryPostgres(async({pg,user,connect,start,stop,env})=>{
+  let pool;
+  try{
+    pg("createdb",[...connect,"--owner="+user,"serrian_tide_dev_rebuild"]);
     pool=createPool(env);
     await run({pool,env,async restart(){
       await pool.end();stop();start();pool=createPool(env);return pool;
     }});
   }finally{
     if(pool&&!pool.ended)await pool.end();
-    if(up)stop();
-    if(!up&&dirname(root)===tmpdir()&&/^serrian-phase1-[\w-]+$/.test(basename(root)))await rm(root,{recursive:true,maxRetries:5});
   }
+ });
 }

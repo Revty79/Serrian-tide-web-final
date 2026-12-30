@@ -126,5 +126,27 @@ function overview(t,f){
   const a=(f<0?t/8:f/24)*Math.PI*2;
   star(48+Math.cos(a)*30,y+Math.sin(a)*8+9*Math.cos(a),ivory,2);
 }
+function migration(t,f){
+  base(t,"875139");
+  for(const x of [7,68]){
+    rect(x-2,17,25,48,ink);rect(x,18,21,46,wood);
+    for(let y=20;y<=50;y+=15){
+      rect(x+1,y,19,12,dark);
+      for(let i=0;i<5;i++){
+        const h=7+(i+y)%5,u=x+2+3*i;
+        rect(u,y+12-h,3,h,["ac4860","5d65af","47988e","ad6a37","8866ab"][i]);
+        rect(u,y+14-h,2,1,light);
+      }
+      rect(x-1,y+12,23,1,gold);
+    }
+    lamp(x+10,14,t);
+  }
+  sprite("warden",47,70,6+(t<4?0:5),1.1,1.6);
+  const x=f<0?28:26+Math.min(40,f*3);
+  const y=f<0?45+wave[t]:45-Math.round(18*Math.sin(Math.min(f,14)*Math.PI/14));
+  glow(x,y,15,light,.55);scroll(x-6,y-7,12,14);
+  for(let i=-3;i<=2;i+=3)rect(x-4,y+i,8,1,wood);
+  if(f>=12){glow(x,y+4,15,aqua,.7);oval(x,y+4,4,4,"bd2647");star(x,y+4,ivory,2);star(x+7,y-6+wave[t],shine,2);}
+}
 export const offices={users:["commons",users],roles:["heavens",roles],memberships:["realms",memberships],
-  allowances:["shop",allowances],activity:["admin",activity],overview:["worlds",overview]};
+  allowances:["shop",allowances],activity:["admin",activity],overview:["worlds",overview],migration:["admin",migration]};
