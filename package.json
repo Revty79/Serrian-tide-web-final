@@ -20,7 +20,9 @@
     "test:restart": "node --experimental-strip-types tests/restart.mjs",
     "test:directory": "node --experimental-strip-types --test tests/directory.mjs",
     "test:dashboard": "node --experimental-strip-types tests/dashboard.mjs",
-    "art:dashboard": "node art/dashboard/build.mjs"
+    "art:dashboard": "node art/dashboard/build.mjs",
+    "db:backup": "node --experimental-strip-types scripts/backup.mjs",
+    "test:migrations": "node --experimental-strip-types tests/migrations.mjs"
   },
   "dependencies": {
     "@floating-ui/react": "0.27.20",

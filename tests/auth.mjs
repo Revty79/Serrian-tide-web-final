@@ -138,8 +138,9 @@ try {
     WHERE u.username=$1`, [first.username.toLowerCase()]);
   check(user.hashed && user.short && !user.emailVerified && user.displayUsername === first.username &&
     user.email === first.email.toLowerCase() && user.providerId === "credential");
-  check((await pool.query(`SELECT 1 FROM information_schema.columns WHERE table_schema='public'
-    AND (column_name ILIKE '%role%' OR column_name ILIKE '%admin%')`)).rowCount === 0);
+  check((await pool.query(`SELECT 1 FROM effective_membership m WHERE m.user_id=$1 AND m.plan='player'
+    AND NOT EXISTS(SELECT FROM website_owner WHERE user_id=$1)
+    AND NOT EXISTS(SELECT FROM staff_assignment WHERE user_id=$1)`, [user.id])).rowCount === 1);
   for (const dest of ["/dashboard", "/login", "/login?tab=create", "/register"]) {
     await page.goto(dest);
     await welcome(page, first);
@@ -149,7 +150,7 @@ try {
   await page.evaluate(() => globalThis.document.fonts.ready);
   for (const [width, height] of [[1366,768],[360,800]]) {
     await page.setViewportSize({ width, height });
-    await page.screenshot({ path: "artifacts/pass-4a/auth-" + width + ".png" });
+    await page.screenshot({ path: "artifacts/phase1/auth-" + width + ".png" });
   }
   step("Duplicate username, mixed case, duplicate email and simultaneous registration");
   for (const fields of [{ username: first.username }, { username: first.username.toUpperCase() }, { email: first.email.toUpperCase() }]) {

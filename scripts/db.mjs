@@ -1,6 +1,6 @@
 import console from "node:console";
 import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
+import { migration } from "./migrations.mjs";
 import process from "node:process";
 import { parseEnv } from "node:util";
 import { getMigrations } from "better-auth/db/migration";
@@ -8,7 +8,7 @@ import { createPool } from "../src/server/database.ts";
 import { authSchema } from "../src/server/schema.ts";
 
 const migrate = process.argv[2] === "migrate";
-const file = "0001-auth.sql";
+
 let pool;
 try {
   const local = parseEnv(await readFile(".env.local", "utf8"));
@@ -30,31 +30,11 @@ try {
   console.log("Verified local-development on loopback", info);
   if (!info.permitted || (!info.initialized && info.relations !== 0)) throw new Error();
 
-  if (migrate) {
-    const sql = (await readFile("migrations/" + file, "utf8")).replaceAll("\r\n", "\n");
-    const digest = createHash("sha256").update(sql).digest("hex");
-    const client = await pool.connect();
-    try {
-      await client.query("BEGIN");
-      await client.query("SELECT pg_advisory_xact_lock(70137201)");
-      const { rows: [state] } = await client.query("SELECT to_regclass('public.auth_migration') IS NOT NULL AS applied");
-      if (!state.applied) {
-        await client.query(sql);
-        await client.query("INSERT INTO auth_migration (version, checksum) VALUES ($1, $2)", [file, digest]);
-        console.log("Prepared", file);
-      } else {
-        const { rowCount } = await client.query("SELECT 1 FROM auth_migration WHERE version=$1 AND checksum=$2", [file, digest]);
-        if (rowCount !== 1) throw new Error();
-        console.log("Already applied, checksum verified. No changes.");
-      }
-      await client.query("COMMIT");
-    } catch {
-      await client.query("ROLLBACK");
-      throw new Error();
-    } finally {
-      client.release();
-    }
-  }
+  const client = await pool.connect();
+  try {
+    const files = await migration(client,migrate);
+    console.log(migrate?"Applied":"Pending", files.length ? files : "none. All checksums verified.");
+  } finally { client.release(); }
   const plan = await getMigrations(authSchema(pool));
   const outstanding = plan.toBeCreated.length + plan.toBeAdded.length + plan.toBeAddedIndexes.length
     + plan.schemaProblems.length + plan.unsafeChanges.length;
