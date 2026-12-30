@@ -22,7 +22,7 @@ export function Preview({kind,d,entries}:{kind:Kind;d:Data;entries:Entry[]}){
     const guide=guidance[cr.finalRating-1];
     return <div className="stack tile" key={i}><h4>{str(form,"name")||"Normal form"} · {str(form,"size")}</h4>
       <div className="row">{form.illustration&&<Sprite value={str(form,"illustration")} data={{}}/>}
-      {rows(form,"layers").length>0&&<div style={{display:"grid",overflow:"hidden"}}>{rows(form,"layers").map((layer,j)=><div key={j} style={{gridArea:"1/1",transform:"translate("+(+layer.x||0)+"px,"+(+layer.y||0)+"px)"}}>
+      {rows(form,"layers").length>0&&<div style={{display:"grid",overflow:"hidden"}}>{rows(form,"layers").filter(layer=>layer.art).map((layer,j)=><div key={j} style={{gridArea:"1/1",transform:"translate("+(+layer.x||0)+"px,"+(+layer.y||0)+"px)"}}>
         <Sprite value={str(layer,"art")} data={entries.find(e=>e.id===pin(str(layer,"art")).id)?.body??{}} frame={+layer.frame||0} row={+layer.direction||0}/></div>)}</div>}</div>
       {kind==="creatures"?<>
         <p>HP {hp.finalTotalHp??"unspecified"} · ×{hp.statistics.sizeMultiplier} attributes · CR {cr.finalRating} · {cr.killXp} Kill XP</p>

@@ -39,7 +39,7 @@ export function Catalog({kind,entries,official,settings,username}:{kind:Kind;ent
   return <Shell {...{settings,username,steps}} section="The Heavens" admin={false} title={tools[kind][0]}>
     <div className="stack author">
     <nav className="row tabs" id="libraries"><Link prefetch={false} href="/heavens">The Heavens</Link>{kinds.map(k=><a key={k} aria-current={kind===k?"page":undefined} href={"/heavens/"+k}>{tools[k][0]}</a>)}</nav>
-    <div id="draft" hidden={!lib.editing}>{lib.editor}</div>
+    <div hidden={!lib.editing}><div id="draft">{lib.editor}</div></div>
     <div hidden={lib.editing}><div className="stack">
       <div className="row apart"><p>{tools[kind][2]}</p><button id="create" className="primary" onClick={()=>lib.launch({kind})}>Create {names[kind]}</button></div>
       {error&&<p role="alert" className="warning">{error}</p>}

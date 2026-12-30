@@ -38,3 +38,7 @@ Run `npm run db:migrate` once and repeat `npm run db:check`. Migration 0001 is t
 ## Before launch
 
 Obtain separate authorization. Provision isolated production secrets and infrastructure, a reviewed backup and migration procedure, TLS, explicit production origins, trusted proxy policy, secure cookies and monitored abuse controls. Configure mail delivery, sender protections, verification and recovery operations. Review privacy, retention, log redaction, password policy, session lifetimes, authorization, accessibility and independent security tests. The current database guard accepts local development only.
+
+## Library storage
+
+Migration 0005 adds definitions, grants, dependencies, history and immutable artwork bytes in PostgreSQL. Database archives include the images. The offline dashboard sheets remain tracked. Keep private backups and ignored test recordings outside publication.

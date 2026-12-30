@@ -31,3 +31,7 @@ The Commons offers a first-visit invitation using the same account setting and a
 ## Review checklist
 
 Verify header controls, status buttons and question marks by keyboard, mouse and touch. Check hint dismissal, focus restoration, the first and last cards, short screens, mobile positioning and replay. Run npm run test:dashboard with the local development server active. Run npm run test:phase1 after a build for account, staff and mobile tour verification. The full Help Center remains deferred.
+
+## Library authoring
+
+The Heavens directory remembers tour dismissal per account. Replay the tour at any time. Each library covers its search, inspection and creation controls. Open the question mark beside a section or linked field for keyboard, hover and touch help. Ctrl+S saves the active draft. The previous editor stays mounted while a linked creator is open.

@@ -72,7 +72,7 @@ function Editor({frame,items,create,official,cancel,saved}:{frame:Frame;items:En
     }}/></label><div className="row">
       {existing&&<Sprite value={existing.id+"@"+existing.rev} data={existing.body}/>}
       {file&&<Sprite value="" local={file} data={data}/>}</div><p>Still PNG, WebP or JPEG up to 8 MB and 16 megapixels. Saved versions remain available and count toward storage.</p></div>}
-    {groups.map((g,i)=><details className="panel" key={g.title} open={i===0||!!frame.body}><summary>{g.title}</summary><div className="stack">
+    {groups.map((g,i)=><details className="panel" key={g.title} open={i===0}><summary>{g.title}</summary><div className="stack">
       <div className="row"><Tip label={g.title}>{g.help}</Tip><small>{g.help}</small></div>
       <Fields fields={g.fields} d={data} change={update} ctx={{entries:items,create,id:existing?.id,name}}/></div></details>)}
     <Preview kind={kind} d={data} entries={items}/>

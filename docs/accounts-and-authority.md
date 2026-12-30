@@ -117,3 +117,7 @@ These are contracts for future systems. There are no creation, sale or publishin
 | Use a purchased World | Check license scope and `dedicatedHost` for that exact account and edition. Enforce one instance per license transactionally. Keep the baseline shared and protected. Five purchases coexist with three Creator personal Worlds and survive return to Player. |
 
 Resolve session and context again within the critical section. The slot helper serializes an account on its profile row under a shared transaction lock. Count and insert with the same connection. Administrative changes use the matching exclusive lock. A capacity check alone never authorizes a write. Require authoritative counts, storage and ownership checks for each future resource.
+
+## Definition access
+
+All active Players can author personal definitions independently of hosting allowances. The Website Owner or staff with Open Admin and Manage official definitions can maintain official work. Private work needs its own access. A scoped grant can convey view, edit, use or redistribution. Existing staff roles gain no automatic private access. The pooled ledger counts retained personal artwork once per owner and digest, plus the current avatar.

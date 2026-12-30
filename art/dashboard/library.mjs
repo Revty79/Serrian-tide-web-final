@@ -24,7 +24,7 @@ function skills(t,f){
   rect(65,37,5,32,wood);rect(67,37,1,32,gold);
   for(let r=16;r>0;r-=4)oval(67,41,r,r,[ruby,shine,ruby,wood][r/4-1]);
   sprite("guard",22,68,12+(t<4?0:5),1.03,1.65);
-  const x=28+n*5,y=50-n;
+  const x=28+n*5,y=50-n+(n?0:pulse[t]);
   line(x-21,y,x,y,ice);line(x-21,y-2,x-16,y,gold);star(x,y,shine,n===8?5:2);
   if(n===8)glow(67,42,19,gold,.9);
 }
@@ -32,21 +32,21 @@ function derived(t,f){
   const n=ring(t,f);
   for(let j=0;j<3;j++)platform(48,64-j*5,22-j*4,4,ink,steel,"d9d6db",5);
   const y=27+pulse[t]-n;
-  poly([[48,y-12],[62,y+4],[48,y+21],[34,y+4]],ink);
-  poly([[48,y-10],[60,y+4],[48,y+19],[36,y+4]],"4bb6cf");
-  poly([[48,y-10],[48,y+5],[36,y+4]],ice);
-  poly([[48,y+19],[48,y+5],[60,y+4]],"7357e0");
+  poly(ink,48,y-12,62,y+4,48,y+21,34,y+4);
+  poly("4bb6cf",48,y-10,60,y+4,48,y+19,36,y+4);
+  poly(ice,48,y-10,48,y+5,36,y+4);
+  poly("7357e0",48,y+19,48,y+5,60,y+4);
   glow(48,y+3,n*2+5,ice,.6);star(48,y+4,shine,n+1);
 }
 function equipment(t,f){
   const n=flare(f);
   platform(48,68,42,12,dark,wood,"874539",5);
   rect(40,52,28,15,ink);rect(37,62,34,6,steel);
-  poly([[25,43],[80,43],[72,54],[39,54]],steel);
+  poly(steel,25,43,80,43,72,54,39,54);
   rect(28,43,50,3,ice);rect(25,38,54,4,"e94d1b");rect(38,38,42,2,shine);
   rect(33,34,3,12,gold);sprite("guard",17,68,12+(t<4?0:5),.86,1.48);
   line(24,39,50,15+2*n,wood);rect(43,10+n*2,15,11,ink);rect(44,11+n*2,13,6,steel);
-  glow(51,40,14+n,"ff7435",.6);
+  glow(51,40,14+n+pulse[t],"ff7435",.6);
   if(n>6)for(let j=0;j<6;j++)star(40+j*6,37-(t+j*4)%13,shine,2);
 }
 function inventory(t,f){
@@ -79,7 +79,7 @@ function campaigns(t,f){
   for(let i=0;i<5;i++)pine(25+i*5,53-i%2*5,9);
   line(25,58,55,44,wood);line(55,44,70,54,wood);
   rect(52,25-n,2,30+n,wood);
-  poly([[54,26-n],[68,32-n],[54,36-n]],ruby);
+  poly(ruby,54,26-n,68,32-n,54,36-n);
   star(53,24-n,shine,2);lamp(76,42,t);
 }
 export const library={races:["heavens",races],skills:["realms",skills],"derived-abilities":["heavens",derived],equipment:["convergence",equipment],inventory:["shop",inventory],creatures:["worlds",creatures],campaigns:["admin",campaigns]};

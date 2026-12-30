@@ -2,6 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from "react";
 import {Shell,stepsFor,Tip} from "../members/workspace";
 import {date,type Settings} from "../members/model";
+import {register} from "./content";
 import {modules,type Operation} from "./catalog";
 import "./center.css";
 
@@ -95,7 +96,9 @@ export function MigrationCenter({username,settings}:{username:string;settings:Se
       <section className="panel stack">
         <div className="row"><h2 id="categories">Migration categories</h2><Tip label="Dependencies">Later transfers must resolve every required parent identity and preserve original authorship.</Tip></div>
         <div className="grid">{modules.map(m=><div key={m.id} className="tile stack"><h3>{m.name}</h3><p>{m.description}</p>
-          <small>{("ready" in m&&m.ready)?"Account module available":m.id==="community"?"Pending Phase 2":"Destination pending"}</small>
+          <small>{("ready" in m&&m.ready)?"Account module available":m.id in register||m.id==="community"?"Historical transfer disabled":"Destination pending"}</small>
+          {m.id in register&&<details><summary>Migration register</summary><p>Resolve creator accounts and ownership first. Reserve stable source keys, map child revisions and hold missing, changed or restricted references for review.</p>
+            {register[m.id as keyof typeof register].map(([table,name,step])=><p key={table}><strong>{name}</strong> · {table} · {step}</p>)}</details>}
           {("ready" in m&&m.ready)?<a href="#compare">Review accounts</a>:<small>Requires {m.depends.map(id=>modules.find(k=>k.id===id)?.name).join(", ")}</small>}</div>)}</div>
       </section>
       <section className="panel stack">

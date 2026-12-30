@@ -12,7 +12,7 @@
 .author .readout{display:grid;gap:.6rem;white-space:pre-line}
 .author .author-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:start}
 .author fieldset>.row{margin-top:.7rem}
-.author .sprite{max-width:100%;border-radius:.6rem;background:repeating-conic-gradient(#32334b 0 25%,#222034 0 50%) 50% / 18px 18px}
+.author .sprite{align-self:center;width:auto;max-height:160px;max-width:100%;border-radius:.6rem;background:repeating-conic-gradient(#32334b 0 25%,#222034 0 50%) 50% / 18px 18px}
 .author :where(.mechanics-editor,.spell-builder,.spell-builder section,.mechanics-editor section,.spell-builder__containers,.mechanics-rule){display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
 .author :where(.spell-builder section,.mechanics-rule,.mechanics-editor fieldset,.spell-builder fieldset,.spell-builder article){border-radius:1rem;border:1px solid var(--line);padding:1rem;background:#110f2466}
 .author :where(.spell-builder__inline-fields,.mechanics-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem}

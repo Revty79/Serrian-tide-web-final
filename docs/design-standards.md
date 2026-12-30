@@ -49,3 +49,7 @@ Use Animated Windows for the Community Management entry. Keep the conversation i
 Keep the My Account control by the username. Admin reuses Animated Windows, the same motion controls and one playback clock. Use dark glass panels with existing gold actions for work inside each area. Preserve plain-language labels, visible reasons for unavailable controls, review dialogs with the affected account or member count, and a safe cancel path. Wrap long identifiers. Personal details remain private.
 
 Compare the rendered page to its approved reference at 1920 × 1080, 1600 × 900, 1366 × 768, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 800. Match browser, scale and motion phase. Inspect playback alongside the stills. Check reduced motion, zoom, keyboard, touch, contrast, network traffic and console output. Guard against horizontal overflow, clipped content, inaccessible actions, overlapping controls and avoidable work on ordinary machines. Record any comparison that could not be made. Owner acceptance remains separate from tests.
+
+## Library windows
+
+The seven Heavens windows use the existing scene sheet layout, motion controller, pause button, account preferences and credited sprites. The new action drawings are in art/dashboard/library.mjs. Working views give search a narrower column and keep grouped controls and revision inspection in the main panel. On narrow screens these sections stack.

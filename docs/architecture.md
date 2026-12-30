@@ -60,7 +60,7 @@ The [PostgreSQL migration planner](https://better-auth.com/docs/adapters/postgre
 
 ## Dashboard directory
 
-`src/features/directory/destinations.ts` is the single source of order, stable ID, title, subtitle, description, help, route, scene, status and future permission reference. The authenticated server page passes a filtered projection to the client. Development review can show all seven cards. A separate decision for each item controls visibility, entry and preview. Admin requires admin.enter. Development can show an inert Staff Only preview to others. The local production bundle omits that preview. Five areas remain Coming Soon. The Commons permits development preview for authenticated active users. Each permitted staff section rechecks its own permission.
+`src/features/directory/destinations.ts` is the single source of order, stable ID, title, subtitle, description, help, route, scene, status and future permission reference. The authenticated server page passes a filtered projection to the client. Development review can show all seven cards. A separate decision for each item controls visibility, entry and preview. Admin requires admin.enter. Development can show an inert Staff Only preview to others. The local production bundle omits that preview. Four areas remain Coming Soon. Each of The Heavens and The Commons permits development preview for authenticated active users. Each permitted staff section rechecks its own permission.
 
 For a future authorized release, update only the entry's status to `in-development` or `available` after the target and its server-side access checks exist. Extend the existing decision in page.tsx with the approved per-user policy and assign permission references. A Coming Soon item never gets a link. A preview requires explicit visibility and preview approval. An available item needs visibility and entry approval. Authorized cards use an ordinary link without waiting for animation. Unavailable ones are buttons. The independent help and badge controls are siblings. Keep authorization checks at each future resource.
 
@@ -77,3 +77,7 @@ See [The Commons](community.md) for the real-time service, context policy, histo
 The public guide content lives in `src/help/guides.ts`. Dashboard topics and tour steps live in `src/features/directory/guidance.tsx`. See [contextual guidance](contextual-guidance.md) for the shared dialog, hints and walkthrough contract. Keep content separate from delivery so a future topic index can reuse it.
 
 For links use `HelpLink`. For fields and buttons use `useHint(text)` in a client component, spread its `triggerProps` on the focusable control and render its `description` alongside it. Preserve any existing descriptions and handlers when integrating a new control. For native disabled controls use visible explanatory text, link it with `aria-describedby`, and offer a separate focusable explanation when needed. A disabled element cannot be the sole path to guidance.
+
+## Game definitions
+
+[The Heavens](library.md) uses one authenticated directory and one server-side revision service for all definition kinds. The same service resolves dependencies for external consumers. Original pure calculation code is local to this repository. No original server actions, login or database are used.

@@ -53,4 +53,8 @@ The [Migration Center](migration-owner.md) is Owner-only. The [synthetic rehears
 
 ## Deferred functionality
 
-Verification enforcement and delivery, external mail, account imports, five remaining destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, retention and export workflows, billing and release work are deferred.
+Verification enforcement and delivery, external mail, account imports, four remaining destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, retention and export workflows, billing and release work are deferred.
+
+## Phase 3 • In Development
+
+[The Heavens](library.md) opens the six personal libraries and shared artwork selector. See the [verification and limitations](pass-reports/phase-3.md). Owner acceptance is pending. Individual residents and commerce belong in Worlds. Campaigns remain closed.

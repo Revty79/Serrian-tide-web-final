@@ -1,6 +1,6 @@
 # Serrian Tide
 
-Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. Phase 1 adds account management and a permission-controlled Admin directory. Phase 2A opens **The Commons** as In Development. The other five destinations remain Coming Soon. Work stops for owner review.
+Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. Phase 1 adds account management and a permission-controlled Admin directory. Phase 2A opens **The Commons** as In Development. Phase 3 opens **The Heavens** for all active Players.
 
 ## Open the rebuild
 
@@ -25,6 +25,12 @@ The private local inbox is under `%USERPROFILE%\.serrian-tide-web-final\inbox`. 
 After sign-in, [the dashboard](http://127.0.0.1:3100/dashboard) opens directly to seven large animated scenes on the development server. Use the port printed at startup if it differs. No layout selection or browser reset is needed.
 
 Hover over a card or press Tab to see its action. Select a closed card to see its status. Staff can enter **Admin** from the fourth card. Choose its question mark for details. The pause button stops the scenes and the sky. With reduced motion enabled, the artwork stays still. **Take a Tour** works any time. Use the arrow keys or the on-screen buttons. Escape exits. Invitation choices follow your account.
+
+## Build game content
+
+Choose **The Heavens → Skills → Create Skill**. Enter a name and choose an attribute for an ordinary skill. Save, then use **Add specialization** to create the next level. Open Races or Creatures and expand **Skills & attacks** to link it. Use **Artwork** to upload an illustration or sprite sheet. See the [library guide](docs/library.md).
+
+Run `npm run test:library` for isolated policy and calculation checks. After a build, `npm run test:heavens` records the browser walkthrough.
 
 ## Use The Commons
 

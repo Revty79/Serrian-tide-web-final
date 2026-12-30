@@ -3,16 +3,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { randomBytes } from "node:crypto";
 import console from "node:console";
 import process from "node:process";
-import { readFile } from "node:fs/promises";
-import { removeFixtures } from "./fixtures.mjs";
+import {localPreview} from "./local-preview.mjs";
 import { directory } from "../src/features/directory/destinations.ts";
 
-const { hostname, port } = JSON.parse(await readFile(".next/dev/lock", "utf8"));
-if (hostname !== "127.0.0.1" || !Number.isInteger(port)) throw new Error("Run npm run dev first");
-const origin = "http://" + hostname + ":" + port;
+let origin;
 const sizes = [[1920,1080],[1600,900],[1366,768],[1280,720],[1024,768],[768,1024],[390,844],[360,800]];
 const out = "artifacts/phase1/";
-const profiles = [];
+
 const failures = [];
 const engines = { chromium, firefox, webkit };
 let stage;
@@ -21,7 +18,7 @@ function check(value, message) {
 }
 async function register(context) {
   const username = "QA_" + randomBytes(7).toString("hex");
-  profiles.push(username);
+
   const password = randomBytes(20).toString("base64url");
   const result = await context.request.post(origin + "/api/account", {
     headers: { origin }, data: { kind: "create", name: "Disposable QA", username, password, confirmation: password,
@@ -187,7 +184,7 @@ async function verify(engine) {
       await page.waitForFunction(()=>globalThis.document.querySelectorAll('[role="tooltip"]:not([hidden])').length===1);
       await hint.waitFor();
       await page.waitForTimeout(80);
-      const describedBy=await button(label).getAttribute("aria-describedby");
+      const describedBy=await (label==="THE HEAVENS"?page.getByRole("link",{name:label,exact:true}):button(label)).getAttribute("aria-describedby");
       check(describedBy.split(" ").includes(await hint.getAttribute("id")), "hint belongs to focused control");
       const bounds = await hint.boundingBox();
       check(bounds && bounds.x>=-1 && bounds.y>=-1 && bounds.x+bounds.width<=361 && bounds.y+bounds.height<=801, "hint "+label);
@@ -266,11 +263,12 @@ async function verify(engine) {
 }
 
 try {
+  await localPreview(async address=>{
+  origin=address;
   for(const engine of process.argv.length>2?process.argv.slice(2):Object.keys(engines)) await verify(engine);
+  });
 } catch (error) {
   console.error("FAILED", stage, error.name, error.stack?.match(/dashboard\.mjs:\d+/g));
   if (error.name==="Error" && !error.message.includes("http") && error.message.length<950) console.error(error.message);
   process.exitCode = 1;
-} finally {
-  if (profiles.length) await removeFixtures(profiles);
 }

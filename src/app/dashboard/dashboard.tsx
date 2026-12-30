@@ -56,7 +56,7 @@ function DestinationCard({ card, open }: { card: Card; open: (step: GuideStep) =
         <span hidden>{badgeFor(card)}</span>
       </div>
     </div>
-    {card.href ? <a {...props} href={card.href} /> :
+    {card.href ? <a {...props} tabIndex={0} href={card.href} /> :
       <button {...props} type="button" onClick={() => open(cardGuide(card, false))} />}
     {hint.description}
     {badgeFor(card) && <Control className={styles.badge} label={badgeFor(card) + " · " + card.title}

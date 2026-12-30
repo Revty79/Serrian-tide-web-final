@@ -1,3 +1,4 @@
+import {register,mapping} from "../src/features/transfer/content.ts";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {randomBytes} from "node:crypto";
@@ -65,4 +66,17 @@ test("authenticated inspection never provides credentials or accepts arbitrary o
     await assert.rejects(source.call({operation:"inspect",table:"account"}));
     await assert.rejects(source.call({operation:"write"}));
   }finally{source.close();}
+});
+test("content readiness preserves stable keys and holds unresolved parents without import",()=>{
+  for(const [table] of Object.values(register).flat()){
+    const key=catalog.tables[table].pk.map(k=>"test-"+k);
+    const input={table,key,revision:"a",creator:"u",dependencies:["parent"]};
+    const known=new Map([["u","member"]]);
+    const first=mapping(input,known);
+    assert.deepEqual(first.missing,["parent"]);assert.equal(first.enabled,false);
+    known.set("parent","target");known.set(first.identity,"stable");
+    const again=mapping({...input,revision:"b"},known);
+    assert.equal(again.identity,first.identity);assert.equal(again.destination,"stable");assert.equal(again.version,"b");
+    assert.equal(again.owner,"member");assert.deepEqual(again.missing,[]);assert.equal(again.enabled,false);
+  }
 });

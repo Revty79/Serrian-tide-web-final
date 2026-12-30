@@ -21,6 +21,7 @@ export function Sprite({value,data,local,frame=0,row=0}:{value:string;data:Data;
   const [missing,setMissing]=useState(false);
   const ref=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
+    if(!local&&!value)return;
     const image=new Image();let active=true;
     image.onload=()=>{
       if(!active||!ref.current)return;
@@ -82,7 +83,7 @@ export function Fields({fields,d,change,ctx}:{fields:Field[];d:Data;change:(data
       const selected=ctx.entries.find(x=>x.id===pin(v).id);
       const choices=ctx.entries.filter(e=>f.kinds!.includes(e.kind)&&!e.archived&&e.use&&e.id!==ctx.id);
       return <div className="wide stack" key={f.key}><div className="row"><label className="grow">{f.label}
-        <select value={v} onChange={e=>set(e.target.value)}><option value="">{choices.length?"Choose a definition":"No available definitions"}</option>
+        <select aria-label={f.label} value={v} onChange={e=>set(e.target.value)}><option value="">{choices.length?"Choose a definition":"No available definitions"}</option>
           {v&&!choices.some(e=>keyOf(e)===v)&&<option value={v}>{selected?.name??"Restricted"} · retained {v}</option>}
           {choices.map(e=><option key={e.id} value={keyOf(e)}>{ancestry(e,ctx.entries).slice(0,-1).map(a=>a.name+" › ")}{titleOf(e)}</option>)}
         </select></label>
@@ -93,7 +94,7 @@ export function Fields({fields,d,change,ctx}:{fields:Field[];d:Data;change:(data
     }
     return <div key={f.key} className={f.type==="paragraph"?"wide":""}><label>{f.label}
       {f.type==="flag"?<input type="checkbox" checked={v==="yes"} onChange={e=>set(e.target.checked?"yes":"")}/>:
-       f.type==="choice"?<select value={v} onChange={e=>set(e.target.value)}><option value="">Unspecified</option>{f.options!.map(o=><option key={o}>{o}</option>)}</select>:
+       f.type==="choice"?<select aria-label={f.label} value={v} onChange={e=>set(e.target.value)}><option value="">Unspecified</option>{f.options!.map(o=><option key={o}>{o}</option>)}</select>:
        f.type==="paragraph"?<textarea value={v} onChange={e=>set(e.target.value)}/>:
        <input type={f.type==="number"?"number":"text"} value={v} min={f.min} max={f.max} step={f.step===1?1:"any"} onChange={e=>set(e.target.value)}/>}</label>
       {f.help&&<Tip label={f.label}>{f.help}</Tip>}</div>;

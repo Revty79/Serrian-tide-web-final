@@ -86,3 +86,7 @@ A dry run rechecks the selected IDs and state. Starting requires a reviewed, mat
 ## Community module boundary
 
 [Phase 2A mapping](community.md#future-communication-transfer) records the future room, participant, message and moderation transforms. The module remains disabled. Preserve the account crosswalk, Campaign and Session dependencies, room visibility and source provenance. New communication references are downstream account dependencies and must prevent an unsafe reversal.
+
+## Library register
+
+The Owner-only Center shows the definition and appearance keys, conversion order and review conditions described in [the library guide](library.md). The readiness helper only reconciles synthetic references. No content transfer or historical extraction is enabled.

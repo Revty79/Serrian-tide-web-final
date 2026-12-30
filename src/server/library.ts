@@ -59,7 +59,9 @@ async function checkLinks(tx:PoolClient,actor:Actor,data:Data,kind:Kind,before?:
     for(const [i,ref] of embedded(data).entries()){
       const current=entries.find(e=>e.id===ref.id&&(e.kind===ref.kind||ref.kind==="equipment"&&e.kind==="inventory"));
       requireThat(current&&(!ref.tradition||frameworks(entries,ref.tradition).some(x=>x.id===ref.id)),"Check the mechanics and framework references.");
-      links.push({path:"construction."+i,value:current.id+"@"+current.rev,kinds:[current.kind]});
+      const path="construction."+i;
+      const old=previous.find(l=>l.field===path&&pin(l.value).id===current.id);
+      links.push({path,value:old?.value??current.id+"@"+current.rev,kinds:[current.kind]});
     }
   }
   for(const {value,path,kinds:allowed} of links){
@@ -70,10 +72,10 @@ async function checkLinks(tx:PoolClient,actor:Actor,data:Data,kind:Kind,before?:
     const retained=previous.some(l=>l.field===path&&l.value===value);
     if(retained&&parts.at(-1)!=="art"&&parts.at(-1)!=="skill")continue;
     const dep=await lookup(tx,actor,p,allowed,retained?"view":"use");
-    if(kind==="races"&&parent.linkType==="Granted")requireThat(dep.body.classification==="special ability","Granted links require a Special Ability.");
+    if(kind==="races"&&parent?.linkType==="Granted")requireThat(dep.body.classification==="special ability","Granted links require a Special Ability.");
     if(parts.at(-1)==="art")requireThat((+parent.frame||0)<(+dep.body.frames||1)&&(+parent.direction||0)<(+dep.body.directions||1),"Check the sprite frame and direction.");
     requireThat(!official||dep.official,"Official definitions can only reference official content.");
-    if(before&&["parent","evolution"].includes(path.split(".")[0])){
+    if(before&&(["parent","evolution"].includes(parts[0])||kind==="derived-abilities"&&dep.kind==="derived-abilities")){
       const cyclic=await tx.query(`WITH RECURSIVE chain(id) AS (
         SELECT $1::integer UNION SELECT l.target FROM chain c JOIN library_record r ON r.id=c.id
           JOIN library_link l ON l.record=c.id AND l.rev=r.head WHERE split_part(l.field,'.',1)=$3
@@ -84,8 +86,9 @@ async function checkLinks(tx:PoolClient,actor:Actor,data:Data,kind:Kind,before?:
   return links;
 }
 async function image(tx:PoolClient,owner:string,official:boolean,body:Data,upload?:string,prior?:string){
-  if(!upload){requireThat(prior,"Choose a still PNG, JPEG or WebP file first.");return prior;}
-  const bytes=Buffer.from(upload,"base64");
+  if(!upload)requireThat(prior,"Choose a still PNG, JPEG or WebP file first.");
+  const bytes:Buffer=upload?Buffer.from(upload,"base64"):(await tx.query("SELECT bytes FROM library_asset WHERE owner=$1 AND digest=$2 AND official=$3",[owner,prior,official])).rows[0].bytes;
+  requireThat(bytes.length<=8*1024*1024,"Use a file up to 8 MB.");
   try{
     const decoder=sharp(bytes,{limitInputPixels:16777216,failOn:"error"});
     const meta=await decoder.metadata();
@@ -133,7 +136,7 @@ async function mutate(tx:PoolClient,actor:Actor,b:RequestBody){
   requireThat(name.length&&name.length<=200,"Enter a name of up to 200 characters.");
   const body=state?before!.body:b.body;
   if(!state)try{normalize(kind,body,name,before?.id);}catch(e){throw new Refusal((e as Error).message);}
-  const links=await checkLinks(tx,actor,body,kind,before,official);
+  const links=state?(await tx.query("SELECT field AS path,target||'@'||version AS value FROM library_link WHERE record=$1 AND rev=$2",[before!.id,before!.rev])).rows:await checkLinks(tx,actor,body,kind,before,official);
   const rev=(before?.rev??0)+1;
   const id:number=before?.id??(await tx.query("INSERT INTO library_record(kind,owner,official) VALUES($1,$2,$3) RETURNING id",[kind,actor.id,official])).rows[0].id;
   const {rows:[parent]}=await tx.query(`SELECT r.owner,v.digest FROM library_record r LEFT JOIN library_revision v ON v.record=r.id AND v.rev=r.head WHERE r.id=$1`,[id]);
