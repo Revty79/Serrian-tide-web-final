@@ -75,7 +75,7 @@ export async function POST(request:Request){
           seen=CASE WHEN $5 THEN '{}'::text[] ELSE seen END WHERE user_id=$6`,[...values,input.reset===true,id]);
       }else if(key==="tour"){
         const tour=textField(input,"tour",30);
-        requireThat(["dashboard","admin"].includes(tour));
+        requireThat(["dashboard","admin","commons"].includes(tour));
         await tx.query(`UPDATE member_profile SET seen=array_append(array_remove(coalesce(seen,'{}'),$1),$1)
           WHERE user_id=$2 AND (NOT $3::boolean OR seen IS NULL)`,[tour,id,input.legacy===true]);
       }else{

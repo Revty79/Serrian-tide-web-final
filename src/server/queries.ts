@@ -1,4 +1,5 @@
 import "server-only";
+import {restriction} from "./community/read";
 import type {PoolClient} from "pg";
 import {accounts,currentAccount} from "./auth";
 import {redirect,notFound} from "next/navigation";
@@ -90,6 +91,7 @@ async function inspect(db:PoolClient,actor:Actor,id:string){
   person.owner=access.owner;
   person.protectedStaff=id===actor.id||access.owner||(!actor.owner&&
     (access.permissions.includes("roles.assign")||access.permissions.some(p=>!actor.permissions.includes(p))));
+  if(can(actor,"community.restrict"))person.communication=await restriction(db,id)??"No active restrictions";
   if(can(actor,"roles.read")){
     person.rolesList=(await db.query<Role>("SELECT r.* FROM staff_assignment a JOIN staff_role r ON r.id=a.role_id WHERE a.user_id=$1 ORDER BY r.name",[id])).rows;
     person.effective=codes.filter(p=>can(access,p));

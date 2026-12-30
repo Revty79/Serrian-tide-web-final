@@ -52,6 +52,7 @@ function Profile({data}:{data:AccountData}){
     </section>
     <section className="panel stack">
       <h2 id="controls">Edit profile</h2>
+      <p>Your display name and username identify you in <a href="/commons">The Commons</a>. Choose Privacy there to share your portrait, biography or enabled badge.</p>
       <Action personal action="profile" extra={{avatar:image}} label="Save profile" disabled={reading||!!error}
         cancel={()=>window.location.reload()} onSuccess={()=>set(undefined)}>
         <label>Display name<input required maxLength={128} name="name" defaultValue={m.name}/></label>

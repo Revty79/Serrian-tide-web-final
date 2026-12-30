@@ -14,7 +14,7 @@ export function cardGuide(card: Card, details: boolean): GuideStep {
     content: <>
       <p><strong>{details ? card.subtitle : card.title}</strong></p>
       <p>{details ? card.help : card.description}</p>
-      {!card.href && <p>{availability(card)}</p>}
+      {(!card.href || card.status==="in-development") && <p>{availability(card)}</p>}
     </>,
   };
 }
@@ -36,7 +36,7 @@ const tourCopy: Record<string,string> = {
   realms: "As a player, you’ll create characters here and manage their skills, equipment and progression.",
   worlds: "Build a setting for your adventures. Atlas will let you make maps and place settlements in your world.",
   admin: "Open the staff directory for account, membership and permission tools. Only the sections you can access will appear.",
-  commons: "Meet other members, talk with fellow players and follow community conversations here.",
+  commons: "Open The Commons to join a room, find friends and send private messages. Choose Privacy to set who can reach you.",
   convergence: "This is where live gameplay will happen. Join as a player or run a session as the G.O.D.",
   shop: "The future Serrian Tide marketplace will offer products, adventures and additional content.",
 };

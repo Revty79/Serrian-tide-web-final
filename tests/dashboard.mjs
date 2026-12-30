@@ -85,7 +85,7 @@ async function verify(engine) {
         return {
           width:d.documentElement.scrollWidth,
           titles:cards.map(el=>el.querySelector("h2").innerText),
-          badges:cards.every(el=>el.querySelector("button span")?.innerText===(el.id==="card-admin"?"STAFF ONLY":"COMING SOON")),
+          badges:cards.every(el=>el.querySelector("button span")?.innerText===(el.id==="card-admin"?"STAFF ONLY":el.id==="card-commons"?"IN DEVELOPMENT":"COMING SOON")),
           centered:Math.abs(last[0].left+last.at(-1).right-d.documentElement.clientWidth)<2,
           clipped:[...d.querySelectorAll("button,article,h2,article p")].some(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1),
           equal: Math.max(...bounds.map(b=>b.height))-Math.min(...bounds.map(b=>b.height))<2,
@@ -157,9 +157,9 @@ async function verify(engine) {
     await button("Close").click();
     for (const item of directory) {
       stage = engine + " help " + item.id;
-      const card=button(item.title);
+      const card=button(item.id==="commons"?"IN DEVELOPMENT · THE COMMONS":item.title);
       await card.tap();
-      await page.getByRole("dialog").getByText(item.id==="admin"?/requires access/:/This area is under construction/).waitFor();
+      await page.getByRole("dialog").getByText(item.id==="commons"?/authorized testing/:item.id==="admin"?/requires access/:/This area is under construction/).waitFor();
       if(item.id==="realms") await shot("coming-soon");
       await page.keyboard.press("Escape");
       await button("Help with "+item.title).tap();
@@ -234,7 +234,7 @@ async function verify(engine) {
     const idle=await page.evaluate(()=>globalThis.samples.map(a=>new Set(a).size));
     check(idle.every(n=>n===8),"idle frames "+idle);
     for(const item of directory) {
-      const card=button(item.title);
+      const card=item.id==="commons"?page.getByRole("link",{name:item.title}):button(item.title);
       if(item.order%2===1) await card.hover();
       else await card.focus();
       await page.waitForTimeout(160);

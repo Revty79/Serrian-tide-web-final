@@ -1,0 +1,117 @@
+.workspace.commons {height:100dvh;min-height:36rem;display:flex;flex-direction:column;flex:0 0 auto;--line:#9685c94f;--panel:#100f22ed}
+.commons-bar,.commons-grid,.panel-switch,.inform {width:min(97%,106rem);margin-inline:auto}
+.commons-bar,.commons-bar nav,.panel-switch,.inform,.byline,.composer-foot,.finder {display:flex;align-items:center;gap:.5rem}
+.commons-bar {padding:.55rem 0;gap:1.5rem}
+.commons .mark {font-size:clamp(2rem,3.2vw,3.2rem)}
+.commons h1 {font-size:1.4rem;margin:0}
+.identity {line-height:1.2;min-width:0}
+.identity small {font-size:.85rem}
+[data-live] {color:#ffcb85}
+[data-live="Live"] {color:#92e8cd}
+.commons-bar nav {margin-left:auto;justify-content:center;flex-wrap:wrap}
+.commons button:not(.tip),.commons nav a {padding:.4rem .76rem;font-size:.9rem;min-height:40px}
+.commons :is(nav button,nav a) {color:#eeeaf9;background:none;border-color:transparent}
+.commons #commons-tour {border-color:#f5ca7366;color:var(--gold-text)}
+.commons .inform {font-size:.89rem;justify-content:center;border-bottom:1px solid var(--line);background:#1b1738ed;padding:.15rem .6rem}
+.commons .inform button {padding:.15rem .55rem;min-width:34px;min-height:34px}
+.panel-switch {justify-content:center;margin-block:.55rem}
+.commons .panel-switch button {min-width:min(29%,7.5rem);background:#100e23cc;border-color:#9782bd88}
+.commons .panel-switch button:hover {background:#36274f}
+.commons-grid {display:grid;gap:clamp(.55rem,1vw,1.1rem);grid-template-columns:minmax(0,1fr);flex:1;min-height:0;margin-bottom:.9rem}
+.commons-grid>.panel {padding:.85rem;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#705990 transparent;overscroll-behavior:contain}
+.commons-grid>.conversation {display:flex;flex-direction:column;padding:0;background:linear-gradient(140deg,#141633f5,#090d1df7 52%,#1a102bf5);border-color:#dfb46a6b;overflow:hidden}
+.commons-grid>.directory,.commons-grid>.people {background:linear-gradient(160deg,#1e1c3bed,var(--panel))}
+.commons .row {gap:.22rem}
+.tavern {position:relative;overflow:hidden;border-radius:.85rem;border:1px solid #efb75f75;background:#140d21}
+.tavern canvas {display:block;width:100%;max-height:10rem;object-fit:cover;image-rendering:pixelated}
+.commons .tavern button {position:absolute;bottom:.25rem;right:.25rem;background:#0b0b1cef;min-height:32px;min-width:32px;padding:0;font-size:.9rem}
+.directory .row {margin:.65rem .35rem .2rem}
+.commons button.room,.commons button.member,.commons button.new,.commons .notice-item button {display:flex;gap:.4rem;width:100%;justify-content:flex-start;text-align:left;border-color:transparent;border-radius:.78rem;background:transparent;color:#e1dfef;min-height:44px;font-weight:500}
+.commons button.room[aria-current=page],.commons .people-tabs [aria-pressed=true]{background:#f5ca731a;border-color:#f5ca737d;color:var(--gold-text);font-weight:bold}
+.commons button.room:hover,.commons button.member:hover,.commons button.new:hover,.commons .notice-item button:hover {background:#835ad538}
+.room b {margin-left:auto;border-radius:2rem;padding:.12rem .45rem;background:var(--secondary);color:#16112a;font-size:.8rem}
+.commons button.new {color:var(--gold-text)}
+.people-tabs {display:grid;grid-template-columns:1fr 1fr;gap:.28rem;margin-bottom:.8rem}
+.commons .people-tabs button {padding:.25rem;border-radius:.72rem;background:#0e1023;color:#e8e3f7;border-color:var(--line)}
+.commons .member {margin-top:.3rem}
+.member small {display:block;font-size:.78rem;margin-top:.18rem}
+.presence {display:block;width:.55rem;height:.55rem;border-radius:1rem;background:#918da9;flex:none;margin-right:.23rem}
+.presence[data-state=Online]{background:#64dfc2;box-shadow:0 0 .5rem #4bd7bd6b}
+.presence[data-state=Away]{background:#efc35d}
+.presence[data-state="Do Not Disturb"]{background:#fa8787}
+.social-art {border-radius:50%;border:1px solid #e0b572}
+.commons :is(.people,.directory) h2 {font-size:1.1rem;color:var(--gold-text)}
+.people h3 {font-size:1rem;margin:.8rem 0 .28rem}
+.people .group,.notice-item {border-top:1px solid var(--line);padding:.45rem 0}
+.people .check {font-size:.89rem}
+.commons .finder input {margin:0;min-height:40px;padding:.4rem .7rem}
+.commons .finder button {flex:none;white-space:nowrap}
+.commons .byline button span {margin-left:.4rem}
+.commons .byline button {flex-wrap:wrap}
+.commons .finder {margin:.4rem 0}
+.commons .thread-head,.commons #composer,.read-only {padding:.78rem 1.25rem;flex:none;background:#28234460}
+.commons .thread-head {border-bottom:1px solid var(--line)}
+.thread-head p {font-size:.9rem;color:#cecae2}
+.thread-head .finder {margin:.7rem 0 0}
+.messages {flex:1;min-height:6rem;overflow:auto;scrollbar-width:thin;scrollbar-color:#705990 transparent;padding:.6rem 1.25rem;overscroll-behavior:contain}
+.empty {text-align:center;padding:2rem .6rem;color:#c6c2d9;margin:auto}
+.empty h3 {margin-bottom:.4rem}
+.date-rule {display:flex;align-items:center;justify-content:center;gap:.85rem;margin:.8rem 0;font-size:.76rem;color:#c2bbda;letter-spacing:.09em}
+.date-rule::after,.date-rule::before {content:"";height:1px;background:var(--line);flex:1}
+.chat-line {padding:.25rem .15rem .65rem}
+.byline {gap:.5rem;flex-wrap:wrap}
+.commons .byline button:not(.tip) {min-height:34px;padding:.25rem 0;background:none;border:none;text-align:left}
+.byline button:hover {text-decoration:underline}
+.byline button span,.byline time {font-size:.79rem;font-weight:400;color:#bfbcd6}
+.byline details {margin-left:auto}
+.byline details[open] {width:100%;border-block:1px solid var(--line)}
+.commons .byline summary {text-align:center;letter-spacing:.18rem;list-style:none;min-height:34px;min-width:44px;padding:.28rem}
+.commons .byline .row {gap:1rem;margin-left:.3rem}
+.quote {padding:.24rem .65rem;background:#27203a99;border-left:2px solid #ae89ea;color:#cfc7e9;font-size:.86rem;margin:.28rem 0}
+.message-text {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.commons .older,.commons .jump {display:flex;margin:.3rem auto;flex-shrink:0}
+.commons #composer,.commons .read-only {border-top:1px solid var(--line)}
+.commons #composer textarea {min-height:3.75rem;max-height:16dvh;resize:none;margin:0}
+.composer-foot {font-size:.78rem;color:#c4c1d8;margin-top:.45rem}
+.commons .composer-foot .primary {margin-left:auto;padding-inline:1.65rem}
+.commons #composer small {font-size:.85rem;color:#efcf8a}
+.commons dialog .message-text {max-height:24dvh;overflow:auto}
+@media(min-width:68rem){
+ .commons-grid[data-left=true][data-right=true]{grid-template-columns:minmax(15rem,20%) minmax(0,1fr) minmax(17rem,22%)}
+ .commons-grid[data-left=true][data-right=false]{grid-template-columns:minmax(15rem,20%) minmax(0,1fr)}
+ .commons-grid[data-left=false][data-right=true]{grid-template-columns:minmax(0,1fr) minmax(17rem,22%)}
+ .commons-grid[data-left=false]>.directory,.commons-grid[data-right=false]>.people{display:none}
+}
+@media(max-width:67.999rem){
+ .commons-grid:not([data-panel=rooms])>.directory,.commons-grid:not([data-panel=people])>.people{display:none}
+ .commons-grid:not([data-panel=chat]){grid-template-columns:minmax(0,1fr) minmax(16rem,34%)}
+ .commons-grid[data-panel=rooms]{grid-template-columns:minmax(15rem,32%) minmax(0,1fr)}
+ .commons-bar {gap:.55rem}
+ .commons .mark {display:none}
+ .commons-bar nav {gap:0}
+}
+@media(max-width:48rem){
+ .commons-bar {flex-direction:column;gap:.16rem;padding:.4rem 0 .24rem}
+ .identity {display:flex;gap:.55rem;align-items:center;justify-content:center;width:100%}
+ .commons .identity h1 {font-size:1.15rem;flex:none}
+ .identity small {font-size:.78rem}
+ .commons-bar nav {margin:0;width:100%}
+ .commons-bar nav :is(a,button):not(.tip){font-size:.8rem;padding:.28rem .42rem;min-width:0}
+ .commons .panel-switch {margin-block:.4rem}
+ .commons .panel-switch button {font-size:.83rem;padding:.25rem}
+ .commons-grid:not([data-panel=chat]) {grid-template-columns:minmax(0,1fr)}
+ .commons-grid:not([data-panel=chat])>.conversation {display:none}
+ .commons-grid {margin-bottom:.42rem}
+ .commons .messages,.commons .thread-head,.commons #composer {padding:.52rem .75rem}
+ .commons .keys {display:none}
+ .commons .inform {font-size:.78rem}
+ .commons .inform button {flex:none;font-size:.8rem}
+ .commons .people-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .commons .people-tabs button {font-size:.8rem}
+ .commons .thread-head p {font-size:.83rem}
+ .commons .thread-head .finder {margin-top:.36rem}
+}
+@media(max-height:44rem){
+ .commons-grid>.conversation {overflow-y:auto}
+ .commons .messages {min-height:10rem}
+}

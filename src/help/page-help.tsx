@@ -11,7 +11,7 @@ export function PageHelp() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [paused, setPaused] = useState(false);
   const guide = guideFor(pathname);
-  if (pathname === "/dashboard" || pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/account/")) return null;
+  if (pathname === "/commons" || pathname === "/dashboard" || pathname === "/admin" || pathname.startsWith("/admin/") || pathname.startsWith("/account/")) return null;
 
   return (
     <aside className={styles.bar} aria-label="Page guidance">

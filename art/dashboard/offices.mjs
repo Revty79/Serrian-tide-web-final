@@ -148,5 +148,21 @@ function migration(t,f){
   for(let i=-3;i<=2;i+=3)rect(x-4,y+i,8,1,wood);
   if(f>=12){glow(x,y+4,15,aqua,.7);oval(x,y+4,4,4,"bd2647");star(x,y+4,ivory,2);star(x+7,y-6+wave[t],shine,2);}
 }
+function community(t,f){
+  base(t,"874c3b");
+  for(const x of [26,67])rect(x,26,5,42,wood);
+  rect(19,19,58,34,ink);rect(21,21,54,30,gold);rect(22,22,52,28,wood);
+  for(const x of [29,47,63]){
+    scroll(x-4,26+(x%3)*2,12,16);
+    for(const j of [33,36,39])rect(x-1,j,6,1,wood);
+  }
+  lamp(15,41,t);lamp(81,41,t);
+  sprite("warden",45,72,6+(t<4?0:5),.95,1.6);
+  const x=31+rise(f,0,23,31),y=28+wave[t]-rise(f,0,23,12);
+  glow(x,y,18,shine,.65);
+  rect(x-9,y-6,19,13,dark);rect(x-8,y-5,17,11,ivory);
+  line(x-8,y-5,x,y+1,wood);line(x,y+1,x+8,y-5,wood);
+  oval(x,y+1,2,2,"b12a50");star(x+8,y-6,shine);
+}
 export const offices={users:["commons",users],roles:["heavens",roles],memberships:["realms",memberships],
-  allowances:["shop",allowances],activity:["admin",activity],overview:["worlds",overview],migration:["admin",migration]};
+  allowances:["shop",allowances],activity:["admin",activity],overview:["worlds",overview],migration:["admin",migration],community:["commons",community]};

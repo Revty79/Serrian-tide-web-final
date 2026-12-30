@@ -21,11 +21,13 @@ export async function manage(pool:Pool,id:string,session:string,verified:boolean
         await tx.query("ROLLBACK");
         return {ok:true,message:"Review this change.",preview};
       }
+      await tx.query("SELECT pg_notify('community_update','[]')");
       await tx.query("COMMIT");
       return {ok:true,message:"Change saved and recorded."};
     }
     requireThat(personal);
     const reply=await personal(tx,actor);
+    if(input.action!=="tour")await tx.query("SELECT pg_notify('community_update','[]')");
     await tx.query("COMMIT");
     return reply;
   }catch(error){

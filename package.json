@@ -27,6 +27,8 @@
     "owner:assign": "node --experimental-strip-types scripts/owner.mjs",
     "transfer": "node --experimental-strip-types scripts/transfer/cli.mjs",
     "test:transfer": "node --experimental-strip-types --test tests/transfer.mjs",
+    "test:community": "node --experimental-strip-types tests/community.mjs",
+    "test:commons": "node --experimental-strip-types tests/commons.mjs",
     "test:phase1": "node --experimental-strip-types tests/phase1.mjs"
   },
   "dependencies": {

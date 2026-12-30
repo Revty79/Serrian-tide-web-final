@@ -113,6 +113,7 @@ function AccountDetail({data,user,area}:{data:AdminData;user:Detail;area:Section
         <Tip label="Account status">Suspended and disabled accounts keep their data but cannot sign in. Reinstatement requires an explicit action. Pending accounts require email verification.</Tip></div>
       <p>{user.name}{user.email?" · "+user.email:""} · {user.verified?"Email verified":"Email unverified"}</p>
       <small>Created {date(user.created)} · Last sign-in {date(user.last_login)}</small>
+      {user.communication&&<p>Community · {user.communication} · <a href={"/admin/community?member="+encodeURIComponent(user.username)}>Review communication access</a></p>}
       {user.protectedStaff&&<p>Your current authority does not permit changes to this account.</p>}
       <div className="row"><a href={"/admin/"+area}>← Back to results</a>
         {area==="users"&&user.limits&&<a href={"/admin/allowances?user="+encodeURIComponent(target)}>Manage allowances</a>}

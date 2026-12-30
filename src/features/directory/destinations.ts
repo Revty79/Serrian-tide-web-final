@@ -41,7 +41,7 @@ export const directory: readonly Destination[] = [
     id: "commons", order: 5, title: "THE COMMONS", subtitle: "Community & Communication",
     description: "Connect with other players and members of the Serrian Tide community.",
     help: "Visit the community communication center to interact with other members and participate in conversations.",
-    route: "/commons", scene: "commons", permission: null, status: "coming-soon",
+    route: "/commons", scene: "commons", permission: null, status: "in-development",
   },
   {
     id: "convergence", order: 6, title: "CONVERGENCE", subtitle: "Campaign Gameplay",

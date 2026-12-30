@@ -1,5 +1,11 @@
 export const permissions = {
   "admin.enter": ["Administration","Open Admin","Enter the management directory. Each section also checks its own permission.",false],
+  "community.rooms":["Community","Manage community rooms","Create, edit, order, archive and restore public rooms and set posting rules.",true],
+  "community.announce":["Community","Post announcements","Publish in rooms reserved for announcements.",true],
+  "community.moderate":["Community","Moderate public messages","Remove public messages with a reason and post in moderator rooms.",true],
+  "community.reports":["Community","Review community reports","Review member reports and reported excerpts. Resolve or dismiss cases.",true],
+  "community.restrict":["Community","Restrict communication","Mute, restrict or restore communication for eligible accounts.",true],
+  "community.history":["Community","Review moderation history","Read the record of community decisions.",true],
   "users.read": ["Accounts","Browse accounts","Search names and usernames. Additional fields need separate access.",false],
   "users.detail": ["Accounts","Inspect accounts","Read account state, sign-in dates and verification. Requires browsing.",true],
   "users.email": ["Accounts","View and search email","Read private addresses with account inspection rights.",true],
@@ -64,7 +70,7 @@ export function capacity(included:number|null,permanent:number,temporary:number,
 export type Limits=Record<Resource,ReturnType<typeof capacity>>;
 export type EventRow={id:string;occurred_at:string;actor:string;target:string|null;action:string;resource:string;reason:string;success:boolean;previous:unknown;resulting:unknown};
 export type Summary={userId:string;username:string;name:string;status:string;email?:string;plan?:string;roles?:string};
-export type Detail=Summary&{verified:boolean;created:string;last_login:string|null;owner:boolean;
+export type Detail=Summary&{communication?:string;verified:boolean;created:string;last_login:string|null;owner:boolean;
   rolesList?:Role[];effective?:Permission[];membership?:Term;history?:Term[];limits?:Limits;grants?:Grant[];hosting?:Hosting;events?:EventRow[];protectedStaff:boolean};
 export type Totals={accounts:number;admins:number;status:Record<string,number>;members:Record<string,number>;worlds:number;campaigns:number};
 export type Input=Record<string,unknown>;

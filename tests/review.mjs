@@ -26,9 +26,9 @@ const gallery={
   }
 };
 
-export async function review(folder){
+export async function review(folder,groups=gallery,title="Phase 1",caption="Plan and price changes shown in reviews are tests only."){
   const sections=[];
-  for(const [group,entries] of Object.entries(gallery)){
+  for(const [group,entries] of Object.entries(groups)){
     const cards=[];
     for(const [file,label] of Object.entries(entries)){
       await access(folder+file+".png");
@@ -37,7 +37,7 @@ export async function review(folder){
     sections.push(`<section><h2>${group}</h2><div>${cards.join("")}</div></section>`);
   }
   await writeFile(folder+"review.html",`<!doctype html><html lang="en"><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Serrian Tide · Phase 1 review</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Serrian Tide · ${title} review</title>
   <style>
     body{color:#ebe9ff;background:#0e0d1e;margin:4vw auto;padding:0 5vw;max-width:1300px;font:1rem/1.5 system-ui,sans-serif}
     h1,h2{font-family:Georgia,serif;color:#ffda87}h2{margin:2em 0 .8em}p{max-width:75ch}
@@ -45,6 +45,6 @@ export async function review(folder){
     a{border:1px solid #534468;border-radius:1rem;background:#1b192f;overflow:hidden;color:inherit;text-decoration:none}
     a:hover,a:focus-visible{outline:3px solid #ffda87}span{display:block;padding:1rem}
     img{display:block;width:100%;height:195px;object-fit:cover;object-position:top;background:#080812}
-  </style><main><h1>Serrian Tide · Phase 1</h1><p>Choose an image to see it at full size. These examples use disposable accounts in an isolated database. Plan and price changes shown in reviews are tests only.</p>
+  </style><main><h1>Serrian Tide · ${title}</h1><p>Choose an image to see it at full size. These examples use disposable accounts in an isolated database. ${caption}</p>
   ${sections.join("")}</main></html>`);
 }
