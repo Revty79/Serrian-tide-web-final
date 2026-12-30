@@ -14,9 +14,13 @@ The owner selects each pass and its scope. These groups record status and requir
 
 The owner approved the landing page and unified account interface. See [Pass 2](pass-reports/pass-2.md) for the historical preview boundary.
 
-## Completed in Pass 3 · Development paused
+## Completed in Pass 3
 
-Registration, username or email login, Remember Me, local password recovery, server sessions, logout and the temporary /dashboard welcome page are ready for owner testing. [Pass 3 verification](pass-reports/pass-3.md) records the evidence. Development remains paused until the owner decides on the dashboard and explicitly authorizes further work. No Pass 4 work is scheduled.
+Registration, username or email login, Remember Me, local password recovery, server sessions and logout passed [Pass 3 verification](pass-reports/pass-3.md). The temporary authenticated destination was replaced in Pass 4.
+
+## Pass 4 · Paused for owner review
+
+Both dashboard variants, all seven Coming Soon scenes, Help and the optional ten-step tour are ready for comparison. See the [verification report](pass-reports/pass-4.md). The owner will review both presentations, artwork and usability. Retain both layouts until that decision. No Pass 5 or destination implementation is authorized.
 
 ## Approved continuing requirements
 
@@ -27,10 +31,10 @@ Registration, username or email login, Remember Me, local password recovery, ser
 
 ## Unresolved owner decisions
 
-- Dashboard design, roles and scope of later passes.
+- Permanent dashboard layout, artwork acceptance, roles and scope of later passes.
 - Long-term theme management, account migration and cutover strategy, and which retained records and assets need special handling.
-- Independent remote repository, publication, deployment and operational arrangements.
+- Publication, deployment and operational arrangements. The rebuild now has its own Git remote.
 
 ## Deferred functionality
 
-Authorization design, verification enforcement, external mail, account imports, the actual dashboard, Characters, campaigns, Worlds, Atlas, Convergence, Tabletop, combat, administration, store, payments, full Help Center, tours, persistent preferences and release work are deferred.
+Authorization design, verification enforcement, external mail, account imports, all seven destination areas, Characters, campaigns, Atlas, Tabletop, combat, payments, full Help Center, additional tours, server-stored preferences and release work are deferred.

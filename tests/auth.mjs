@@ -53,7 +53,7 @@ async function register(page, profile) {
 async function welcome(page, profile) {
   await page.waitForURL(origin + "/dashboard");
   await page.getByText("Welcome, " + profile.username, { exact: true }).waitFor();
-  check(await page.locator("main button").count() === 1);
+  check(await page.locator("main article").count() === 7);
   check(await page.evaluate(() => !globalThis.localStorage.length && !globalThis.sessionStorage.length));
 }
 async function login(page, identifier, password, remember = false) {
@@ -149,7 +149,7 @@ try {
   await page.evaluate(() => globalThis.document.fonts.ready);
   for (const [width, height] of [[1366,768],[360,800]]) {
     await page.setViewportSize({ width, height });
-    await page.screenshot({ path: "artifacts/pass-3/welcome-" + width + ".png" });
+    await page.screenshot({ path: "artifacts/pass-4/auth-" + width + ".png" });
   }
   step("Duplicate username, mixed case, duplicate email and simultaneous registration");
   for (const fields of [{ username: first.username }, { username: first.username.toUpperCase() }, { email: first.email.toUpperCase() }]) {

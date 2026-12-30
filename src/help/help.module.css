@@ -71,12 +71,14 @@
 }
 
 .hint {
-  z-index: 1;
+  z-index: 5;
   width: min(19rem, 100vw - 24px);
   max-height: calc(100dvh - 24px);
   padding: min(0.65rem, 3vw) min(1rem, 4vw);
   font-size: 0.9375rem;
 }
+
+body:has(dialog[open]) > .hint { visibility: hidden; }
 
 .dialog {
   margin: auto;

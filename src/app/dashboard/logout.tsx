@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { submitAccount } from "../login/account-service";
-import styles from "../login/account.module.css";
+import { useHint } from "@/help/use-hint";
+import styles from "./dashboard.module.css";
 
 const subscribe = () => () => {};
 
@@ -11,6 +12,7 @@ export function Logout() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const channel = useRef<BroadcastChannel | null>(null);
+  const hint = useHint("End this session and return to the landing page.", { portal: true });
 
   useEffect(() => {
     // Never show a restored private document before revalidating its session.
@@ -49,7 +51,8 @@ export function Logout() {
   }
 
   return <>
-    <button type="button" className={styles.submit} disabled={!ready || busy} onClick={logout}>Logout</button>
+    <button type="button" className={styles.logout} {...hint.triggerProps} disabled={!ready || busy} onClick={logout}>Logout</button>
+    {hint.description}
     {failed && <p role="alert">Logout failed. Please try again.</p>}
   </>;
 }

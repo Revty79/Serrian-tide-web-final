@@ -5,10 +5,11 @@ import {
   useClick, useFloating, useFocus, useHover, useInteractions,
 } from "@floating-ui/react";
 import { useId, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./help.module.css";
 
 /** Pair with visible guidance for touch and for controls that cannot receive focus. */
-export function useHint(text: string, { clickable = false, gap = 10 } = {}) {
+export function useHint(text: string, { clickable = false, gap = 10, portal = false } = {}) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const { refs: { setReference, setFloating }, floatingStyles, middlewareData, context } = useFloating({
@@ -49,6 +50,6 @@ export function useHint(text: string, { clickable = false, gap = 10 } = {}) {
   );
   return {
     triggerProps: { ref: setReference, "aria-describedby": id, ...getReferenceProps() },
-    description,
+    description: open && portal ? createPortal(description, document.body) : description,
   };
 }

@@ -1,6 +1,6 @@
 # Architecture
 
-The independent Next.js App Router application renders the public landing page statically. Account access and the temporary welcome page validate sessions on the server at request time. The build uses local assets and starts no database migrations.
+The independent Next.js App Router application renders the public landing page statically. Account access and the dashboard validate sessions on the server at request time. The build uses local assets and starts no database migrations.
 
 ## Responsibilities
 
@@ -11,7 +11,9 @@ The independent Next.js App Router application renders the public landing page s
 | `src/app/login`, `register`, `forgot-password` | Unified account panel, tab URLs and compatibility redirects |
 | `src/app/api/account/route.ts` | Narrow POST interface for validated account operations and cookie forwarding |
 | `src/server` | Shared Better Auth schema, local database guard, server sessions, rate limits and development inbox |
-| `src/app/dashboard` | Server-protected temporary welcome and logout only |
+| `src/app/dashboard` | Server session check, authenticated directory, shared card, comparison controls and logout |
+| `src/features/directory` | Destination metadata, presentation policy, guidance and one animation clock |
+| `art/dashboard`, `public/dashboard` | Credited offline sources and compiled, browser-ready WebP sheets |
 | `scripts/db.mjs`, `migrations` | Guarded schema verification, transaction and versioned SQL |
 | `src/app/not-found.tsx`, `error.tsx` | Unknown address recovery and retry for unexpected route failures, without displaying internal exceptions |
 | `src/components` | Shared wordmark and notice card |
@@ -53,8 +55,18 @@ Only the Next development runtime can deliver a recovery email. Better Auth gene
 
 The [PostgreSQL migration planner](https://better-auth.com/docs/adapters/postgresql) generated the core schema from the same username plugin configuration as the runtime. Versioned SQL adds integrity checks, indexes and the two operational tables. User deletion cascades only to its framework accounts and sessions. Authentication establishes ordinary access only. No first-user privilege, role field, administrative flag or username-based grant exists. Future authorization should evaluate explicit grants linking stable account IDs to multiple roles and permissions in website, campaign or other approved scopes. Keep staff, administrative, store and custom responsibilities independent of sign-in. The owner will decide the permission model.
 
+## Dashboard directory
+
+`src/features/directory/destinations.ts` is the single source of order, stable ID, title, subtitle, description, help, route, scene, status and future permission reference. The authenticated server page passes a filtered projection to the client. Development review can show all seven cards. A separate decision for each item controls visibility, entry and preview. The current policy grants none. Production has no review override and displays the empty state until a visibility policy exists.
+
+For a future authorized release, update only the entry's status to `in-development` or `available` after the target and its server-side access checks exist. Replace the deny-all decision in page.tsx with the approved per-user policy and assign permission references. A Coming Soon item never gets a link. A preview requires explicit visibility and preview approval. An available item needs visibility and entry approval. Authorized cards use an ordinary link without waiting for animation. Unavailable ones are buttons. The independent help and badge controls are siblings. Keep authorization checks at each future resource.
+
+The development-only Compare control in src/app/dashboard/dashboard.tsx sets the data-layout attribute and a local browser preference. Both layouts use the same mounted cards and cached sheets. Once the owner selects a layout, remove Compare and its browser preference, fix the layout to that choice and update the comparison tests. Do not change access policy as part of that visual decision.
+
+Each WebP stores a 176 × 96 environmental backdrop followed by four rows of eight 96 × 88 transparent frames. Layout A draws a single pose. Layout B adds the backdrop and draws the pose at (40, 4). The shared 125 ms clock updates visible canvases directly. IntersectionObserver, visibilitychange, the motion setting and explicit pause gate the clock. Action frames 8 through 31 play once and return to idle frames 0 through 7. Cleanup removes the clock, observers and event handlers. No React frame state or game runtime is involved.
+
 ## Help contract
 
-Add each route's guide in `src/help/guides.ts`. Give new windows the same context through a native dialog or their own visible help area. Keep descriptions as plain data, separate from presentation, so a future topic index, walkthrough or preference layer can use the same source. Current search only filters the open guide. The modal resets on route changes and the animation pause choice survives navigation within the layout until reload.
+The public guide content lives in `src/help/guides.ts`. Dashboard topics and tour steps live in `src/features/directory/guidance.tsx`. See [contextual guidance](contextual-guidance.md) for the shared dialog, hints and walkthrough contract. Keep content separate from delivery so a future topic index can reuse it.
 
 For links use `HelpLink`. For fields and buttons use `useHint(text)` in a client component, spread its `triggerProps` on the focusable control and render its `description` alongside it. Preserve any existing descriptions and handlers when integrating a new control. For native disabled controls use visible explanatory text, link it with `aria-describedby`, and offer a separate focusable explanation when needed. A disabled element cannot be the sole path to guidance.
