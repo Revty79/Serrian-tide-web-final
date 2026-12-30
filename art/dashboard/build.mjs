@@ -3,13 +3,14 @@ import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 import { surface } from "./pixels.mjs";
 import { backdrop } from "./scenery.mjs";
+import { library } from "./library.mjs";
 import { offices } from "./offices.mjs";
 import { heavens, realms, worlds, official, commons, convergence, shop } from "./scenes.mjs";
 
 await mkdir("public/dashboard", { recursive: true });
 const scenes={heavens,realms,worlds,admin:official,commons,convergence,shop};
 for(const [id,draw] of Object.entries(scenes)) await build(id,id,draw);
-for(const [id,[background,draw]] of Object.entries(offices)) await build("office-"+id,background,draw);
+for(const [id,[background,draw]] of Object.entries({...offices,...library})) await build("office-"+id,background,draw);
 
 async function build(id,background,draw){
   const layers=[];

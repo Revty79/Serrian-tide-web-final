@@ -14,10 +14,10 @@ export type Destination = {
 
 export const directory: readonly Destination[] = [
   {
-    id: "heavens", order: 1, title: "THE HEAVENS", subtitle: "G.O.D. Access",
-    description: "Create and manage campaigns, customize game content, and prepare adventures for your players.",
-    help: "Start here if you are running a game. Manage campaigns, NPCs, creatures, available races, skills and other content used throughout your adventures.",
-    route: "/heavens", scene: "heavens", permission: null, status: "coming-soon",
+    id: "heavens", order: 1, title: "THE HEAVENS", subtitle: "Game Libraries · All Players",
+    description: "Create races, skills, abilities, creatures and gear for your adventures.",
+    help: "All Players can build personal libraries here. Look in Worlds for individual residents and merchants. Campaigns are coming later.",
+    route: "/heavens", scene: "heavens", permission: null, status: "in-development",
   },
   {
     id: "realms", order: 2, title: "THE REALMS", subtitle: "Player Access",

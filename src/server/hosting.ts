@@ -25,7 +25,7 @@ export function measure(id:string,assets:Iterable<Asset>){
 
 export async function storage(db:Connection,id:string):Promise<Storage>{
   const {rows:[row]}=await db.query(`SELECT p.storage_bytes AS included,
-    coalesce(octet_length(a.avatar),0)::text AS used,
+    (coalesce(octet_length(a.avatar),0)::bigint+coalesce((SELECT sum(octet_length(bytes)) FROM library_asset WHERE owner=$1 AND NOT official),0))::text AS used,
     coalesce((SELECT sum(effective) FROM active_hosting WHERE resource='storage' AND user_id=$1),0) AS recurring,
     coalesce(sum(g.quantity) FILTER(WHERE g.ends_at IS NULL),0) AS permanent,
     coalesce(sum(g.quantity) FILTER(WHERE g.ends_at IS NOT NULL),0) AS temporary

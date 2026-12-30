@@ -1,5 +1,6 @@
 export const permissions = {
   "admin.enter": ["Administration","Open Admin","Enter the management directory. Each section also checks its own permission.",false],
+  "library.official":["Content","Manage official definitions","Create and revise official libraries. Private member work stays private.",true],
   "community.rooms":["Community","Manage community rooms","Create, edit, order, archive and restore public rooms and set posting rules.",true],
   "community.announce":["Community","Post announcements","Publish in rooms reserved for announcements.",true],
   "community.moderate":["Community","Moderate public messages","Remove public messages with a reason and post in moderator rooms.",true],

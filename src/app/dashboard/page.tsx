@@ -12,7 +12,7 @@ export default async function DashboardPage() {
   if (!user || !actor) redirect(expired ? "/login?expired=1" : "/login");
   const cards = cardsFor(directory, process.env.NODE_ENV === "development", item => {
     const admin = item.id === "admin" && item.permission === "admin.enter" && can(actor,"admin.enter");
-    return { visible:item.id!=="admin" || admin, enter:admin, preview:item.id==="commons" && process.env.SERRIAN_ENV==="local-development" };
+    return { visible:item.id!=="admin" || admin, enter:admin, preview:["commons","heavens"].includes(item.id) && process.env.SERRIAN_ENV==="local-development" };
   });
   const scope = createHash("sha256").update("tour:" + user.id).digest("hex").slice(0, 24);
   return <Dashboard username={user.displayUsername ?? user.username ?? user.name}

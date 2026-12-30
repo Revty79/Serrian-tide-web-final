@@ -85,7 +85,7 @@ async function verify(engine) {
         return {
           width:d.documentElement.scrollWidth,
           titles:cards.map(el=>el.querySelector("h2").innerText),
-          badges:cards.every(el=>el.querySelector("button span")?.innerText===(el.id==="card-admin"?"STAFF ONLY":el.id==="card-commons"?"IN DEVELOPMENT":"COMING SOON")),
+          badges:cards.every(el=>el.querySelector("button span")?.innerText===(el.id==="card-admin"?"STAFF ONLY":["card-commons","card-heavens"].includes(el.id)?"IN DEVELOPMENT":"COMING SOON")),
           centered:Math.abs(last[0].left+last.at(-1).right-d.documentElement.clientWidth)<2,
           clipped:[...d.querySelectorAll("button,article,h2,article p")].some(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1),
           equal: Math.max(...bounds.map(b=>b.height))-Math.min(...bounds.map(b=>b.height))<2,
@@ -157,9 +157,9 @@ async function verify(engine) {
     await button("Close").click();
     for (const item of directory) {
       stage = engine + " help " + item.id;
-      const card=button(item.id==="commons"?"IN DEVELOPMENT · THE COMMONS":item.title);
+      const card=button(["commons","heavens"].includes(item.id)?"IN DEVELOPMENT · "+item.title:item.title);
       await card.tap();
-      await page.getByRole("dialog").getByText(item.id==="commons"?/authorized testing/:item.id==="admin"?/requires access/:/This area is under construction/).waitFor();
+      await page.getByRole("dialog").getByText(["commons","heavens"].includes(item.id)?/authorized testing/:item.id==="admin"?/requires access/:/This area is under construction/).waitFor();
       if(item.id==="realms") await shot("coming-soon");
       await page.keyboard.press("Escape");
       await button("Help with "+item.title).tap();
@@ -173,15 +173,15 @@ async function verify(engine) {
     await ready();
     await page.evaluate(()=>globalThis.scrollTo(0,0));
     // Leave the pointer over a card while switching to keyboard navigation.
-    await button("THE HEAVENS").hover();
-    await page.getByRole("tooltip", {name:directory[0].help}).waitFor();
+    await page.getByRole("link",{name:"THE HEAVENS",exact:true}).hover();
+    await page.getByRole("tooltip", {name:"Enter THE HEAVENS"}).waitFor();
     await button("Take a Tour").focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Shift+Tab");
-    for(const label of ["Take a Tour","Help","Pause animations","Logout","THE HEAVENS","COMING SOON · THE HEAVENS","Help with THE HEAVENS"]){
+    for(const label of ["Take a Tour","Help","Pause animations","Logout","THE HEAVENS","IN DEVELOPMENT · THE HEAVENS","Help with THE HEAVENS"]){
       stage=engine+" hint "+label;
       if(label !== "Take a Tour") await page.keyboard.press("Tab");
-      check(await button(label).evaluate(el=>globalThis.document.activeElement===el),"Tab order");
+      check(await (label==="THE HEAVENS"?page.getByRole("link",{name:label,exact:true}):button(label)).evaluate(el=>globalThis.document.activeElement===el),"Tab order");
       const hint=page.getByRole("tooltip");
       // Floating UI closes the previous focus hint on a deferred blur.
       await page.waitForFunction(()=>globalThis.document.querySelectorAll('[role="tooltip"]:not([hidden])').length===1);
@@ -212,7 +212,7 @@ async function verify(engine) {
     check(still!==await frames(),"resume");
     await page.emulateMedia({reducedMotion:"reduce"});
     await button("Reduced motion").waitFor();
-    await button("THE HEAVENS").hover();
+    await page.getByRole("link",{name:"THE HEAVENS",exact:true}).hover();
     await page.waitForTimeout(400);
     check(await frames()==="0/0/0/0/0/0/0","reduced motion");
     await page.reload(); await checkWindows();
@@ -234,7 +234,7 @@ async function verify(engine) {
     const idle=await page.evaluate(()=>globalThis.samples.map(a=>new Set(a).size));
     check(idle.every(n=>n===8),"idle frames "+idle);
     for(const item of directory) {
-      const card=item.id==="commons"?page.getByRole("link",{name:item.title}):button(item.title);
+      const card=["commons","heavens"].includes(item.id)?page.getByRole("link",{name:item.title}):button(item.title);
       if(item.order%2===1) await card.hover();
       else await card.focus();
       await page.waitForTimeout(160);

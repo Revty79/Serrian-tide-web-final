@@ -23,7 +23,7 @@ for (const upgrade of [false,true]) {
           await c.query("INSERT INTO allowance_grant(reference,user_id,resource,quantity,source,reason) VALUES('existing','fixture','worlds',2,'development','Preserve grant')");
         }
         step="apply";
-        if((await migration(c,true)).length!==(upgrade?2:4))throw Error();
+        if((await migration(c,true)).length!==(files.length-(upgrade?2:0)))throw Error();
         if(upgrade&&(!(await c.query("SELECT FROM allowance_grant WHERE reference='existing' AND source='development' AND quantity=2 AND ends_at IS NULL")).rowCount||
           (await c.query("SELECT FROM hosting_term")).rowCount))throw Error();
         if((await migration(c,true)).length)throw Error();

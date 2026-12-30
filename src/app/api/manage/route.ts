@@ -4,7 +4,7 @@ import {Refusal,requireThat} from "@/server/authority";
 import {textField} from "@/server/changes";
 import {manage} from "@/server/manage";
 import {allowed} from "@/server/limit";
-import {checkSpace,storage} from "@/server/hosting";
+import {checkSpace} from "@/server/hosting";
 import {validLength} from "@/app/login/validation";
 import type {Input,Reply} from "@/features/members/model";
 
@@ -64,7 +64,7 @@ export async function POST(request:Request){
         await tx.query('UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2',[name,id]);
         await tx.query("UPDATE member_profile SET bio=$1,show_badge=$2 WHERE user_id=$3",[bio,input.showBadge===true,id]);
         if(avatar!==undefined){
-          const previous=await storage(tx,id);
+          const {rows:[previous]}=await tx.query("SELECT coalesce(octet_length(avatar),0) AS used FROM member_profile WHERE user_id=$1 FOR UPDATE",[id]);
           await checkSpace(tx,id,BigInt(avatar?.byteLength??0)-BigInt(previous.used));
           await tx.query("UPDATE member_profile SET avatar=$1 WHERE user_id=$2",[avatar,id]);
         }
@@ -75,7 +75,7 @@ export async function POST(request:Request){
           seen=CASE WHEN $5 THEN '{}'::text[] ELSE seen END WHERE user_id=$6`,[...values,input.reset===true,id]);
       }else if(key==="tour"){
         const tour=textField(input,"tour",30);
-        requireThat(["dashboard","admin","commons"].includes(tour));
+        requireThat(["dashboard","admin","commons","heavens"].includes(tour));
         await tx.query(`UPDATE member_profile SET seen=array_append(array_remove(coalesce(seen,'{}'),$1),$1)
           WHERE user_id=$2 AND (NOT $3::boolean OR seen IS NULL)`,[tour,id,input.legacy===true]);
       }else{

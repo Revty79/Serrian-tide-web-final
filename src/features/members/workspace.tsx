@@ -26,8 +26,8 @@ export function Tip({label,children}:{label:string;children:string}){
   </>;
 }
 
-export function Shell({title,settings,username,admin,account,steps,children}:{
-  title:string;settings:Settings;username:string;admin:boolean;account?:string;steps:GuideStep[];children:ReactNode;
+export function Shell({title,settings,username,admin,section,account,steps,children}:{
+  section?:string;title:string;settings:Settings;username:string;admin:boolean;account?:string;steps:GuideStep[];children:ReactNode;
 }){
   const [guide,show]=useState<GuideStep[]>([]);
   const start=()=>show(visibleSteps(steps));
@@ -44,7 +44,7 @@ export function Shell({title,settings,username,admin,account,steps,children}:{
       </div></header>
       <div className="wrap body">
         <div className="row apart">
-          <div><span className="eyebrow">{account?"My Account":"Administration"} · @{username}</span>
+          <div><span className="eyebrow">{section??(account?"My Account":"Administration")} · @{username}</span>
             <h1 id="area-title">{title}</h1></div>
           <div className="row">
             <button type="button" id="section-tour" onClick={start}>Take a Tour</button>

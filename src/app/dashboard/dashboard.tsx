@@ -69,10 +69,10 @@ function DestinationCard({ card, open }: { card: Card; open: (step: GuideStep) =
   </article>;
 }
 
-export function Dashboard({ username, cards, tourKey,settings,admin=false,ownerSetup=false }: {
-  username:string; cards:Card[]; tourKey?:string; settings:Settings; admin?:boolean; ownerSetup?:boolean;
+export function Dashboard({ username, cards, tourKey,settings,directoryInfo,admin=false,ownerSetup=false }: {
+  directoryInfo?:{key:string;title:string;help:string}; username:string; cards:Card[]; tourKey?:string; settings:Settings; admin?:boolean; ownerSetup?:boolean;
 }) {
-  const area=admin?"admin":"dashboard";
+  const area=directoryInfo?.key??(admin?"admin":"dashboard");
   const legacy=useSyncExternalStore(subscribe,()=>{
     try{return !!tourKey && settings.seen===null && localStorage.getItem(tourKey)==="seen";}catch{return false;}
   },()=>false);
@@ -104,8 +104,8 @@ export function Dashboard({ username, cards, tourKey,settings,admin=false,ownerS
     void submit({action:"tour",tour:area});
   }
   function startTour() {
-    const tour=admin?[
-      {target:"welcome",title:"Administration",content:"These areas reflect your current staff permissions. Changes require confirmation and a reason."},
+    const tour=admin||directoryInfo?[
+      {target:"welcome",title:directoryInfo?.title??"Administration",content:directoryInfo?.help??"These areas reflect your current staff permissions. Changes require confirmation and a reason."},
       ...cards.map(card=>({target:"card-"+card.id,title:card.title,content:card.help})),
       {target:"dashboard-help",title:"Help",content:"Use the question marks for details. Each management section explains its controls."},
       {target:"start-tour",title:"Ready to begin",content:"Return here to replay the tour at any time."}
@@ -126,7 +126,7 @@ export function Dashboard({ username, cards, tourKey,settings,admin=false,ownerS
             <div className={styles.welcome}>
               <p id="welcome">Welcome, <strong>{username}</strong></p>
               <Link prefetch={false} id="my-account" href="/account/profile">My Account</Link>
-              {admin&&<a href="/dashboard">Dashboard</a>}
+              {(admin||directoryInfo)&&<a href="/dashboard">Dashboard</a>}
             </div>
           </div>
           <div className={styles.tools}>
@@ -139,7 +139,7 @@ export function Dashboard({ username, cards, tourKey,settings,admin=false,ownerS
               Take a Tour
             </Control>
             <Control id="dashboard-help" hint="Learn which path to choose and how to check availability."
-              onClick={() => setSteps([admin?{title:"Administration help",content:"Select an area to open it. Only areas permitted by your current roles appear. Use the question marks for guidance. Changes are reviewed before saving. Membership never grants staff authority."}:dashboardHelp])}>Help</Control>
+              onClick={() => setSteps([directoryInfo?{title:directoryInfo.title,content:directoryInfo.help}:admin?{title:"Administration help",content:"Select an area to open it. Only areas permitted by your current roles appear. Use the question marks for guidance. Changes are reviewed before saving. Membership never grants staff authority."}:dashboardHelp])}>Help</Control>
             <Control className={styles.motion} label={animationLabel} hint={reduced ? "Your reduced motion setting keeps the artwork still." : animationLabel + " on the cards and in the background."}
               onClick={() => reduced ? setSteps([{title: "Reduced motion", content: "Your device or Personal Preferences requests still artwork. Both must allow motion to animate the dashboard."}]) : setPaused(!paused)}>
               <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -153,7 +153,7 @@ export function Dashboard({ username, cards, tourKey,settings,admin=false,ownerS
       <div className={styles.content}>
         <div className={styles.heading}>
           <div className={styles.invitation}>
-            <h2>{admin?"Administration":"Choose Your Path"}</h2>
+            <h2>{directoryInfo?.title??(admin?"Administration":"Choose Your Path")}</h2>
             {invite && <div>
               <button type="button" onClick={startTour}>New here? <span>Take a Tour</span></button>
               <button type="button" aria-label="Dismiss tour invitation" onClick={() => remember()}>×</button>

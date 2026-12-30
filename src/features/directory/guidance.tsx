@@ -32,7 +32,7 @@ export const dashboardHelp: GuideStep = {
 };
 
 const tourCopy: Record<string,string> = {
-  heavens: "As a G.O.D., you’ll prepare campaigns, creatures and game content here before the adventure begins.",
+  heavens: "Every Player can create skills, races, creatures, derived abilities and items here. Explore Worlds for individual residents.",
   realms: "As a player, you’ll create characters here and manage their skills, equipment and progression.",
   worlds: "Build a setting for your adventures. Atlas will let you make maps and place settlements in your world.",
   admin: "Open the staff directory for account, membership and permission tools. Only the sections you can access will appear.",

@@ -1,0 +1,24 @@
+.author [hidden]{display:none!important}
+.author :where(fieldset,details,section,.row>*,.filters>*,.stack>*){min-width:0;max-width:100%}
+.author .grow{flex:1 1 15rem}
+.author .wide{grid-column:1/-1}
+.author summary{font-size:1.12rem;color:var(--gold-text);font-weight:600;cursor:pointer;padding:.55rem 0}
+.author details[open]>summary{margin-bottom:.7rem}
+.author .entry{display:grid;text-align:left;justify-content:start;padding:.8rem 1rem;border-radius:1rem;border-color:var(--line);gap:.35rem}
+.author .entry[aria-pressed=true]{border-color:var(--secondary);background:#49305d88}
+.author small,.author .readout{color:#c8c5e0}
+.author .readout strong,.author legend{color:#ffe3a4}
+.author legend{padding:.25rem .45rem}
+.author .readout{display:grid;gap:.6rem;white-space:pre-line}
+.author .author-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:start}
+.author fieldset>.row{margin-top:.7rem}
+.author .sprite{max-width:100%;border-radius:.6rem;background:repeating-conic-gradient(#32334b 0 25%,#222034 0 50%) 50% / 18px 18px}
+.author :where(.mechanics-editor,.spell-builder,.spell-builder section,.mechanics-editor section,.spell-builder__containers,.mechanics-rule){display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.author :where(.spell-builder section,.mechanics-rule,.mechanics-editor fieldset,.spell-builder fieldset,.spell-builder article){border-radius:1rem;border:1px solid var(--line);padding:1rem;background:#110f2466}
+.author :where(.spell-builder__inline-fields,.mechanics-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem}
+.author :where(.mechanics-actions,.spell-builder__section-heading){display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.author .is-error{color:#ffb9bc}
+.author .is-danger{color:#ffcdcc;border-color:#e38595}
+.author :where(.mechanics-editor,.spell-builder) :where(div,p,section,label,article){min-width:0;max-width:100%}
+.author .filters:empty{display:none}
+@media(max-width:700px){.author :where(.spell-builder section,.mechanics-rule,.tile){padding:.7rem}.author .author-fields{grid-template-columns:minmax(0,1fr)}}
