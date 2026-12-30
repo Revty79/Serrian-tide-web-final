@@ -1,7 +1,8 @@
 import type {PoolClient} from "pg";
 import {createHash} from "node:crypto";
 import {audit,limits,permit,requireThat,rights,type Actor} from "./authority.ts";
-import {amount,benefits,codes,permissions,prerequisites,resourceLabels,resources,sources,states,
+import {storage} from "./hosting.ts";
+import {amount,date,gb,usd,units,benefits,codes,permissions,prerequisites,resourceLabels,resources,sources,states,
   type Input,type Plan,type Preview,type Role} from "../features/members/model.ts";
 
 export function textField(input:Input,key:string,max:number,min=1){
@@ -31,7 +32,19 @@ function endDate(input:Input,required=false){
   requireThat(date.getTime()>Date.now()+1000,"Choose a future expiration time.");
   return date.toISOString();
 }
-export const changes=["role.save","role.assign","role.remove","plan.save","membership.set","membership.cancel",
+export function cents(value:unknown){
+  requireThat(typeof value==="string"&&/^\d{1,7}(?:\.\d{1,2})?$/.test(value),"Use a USD amount with up to two decimal places.");
+  const [whole,fraction=""]=value.split(".");
+  return Number(BigInt(whole)*100n+BigInt(fraction.padEnd(2,"0")));
+}
+export function bytes(value:unknown,allowZero=false){
+  requireThat(typeof value==="string"&&/^\d{1,7}(?:\.\d{1,9})?$/.test(value),"Enter decimal GB, with up to nine decimal places.");
+  const [whole,fraction=""]=value.split(".");
+  const n=BigInt(whole)*1000000000n+BigInt(fraction.padEnd(9,"0"));
+  requireThat((allowZero||n>0n)&&n<=1000000000000000n,"Choose a valid storage amount.");
+  return String(n);
+}
+export const changes=["product.save","hosting.add","hosting.end","hosting.cancel","license.add","license.reverse","role.save","role.assign","role.remove","plan.save","membership.set","membership.cancel",
   "grant.add","grant.reverse","user.status","user.correct","user.revoke"] as const;
 const counts=`SELECT r.*,(SELECT count(*)::int FROM staff_assignment WHERE role_id=r.id) AS count FROM staff_role r`;
 export async function roleList(db:PoolClient) {
@@ -74,6 +87,18 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
         selected.includes("admin.enter")?"Includes administrative entry when active.":"No independent administrative entry."],
       old,{name,description,permissions:selected,retired});
   }
+  if(action==="product.save"){
+    permit(actor,"plans.manage");
+    const key=pick(input,"resource",["campaigns","worlds","storage"] as const);
+    const old=(await db.query("SELECT * FROM hosting_product WHERE resource=$1 FOR UPDATE",[key])).rows[0];
+    const price=cents(input.price),size=key==="storage"?bytes(input.size):"1",active=input.active===true;
+    const count=(await db.query("SELECT count(DISTINCT user_id) AS n FROM active_hosting WHERE resource=$1",[key])).rows[0].n;
+    await db.query("UPDATE hosting_product SET monthly_cents=$1,units=$2,active=$3 WHERE resource=$4",[price,size,active,key]);
+    resource=key;
+    return review("Configure "+units[key],count+" accounts with active add-ons",
+      [usd(old.monthly_cents)+" → "+usd(price)+" USD monthly",key==="storage"?gb(old.units)+" → "+gb(size)+" per package, including active terms.":"One slot per unit.",
+        active?"Open to new manual grants.":"Closed to new grants. Existing terms continue."],old,{price,size,active});
+  }
   if(action==="plan.save"){
     permit(actor,"plans.manage");
     resource=textField(input,"plan",40);
@@ -87,15 +112,19 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
     const publishing=input.publishing===true,subscribable=input.subscribable===true,active=input.active===true;
     requireThat(resource!=="player"||active&&(campaigns===null||campaigns>=1),"Player must remain active with at least one Campaign.");
     requireThat(!subscribable||active&&!["ascendant","player"].includes(resource),"This plan cannot be offered for subscription.");
+    const monthly=old.monthly_cents===null?null:cents(input.monthly);
+    const annual=old.annual_cents===null?null:cents(input.annual);
+    const pooled=input.unlimitedStorage===true?null:bytes(input.storage,true);
     const count=(await db.query("SELECT count(*)::int AS n FROM effective_membership WHERE plan=$1",[resource])).rows[0].n;
     await db.query(`UPDATE membership_plan SET name=$1,description=$2,badge=$3,campaigns=$4,worlds=$5,benefits=$6,
-      publishing=$7,subscribable=$8,active=$9 WHERE id=$10`,[name,description,badge,campaigns,worlds,features,publishing,subscribable,active,resource]);
+      publishing=$7,subscribable=$8,active=$9,monthly_cents=$11,annual_cents=$12,storage_bytes=$13 WHERE id=$10`,[name,description,badge,campaigns,worlds,features,publishing,subscribable,active,resource,monthly,annual,pooled]);
     return review("Update "+old.name,count+" current members",[
-      name+" · "+badge,description,"Active Campaigns: "+amount(old.campaigns)+" → "+amount(campaigns),
+      name+" · "+badge,description,"Pooled storage: "+gb(old.storage_bytes)+" → "+gb(pooled),
+      monthly!==null&&annual!==null?usd(monthly)+" monthly · "+usd(annual)+" annually":"No charge","Active Campaigns: "+amount(old.campaigns)+" → "+amount(campaigns),
       "Worlds: "+amount(old.worlds)+" → "+amount(worlds),features.map(k=>benefits[k]).join(", ")||"No optional benefits",
       publishing?"Publishing eligible":"No publishing eligibility",subscribable?"Future subscriptions enabled":"No subscription offer",
       active?"Active":"Retired for new grants. Current terms will continue.","Existing resources are preserved."],
-      old,{name,description,badge,campaigns,worlds,benefits:features,publishing,subscribable,active});
+      old,{name,description,badge,campaigns,worlds,benefits:features,publishing,subscribable,active,monthly,annual,pooled});
   }
   permit(actor,"users.detail");
   target=textField(input,"target",128);
@@ -138,6 +167,7 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
       [states[person.status]+" → "+states[status],revoked+" sessions will end."],{status:person.status},{status,revoked});
   }
   const before=await limits(db,target);
+  const priorSpace=await storage(db,target);
   let description:string,previous:unknown,result:unknown;
   if(action.startsWith("membership.")){
     permit(actor,"plans.assign");
@@ -149,7 +179,7 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
       requireThat(term.ends_at&&!term.cancel_at_end,"Only a current term with an end date can be scheduled to end.");
       await db.query("UPDATE membership_term SET cancel_at_end=true WHERE id=$1",[term.id]);
       resource=term.plan;
-      description="End membership on "+term.ends_at.toISOString();
+      description="End membership on "+date(term.ends_at);
       result={...term,cancel_at_end:true};
     }else{
       resource=textField(input,"plan",40);
@@ -162,12 +192,49 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
       if(source!=="free")await db.query(`INSERT INTO membership_term(user_id,plan,source,ends_at,granted_by,reason)
         VALUES ($1,$2,$3,$4,$5,$6)`,[target,resource,source,until,actor.id,reason]);
       result={plan:resource,source,until};
-      description=plan.name+" · "+sources[source]+(until?" through "+until:"");
+      description=plan.name+" · "+sources[source]+(until?" through "+date(until):"");
     }
   }else{
     permit(actor,"slots.manage");
-    if(action==="grant.add"){
-      const key=pick(input,"resource",resources),quantity=number(input,"quantity",1);
+    if(action==="hosting.add"){
+      const key=pick(input,"resource",["worlds","campaigns","storage"] as const);
+      const quantity=number(input,"quantity",1),source=pick(input,"source",["development","complimentary"] as const);
+      const until=endDate(input,true);
+      const product=(await db.query("SELECT * FROM hosting_product WHERE resource=$1 AND active",[key])).rows[0];
+      requireThat(product,"This add-on is unavailable for new terms.");
+      resource="manual:"+textField(input,"reference",36,36);
+      await db.query(`INSERT INTO hosting_term(reference,user_id,resource,quantity,source,ends_at,actor,reason)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,[resource,target,key,quantity,source,until,actor.id,reason]);
+      description=units[key]+" · "+quantity+" recurring units · "+sources[source]+" through "+date(until);
+      previous=null;result={key,quantity,source,until};
+    }else if(action==="hosting.end"||action==="hosting.cancel"){
+      resource=textField(input,"term",36);
+      const stop=action==="hosting.end";
+      const term=(await db.query(`SELECT resource,quantity,source,ends_at,cancel_at_end FROM active_hosting
+        WHERE id=$1 AND user_id=$2 AND source<>'subscription'`,[resource,target])).rows[0];
+      requireThat(term&&(stop||!term.cancel_at_end));
+      await db.query("UPDATE hosting_term SET "+(stop?"closed_at=now()":"cancel_at_end=true")+" WHERE id=$1",[resource]);
+      previous=term;result=stop?{ended:true}:{...term,cancel_at_end:true};
+      description=stop?"End this manual hosting term now":"Cancel at "+date(term.ends_at);
+    }else if(action==="license.add"){
+      const world=textField(input,"world",120),license=textField(input,"license",120);
+      const source=pick(input,"source",["development","complimentary"] as const);
+      requireThat(/^[a-zA-Z0-9._-]+$/.test(world),"Use a stable edition identifier.");
+      resource="manual:"+textField(input,"reference",36,36);
+      await db.query(`INSERT INTO world_license(reference,user_id,world_key,license_key,source,granted_by,reason)
+        VALUES ($1,$2,$3,$4,$5,$6,$7)`,[resource,target,world,license,source,actor.id,reason]);
+      previous=null;result={world,license,source};
+      description="One permanent dedicated hosting slot for "+world+" · "+license+" · "+sources[source];
+    }else if(action==="license.reverse"){
+      resource=textField(input,"licenseId",36);
+      const {rows:[license]}=await db.query(`UPDATE world_license SET reversed_at=now(),reversed_by=$1,reversal_reason=$2
+        WHERE id=$3 AND user_id=$4 AND reversed_at IS NULL AND source<>'purchase'
+        RETURNING world_key,license_key,source`,[actor.id,reason,resource,target]);
+      requireThat(license);
+      previous=license;result={reversed:true};description="Reverse manual license for "+license.world_key;
+    }else if(action==="grant.add"){
+      const key=pick(input,"resource",["worlds","campaigns","storage"] as const);
+      const quantity=key==="storage"?bytes(input.quantity):number(input,"quantity",1);
       const source=pick(input,"source",["development","complimentary","correction"] as const);
       const until=endDate(input);
       const ref=textField(input,"reference",64);
@@ -175,7 +242,7 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
       resource="manual:"+ref;
       await db.query(`INSERT INTO allowance_grant(reference,user_id,resource,quantity,source,ends_at,actor,reason)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,[resource,target,key,quantity,source,until,actor.id,reason]);
-      description="Add "+quantity+" · "+resourceLabels[key]+" · "+sources[source]+(until?" through "+until:" · Permanent");
+      description="Add "+(key==="storage"?gb(String(quantity)):quantity)+" · "+units[key]+" · "+sources[source]+(until?" through "+date(until):" · Permanent");
       previous=null; result={key,quantity,source,until};
     }else{
       resource=textField(input,"grant",36);
@@ -184,10 +251,12 @@ export async function change(db:PoolClient,actor:Actor,input:Input):Promise<Prev
         RETURNING source,resource,quantity,ends_at`,[actor.id,reason,resource,target]);
       requireThat(g);
       previous=g;result={reversed:true};
-      description="Reverse "+g.quantity+" · "+resourceLabels[g.resource as keyof typeof resourceLabels];
+      description="Reverse "+(g.resource==="storage"?gb(g.quantity):g.quantity)+" · "+units[g.resource as keyof typeof units];
     }
   }
   const after=await limits(db,target);
+  const space=await storage(db,target);
   return review(description,who,resources.map(k=>resourceLabels[k]+": "+amount(before[k].total)+" → "+amount(after[k].total))
-    .concat("Owned resources will be preserved."),{value:previous,limits:before},{value:result,limits:after});
+    .concat("Storage: "+gb(priorSpace.total)+" → "+gb(space.total),space.over?"Over limit. Uploads that increase usage are blocked.":"Owned resources will be preserved."),
+    {value:previous,limits:before,storage:priorSpace.total},{value:result,limits:after,storage:space.total});
 }

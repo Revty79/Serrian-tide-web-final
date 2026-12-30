@@ -37,7 +37,9 @@ export async function limits(db:Connection,id:string,usage:Partial<Record<Resour
     AND g.starts_at<=statement_timestamp() AND (g.ends_at IS NULL OR g.ends_at>statement_timestamp())
     WHERE m.user_id=$1 GROUP BY p.id`,[id]);
   requireThat(row);
-  function count(key:Resource){return capacity(row[key],Number(row[key+"_owned"]),Number(row[key+"_extra"]),usage[key]);}
+  const {rows:[recurring]}=await db.query(`SELECT coalesce(sum(effective) FILTER(WHERE resource='worlds'),0) AS worlds,
+    coalesce(sum(effective) FILTER(WHERE resource='campaigns'),0) AS campaigns FROM active_hosting WHERE user_id=$1`,[id]);
+  function count(key:Resource){return capacity(row[key],Number(row[key+"_owned"]),Number(row[key+"_extra"]),usage[key],Number(recurring[key]));}
   return {worlds:count("worlds"),campaigns:count("campaigns")};
 }
 // The count and insertion must use this connection. Target changes also lock the profile.

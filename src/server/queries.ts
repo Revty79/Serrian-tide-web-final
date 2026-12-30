@@ -6,6 +6,7 @@ import {can,codes,sections,type Detail,type EventRow,type Grant,type Member,type
   type Section,type AccountPage,type Input,type Rights} from "@/features/members/model";
 import {limits,permit,plans,principal,requireThat,rights,type Actor} from "./authority";
 import {roleList} from "./changes";
+import {hosting,products} from "./hosting";
 
 export async function protectedRead<T>(read:(db:PoolClient,actor:Actor,sid:string)=>Promise<T>,api=false){
   const {user,sessionId}=await currentAccount();
@@ -34,6 +35,7 @@ export function accountRead(area:AccountPage){
     const sessions=area==="security"?(await db.query<{current:boolean;started:string;expires:string}>(`SELECT id=$2 AS current,
       "createdAt" AS started,"expiresAt" AS expires FROM session WHERE "userId"=$1 AND "expiresAt">now() ORDER BY "createdAt" DESC`,[actor.id,sid])).rows:[];
     return {member,term:await membership(db,actor.id),plans:await plans(db),limits:await limits(db,actor.id),sessions,
+      hosting:area==="membership"?await hosting(db,actor.id):null,
       isOwner:actor.owner,showRequest:area==="settings"&&!(await db.query("SELECT FROM website_owner")).rowCount,
       admin:can(actor,"admin.enter")};
   });
@@ -98,6 +100,7 @@ async function inspect(db:PoolClient,actor:Actor,id:string){
   }
   if(can(actor,"slots.read")){
     person.limits=await limits(db,id);
+    person.hosting=await hosting(db,id,true);
     person.grants=(await db.query<Grant>(`SELECT id,resource,source,quantity,reason,starts_at,ends_at,reversed_at,reversal_reason
       FROM allowance_grant WHERE user_id=$1 ORDER BY starts_at DESC`,[id])).rows;
   }
@@ -112,8 +115,10 @@ async function overview(db:PoolClient):Promise<Totals>{
        SELECT FROM staff_assignment a JOIN staff_role r ON r.id=a.role_id WHERE a.user_id=p.user_id
        AND NOT r.retired AND 'admin.enter'=ANY(r.permissions)))) AS admins,
     coalesce(sum(quantity) FILTER(WHERE resource='worlds'),0)::float8 AS worlds,
-    coalesce(sum(quantity) FILTER(WHERE resource='campaigns'),0)::float8 AS campaigns FROM allowance_grant
-    WHERE reversed_at IS NULL AND starts_at<=now() AND (ends_at IS NULL OR ends_at>now())`);
+    coalesce(sum(quantity) FILTER(WHERE resource='campaigns'),0)::float8 AS campaigns FROM (
+      SELECT resource,quantity FROM allowance_grant WHERE reversed_at IS NULL AND starts_at<=now() AND (ends_at IS NULL OR ends_at>now())
+      UNION ALL SELECT resource,effective FROM active_hosting
+    ) extras`);
   return {...totals,status:await groups("p.status"),members:await groups("m.plan")};
 }
 export function adminRead(area:Section,params:Input){
@@ -130,6 +135,7 @@ export function adminRead(area:Section,params:Input){
     const roles=can(actor,"roles.read")?await roleList(db):[];
     const eventNames=area==="activity"?(await db.query("SELECT DISTINCT action FROM admin_event ORDER BY action")).rows.map(r=>String(r.action)):[];
     return {access:{owner:actor.owner,permissions:actor.permissions},settings:actor.settings,detail,list,totals,activity,counts,
+      products:can(actor,"plans.read")?await products(db):[],
       definitions,roles,eventNames,username:(await db.query('SELECT "displayUsername" FROM "user" WHERE id=$1',[actor.id])).rows[0].displayUsername as string};
   });
 }

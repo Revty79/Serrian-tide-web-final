@@ -1,15 +1,20 @@
 "use client";
 import Link from "next/link";
-import {useRef,useState,useEffect,type ReactNode,type FormEvent} from "react";
+import {useRef,useState,useEffect,useSyncExternalStore,type ReactNode,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import {FloatingDelayGroup} from "@floating-ui/react";
 import {HintPreference,useHint} from "@/help/use-hint";
 import {GuidedTour,visibleSteps,type GuideStep} from "@/help/guided-tour";
 import {Wordmark} from "@/components/wordmark";
 import {Logout} from "@/app/dashboard/logout";
-import {accountPages,amount,benefits,resourceLabels,resources,type Plan,type Limits,type Input,type Preview,type Settings} from "./model";
+import {accountPages,amount,benefits,gb,usd,resourceLabels,resources,type Plan,type Limits,type Input,type Preview,type Settings} from "./model";
 import {submit} from "./client";
 import "./workspace.css";
+
+const subscribe=()=>()=>{};
+export function useReady(){
+  return useSyncExternalStore(subscribe,()=>true,()=>false);
+}
 
 export function Tip({label,children}:{label:string;children:string}){
   const [open,set]=useState(false);
@@ -44,7 +49,7 @@ export function Shell({title,settings,username,admin,account,steps,children}:{
           <div className="row">
             <button type="button" id="section-tour" onClick={start}>Take a Tour</button>
             <button type="button" id="section-help" onClick={()=>show([{title:title+" help",content:<>
-              {steps.slice(0,-1).map(step=><p key={step.title}><strong>{step.title}</strong> · {step.content}</p>)}
+              {visibleSteps(steps.slice(0,-1)).map(step=><p key={step.title}><strong>{step.title}</strong> · {step.content}</p>)}
               <p>Use Take a Tour to replay these steps. Escape closes the guide.</p></>}])}>Help</button>
           </div>
         </div>
@@ -87,6 +92,7 @@ export function Action({action,extra,personal=false,label,children,onSuccess,can
   action:string;extra?:Input;personal?:boolean;label:string;children?:ReactNode;onSuccess?:()=>void;cancel?:()=>void;disabled?:boolean
 }){
   const router=useRouter();
+  const ready=useReady();
   const [busy,pending]=useState(false);
   const [feedback,report]=useState<{ok:boolean;message:string;request?:string}>();
   const [review,show]=useState<{preview:Preview;body:Input}>();
@@ -101,6 +107,8 @@ export function Action({action,extra,personal=false,label,children,onSuccess,can
     if(reply.ok){
       reference.current=null;
       if(!personal||["password","security","owner.request"].includes(action))form.current?.reset();
+      const reset=form.current?.elements.namedItem("reset");
+      if(reset instanceof HTMLInputElement)reset.checked=false;
       if(!reply.request)router.refresh();
       onSuccess?.();
     }
@@ -115,15 +123,15 @@ export function Action({action,extra,personal=false,label,children,onSuccess,can
     }
     if(body.until)body.until=new Date(String(body.until)).toISOString();
     if(action==="plan.save")body.benefits=Object.keys(benefits).filter(k=>body["benefit-"+k]);
-    if(action==="grant.add")body.reference=reference.current??=crypto.randomUUID();
+    if(["grant.add","hosting.add","license.add"].includes(action))body.reference=reference.current??=crypto.randomUUID();
     void send(body);
   }
   return <>
-    <form ref={form} className="stack" onSubmit={save}>
+    <form ref={form} method="post" className="stack" onSubmit={save}>
       {children}
       {!personal&&<label>Reason for change<input name="reason" required minLength={3} maxLength={300} placeholder="Explain why this change is needed" /></label>}
       <div className="row">
-        <button className="primary" type="submit" disabled={busy||disabled}>{busy?"Working…":label}</button>
+        <button className="primary" type="submit" disabled={!ready||busy||disabled}>{busy?"Working…":label}</button>
         {cancel&&<button type="button" onClick={cancel}>Cancel</button>}
       </div>
       {feedback&&<div className={feedback.ok?"notice":"warning"} role={feedback.ok?"status":"alert"}>{feedback.message}
@@ -139,14 +147,15 @@ export function Check({name,label,checked,disabled=false}:{name:string;label:str
 }
 export function Allowances({limits}:{limits:Limits}){
   return <>
-    <div className="row"><h2>Resource allowances</h2><Tip label="Resource allowances">Included slots follow your membership. Permanent extras stay through changes. Temporary extras end on their listed date. Unlimited removes the numeric cap. Actual usage awaits integration.</Tip></div>
+    <div className="row"><h2>Resource allowances</h2><Tip label="Resource allowances">Included slots follow your membership. Recurring add-ons have independent end dates. Permanent grants remain until reversed. Unlimited removes the numeric cap. Dedicated marketplace Worlds never use these slots.</Tip></div>
     <div className="grid">
       {resources.map(key=>{
         const v=limits[key];
         return <div className="tile" key={key}><span className="eyebrow">{resourceLabels[key]}</span>
           <p className="amount">{amount(v.total)}</p>
           <dl><dt>Included</dt><dd>{amount(v.included)}</dd>
-          <dt>Permanent extras</dt><dd>{v.permanent}</dd><dt>Temporary extras</dt><dd>{v.temporary}</dd>
+          <dt>Recurring hosting</dt><dd>{v.recurring}</dd>
+          <dt>Permanent grants</dt><dd>{v.permanent}</dd><dt>Temporary grants</dt><dd>{v.temporary}</dd>
           {v.used!==null&&<><dt>In use</dt><dd>{v.used}</dd><dt>Remaining</dt><dd>{amount(v.remaining)}</dd></>}</dl>
           <small>{v.reason}</small>
         </div>;
@@ -158,7 +167,11 @@ export function PlanCard({plan,selected,children}:{plan:Plan;selected?:boolean;c
   return <div className={"tile stack"+(selected?" selected":"")}>
     <div><span className="eyebrow">{selected?"Current membership":!plan.active?"Retired":plan.badge}</span><h3>{plan.name}</h3></div>
     <p>{plan.description}</p>
-    <dl><dt>Host Campaigns</dt><dd>{amount(plan.campaigns)}</dd><dt>Worlds</dt><dd>{amount(plan.worlds)}</dd></dl>
+    {plan.monthly_cents!==null&&plan.annual_cents!==null?
+      <strong>{usd(plan.monthly_cents)} monthly<br/>{usd(plan.annual_cents)} annually</strong>:
+      <strong>{plan.id==="player"?"Free":"Complimentary lifetime"}</strong>}
+    <dl><dt>Active Campaigns</dt><dd>{amount(plan.campaigns)}</dd><dt>Personal Worlds</dt><dd>{amount(plan.worlds)}</dd>
+      <dt>Pooled storage</dt><dd>{gb(plan.storage_bytes)}</dd></dl>
     <small>Join unlimited Campaigns</small>
     {plan.benefits.map(k=><small key={k}>{benefits[k]}</small>)}
     <small>{plan.publishing?"Eligible to publish authorized creations":"No publishing eligibility"}</small>

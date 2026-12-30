@@ -1,9 +1,10 @@
 "use client";
 import {useState} from "react";
 import type {AdminData} from "@/server/queries";
-import {can,date,permissions,resourceLabels,sections,sources,states,type Detail,type Section} from "./model";
+import {can,date,permissions,units,gb,sections,sources,states,type Detail,type Section} from "./model";
 import {Action,Allowances,Shell,stepsFor,Tip} from "./workspace";
 import {Browse,Events} from "./records";
+import {HostingPanel} from "./hosting";
 import {Roles,Plans} from "./editors";
 
 function Membership({data,user}:{data:AdminData;user:Detail}){
@@ -41,30 +42,32 @@ function Membership({data,user}:{data:AdminData;user:Detail}){
 }
 function Extras({data,user}:{data:AdminData;user:Detail}){
   const editable=can(data.access,"slots.manage")&&!user.protectedStaff;
-  return <section className="panel stack">
-    <Allowances limits={user.limits!}/>
-    <h3 id="grants">Additional slot history</h3>
-    {!user.grants?.length&&<p>No additional slots have been granted.</p>}
+  return <>
+    <section className="panel stack"><Allowances limits={user.limits!}/></section>
+    {user.hosting&&<HostingPanel info={user.hosting} target={editable?user.userId:undefined}/>}
+    <section className="panel stack">
+    <h3 id="grants">Administrative grant history</h3>
+    {!user.grants?.length&&<p>No separate administrative grants.</p>}
     {user.grants?.map(g=><div className="tile stack" key={g.id}>
-      <p><strong>+{g.quantity} {resourceLabels[g.resource]}</strong> · {sources[g.source]} · {g.ends_at?"Temporary":"Permanent"}</p>
+      <p><strong>+{g.resource==="storage"?gb(g.quantity):g.quantity} {units[g.resource]}</strong> · {sources[g.source]} · {g.ends_at?"Temporary":"Permanent"}</p>
       <small>{date(g.starts_at)} {g.ends_at?" through "+date(g.ends_at):""}</small><p>{g.reason}</p>
       {g.reversed_at?<p>Reversed {date(g.reversed_at)} · {g.reversal_reason}</p>:editable&&g.source!=="purchase"&&
         <details><summary>Reverse grant</summary>
           <Action label="Review reversal" action="grant.reverse" extra={{grant:g.id,target:user.userId}}/>
         </details>}
     </div>)}
-    {editable&&<>
-      <div className="row"><h3>Add slots</h3><Tip label="Grant duration">Leave the end time blank for a permanent grant. Development grants exercise capacity without recording a purchase or payment. Reversing a grant never deletes existing content.</Tip></div>
+    {editable&&<details><summary>Additional administrative grant</summary>
+      <div className="row"><h3>Manual exception</h3><Tip label="Grant duration">Use recurring hosting above for ordinary add-ons. Only leave the end time blank for an authorized permanent grant. Development grants exercise capacity without recording a purchase or payment. Reversing a grant never deletes existing content.</Tip></div>
       <Action key={user.grants?.length} action="grant.add" extra={{target:user.userId}} label="Preview allowance">
         <div className="grid">
-          <label>Resource<select name="resource"><option value="worlds">World slots</option><option value="campaigns">Active Campaign slots</option></select></label>
-          <label>Quantity<input type="number" name="quantity" min={1} max={1000000} required defaultValue={1}/></label>
+          <label>Resource<select name="resource"><option value="worlds">World slots</option><option value="campaigns">Active Campaign slots</option><option value="storage">Storage (GB)</option></select></label>
+          <label>Quantity<input type="number" name="quantity" min="0.000000001" step="any" max={1000000} required defaultValue={1}/></label>
           <label>Allowance source<select name="source"><option value="development">Development grant</option><option value="complimentary">Complimentary</option><option value="correction">Administrative correction</option></select></label>
           <label>End time · local (blank for permanent)<input type="datetime-local" name="until"/></label>
         </div>
       </Action>
-    </>}
-  </section>;
+    </details>}
+  </section></>;
 }
 function Assignments({data,user}:{data:AdminData;user:Detail}){
   const {access}=data;
@@ -92,6 +95,11 @@ function Assignments({data,user}:{data:AdminData;user:Detail}){
         {choices.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
       </select></label>
     </Action>}
+    {choices.length===0&&can(access,"roles.assign")&&<p className="notice">
+      {user.protectedStaff?"You cannot assign roles to yourself or to a protected account.":
+        access.owner?"All active roles are already assigned. You can create roles in Roles & Permissions.":
+        "No other roles are available to assign. Only the Website Owner can grant Administrator or create custom roles. You can assign custom roles within your own permissions."}
+    </p>}
   </section>;
 }
 
@@ -156,12 +164,13 @@ export function Office({data,area,role,plan}:{data:AdminData;area:Section;role?:
     items.push(["identity","Check the account","Confirm the username and status before making changes. Your permissions determine what you can inspect."]);
     if(data.detail.membership&&area==="users")items.push(["term","Membership","Review the current plan and previous terms. Manual grants are separate from paid subscriptions."]);
     if(data.detail.rolesList&&area==="users")items.push(["assignments","Staff responsibilities","Inspect effective permissions across all assigned roles. Membership grants no staff privileges."]);
-    if(data.detail.limits)items.push(["grants","Additional allowances","Check the source and end date of each grant. Permanent extras survive changes of plan."]);
+    if(data.detail.limits)items.push(["grants","Additional allowances","Check recurring terms, separately pooled storage and edition-specific licenses. Permanent exceptions stay independent of the plan."]);
   }else{
     if(area==="roles")items.push(["definitions","Staff roles","Expand a role to see what it allows. Only the Website Owner creates, edits or retires roles."]);
-    if(area==="memberships")items.push(["definitions","Plan benefits","Compare included slots and publishing eligibility. Existing resources survive reductions. Ascendant awards are owner-only."]);
+    if(area==="memberships")items.push(["definitions","Plan benefits","Compare USD rates, included slots, pooled storage and publishing eligibility. Existing resources survive reductions. Ascendant awards are owner-only."]);
     if(area==="overview")items.push(["health","Account health","Counts come from current records. Additional grants exclude reversed or expired slots."],
       ["distribution","Membership distribution","Includes the effective membership of each registered account."]);
+    if(area==="memberships")items.push(["products","Monthly hosting","Review the monthly rates and package sizes, independent of membership. There is no billing."]);
     if(data.list)items.push(["search-title","Narrow the results",area==="activity"?"Filter by actor, subject, action or outcome. Records are read-only.":"Use the filters to find the correct account. Choose Search to apply them."],
       ["results","Review results",area==="activity"?"Expand a recorded decision for its prior and resulting state.":area==="allowances"?"Inspect an account to see included, permanent and temporary slots. Every adjustment requires a reason and review.":"Use Inspect for details when permitted. Confirm the username before taking action."]);
   }

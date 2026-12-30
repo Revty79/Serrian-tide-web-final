@@ -4,12 +4,13 @@ import Image from "next/image";
 import {useState} from "react";
 import type {AccountData} from "@/server/queries";
 import {accountPages,date,sources,states,type AccountPage} from "./model";
+import {HostingPanel,Products} from "./hosting";
 import {Action,Allowances,Check,PlanCard,Shell,stepsFor,Tip} from "./workspace";
 
 const help:Record<AccountPage,[string,string,string,string]> = {
   profile:["Choose the name, portrait and introduction you want to use.","Your identity","Your username stays fixed. A display name is a separate label.","Preview an image before saving. Only your account can see this private page."],
   settings:["Check your account record and verification state.","Account identity","Your username and email identify your account. They cannot be changed here.","Use Security for passwords and sessions, or Preferences for your dashboard."],
-  membership:["Membership is separate from staff access and content ownership.","Current membership","A Player can host a Campaign as its G.O.D. The G.O.D. plan adds capacity. Creator eligibility requires rights to each work. Ascendant grants lifetime benefits without staff access.","Included slots follow your plan. Permanent extras remain after a downgrade. Actual usage will appear once those systems are connected."],
+  membership:["Membership is separate from staff access and content ownership.","Current membership","A Player can host a Campaign as its G.O.D. The G.O.D. plan adds capacity. Creator eligibility requires rights to each work. Ascendant grants lifetime benefits without staff access.","Included slots follow your plan. Recurring add-ons keep their own end dates. Permanent grants and licensed Worlds remain separate."],
   security:["Review where you are signed in and manage your credentials.","Your sessions","Sessions are listed by sign-in and expiry time. Ending other sessions keeps this one.","Confirm your current password to end other sessions or change it. Recovery is available separately."],
   preferences:["These settings follow your account across browsers.","Motion and hints","Your device’s reduced motion preference takes priority. Help stays available even if tooltips are off.","Reset invitations to see them again. Take a Tour works even if invitations are disabled."],
 };
@@ -69,7 +70,10 @@ export function Account({area,data}:{area:AccountPage;data:AccountData}){
   const {member:m,term,plans,sessions}=data;
   const title=accountPages[area],plan=plans.find(p=>p.id===term.plan)!;
   const [intro,heading,explain,action]=help[area];
-  const steps=stepsFor(title,intro,[["identity",heading,explain],["controls",area==="membership"?"Allowances":"Your options",action]]);
+  const steps=stepsFor(title,intro,[["identity",heading,explain],["controls",area==="membership"?"Allowances":"Your options",action],
+    ["storage","One storage pool","The account shares one storage allowance. Official assets are exempt."],
+    ["hosting","Independent hosting","All plans can add monthly Campaign slots, personal World slots or storage."],
+    ["licenses","Purchased Worlds","Dedicated slots stay with their licensed edition even after a downgrade."]]);
   return <Shell title={title} settings={m} username={m.username} admin={data.admin} account={area} steps={steps}>
     {area==="profile"&&<Profile data={data}/>}
     {area==="settings"&&<div className="grid">
@@ -102,7 +106,8 @@ export function Account({area,data}:{area:AccountPage;data:AccountData}){
       </div>
       <div className="row"><h2>Compare memberships</h2><Tip label="Memberships">{explain}</Tip></div>
       <div className="grid">{plans.filter(p=>p.active||p.id===plan.id).map(p=><PlanCard key={p.id} plan={p} selected={p.id===plan.id}/>)}</div>
-      <p className="muted">Benefits describe future features. Subscriptions and purchases are unavailable. All memberships can join unlimited Campaigns as those features open.</p>
+      {data.hosting&&<><Products products={data.hosting.products}/><HostingPanel info={data.hosting}/></>}
+      <p className="muted">USD prices are for reference. Benefits describe future features. Subscriptions and purchases are unavailable. All memberships can join unlimited Campaigns as those features open.</p>
     </div>}
     {area==="security"&&<div className="grid">
       <section className="panel stack">

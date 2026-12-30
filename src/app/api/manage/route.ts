@@ -4,6 +4,7 @@ import {Refusal,requireThat} from "@/server/authority";
 import {textField} from "@/server/changes";
 import {manage} from "@/server/manage";
 import {allowed} from "@/server/limit";
+import {checkSpace,storage} from "@/server/hosting";
 import {validLength} from "@/app/login/validation";
 import type {Input,Reply} from "@/features/members/model";
 
@@ -62,7 +63,11 @@ export async function POST(request:Request){
         const name=textField(input,"name",128),bio=textField(input,"bio",500,0);
         await tx.query('UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2',[name,id]);
         await tx.query("UPDATE member_profile SET bio=$1,show_badge=$2 WHERE user_id=$3",[bio,input.showBadge===true,id]);
-        if(avatar!==undefined)await tx.query("UPDATE member_profile SET avatar=$1 WHERE user_id=$2",[avatar,id]);
+        if(avatar!==undefined){
+          const previous=await storage(tx,id);
+          await checkSpace(tx,id,BigInt(avatar?.byteLength??0)-BigInt(previous.used));
+          await tx.query("UPDATE member_profile SET avatar=$1 WHERE user_id=$2",[avatar,id]);
+        }
       }else if(key==="preferences"){
         const values=[input.animations,input.reduced,input.hints,input.invitations];
         requireThat(values.every(v=>typeof v==="boolean"));

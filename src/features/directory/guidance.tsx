@@ -35,7 +35,7 @@ const tourCopy: Record<string,string> = {
   heavens: "As a G.O.D., you’ll prepare campaigns, creatures and game content here before the adventure begins.",
   realms: "As a player, you’ll create characters here and manage their skills, equipment and progression.",
   worlds: "Build a setting for your adventures. Atlas will let you make maps and place settlements in your world.",
-  admin: "Authorized staff will manage users, permissions and official website content here.",
+  admin: "Open the staff directory for account, membership and permission tools. Only the sections you can access will appear.",
   commons: "Meet other members, talk with fellow players and follow community conversations here.",
   convergence: "This is where live gameplay will happen. Join as a player or run a session as the G.O.D.",
   shop: "The future Serrian Tide marketplace will offer products, adventures and additional content.",

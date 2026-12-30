@@ -10,7 +10,7 @@ export async function manage(pool:Pool,id:string,session:string,verified:boolean
   let authenticated=false;
   try{
     await tx.query("BEGIN");
-    if(action)await tx.query("SELECT pg_advisory_xact_lock(70137202)");
+    await tx.query(action?"SELECT pg_advisory_xact_lock(70137202)":"SELECT pg_advisory_xact_lock_shared(70137202)");
     await tx.query("SELECT FROM member_profile WHERE user_id=$1 FOR UPDATE",[id]);
     const actor=await principal(tx,id,session,verified);
     requireThat(actor,"Sign in again to continue.");

@@ -2,9 +2,11 @@
 import {useRef,useState,type FormEvent} from "react";
 import type {AdminData} from "@/server/queries";
 import {can,date,states,type EventRow,type Section} from "./model";
-import {Tip} from "./workspace";
+import {Tip,useReady} from "./workspace";
 
 export const actions:Record<string,string>={
+  "product.save":"Hosting product","hosting.add":"Hosting term","hosting.end":"Hosting ended","hosting.cancel":"Hosting cancellation",
+  "license.add":"Dedicated World granted","license.reverse":"Dedicated World reversed",
   "role.save":"Role definition","role.assign":"Role assigned","role.remove":"Role removed",
   "membership.set":"Membership assigned","membership.cancel":"Cancellation scheduled","plan.save":"Membership definition",
   "user.status":"Account status","user.revoke":"Sessions revoked","user.correct":"Display name corrected",
@@ -16,7 +18,7 @@ export function Events({events}:{events:EventRow[]}){
     {events.map(item=><div key={item.id}>
       <div className="row"><strong>{actions[item.action]??item.action}</strong>
         <span className="badge">{item.success?"Applied":"Declined"}</span><small>{date(item.occurred_at)}</small></div>
-      <p>{item.actor??"Former account"}{item.target?" → "+item.target:""} · {item.reason}</p>
+      <p>{item.actor??"Local operator or former account"}{item.target?" → "+item.target:""} · {item.reason}</p>
       {item.success&&<details><summary>Review recorded change</summary>
         {item.resource&&<small>Reference · {item.resource}</small>}
         <div className="grid">{[["Before",item.previous],["After",item.resulting]].map(([name,value])=>
@@ -27,6 +29,7 @@ export function Events({events}:{events:EventRow[]}){
 }
 export function Browse({data,area,plan,role}:{data:AdminData;area:Section;plan?:string;role?:string}){
   const logs=area==="activity";
+  const ready=useReady();
   const [changed,set]=useState<AdminData["list"]>(null);
   const list=changed??data.list;
   const [busy,waiting]=useState(false),[error,fail]=useState(false);
@@ -47,7 +50,7 @@ export function Browse({data,area,plan,role}:{data:AdminData;area:Section;plan?:
     <div className="row"><h2 id="search-title">{logs?"Search activity":"Find an account"}</h2>
       <Tip label="Search">{logs?"Search decisions by actor, affected account, reference or reason. History is read-only.":
         "Filter by name and the fields you have permission to inspect. An account can have multiple staff roles."}</Tip></div>
-    <form className="filters" ref={form} onSubmit={e=>search(1,e)}>
+    <form className="filters" method="post" ref={form} onSubmit={e=>search(1,e)}>
       <label>{logs?"Account or reason":email?"Name, username or email":"Name or username"}
         <input name="q" type="search" maxLength={254} placeholder="Search…"/></label>
       {logs?<><label>Activity<select name="event"><option value="">All actions</option>
@@ -60,7 +63,7 @@ export function Browse({data,area,plan,role}:{data:AdminData;area:Section;plan?:
             {data.definitions.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
           {can(data.access,"roles.read")&&<label>Staff role<select name="role" defaultValue={role}><option value="">Any role</option>
             {data.roles.map(r=><option value={r.id} key={r.id}>{r.name}</option>)}</select></label>}</>}
-      <button disabled={busy} className="primary">{busy?"Searching…":"Search"}</button>
+      <button disabled={!ready||busy} className="primary">{busy?"Searching…":"Search"}</button>
     </form>
     {error?<p role="alert">Search unavailable. Reload the page to check access.</p>:<>
       <div className="row apart"><h3 id="results" aria-live="polite">{list.total} {list.total===1?"result":"results"} · Page {list.page} of {list.pages}</h3>
