@@ -11,7 +11,7 @@ The independent Next.js App Router application renders the public landing page s
 | `src/app/login`, `register`, `forgot-password` | Unified account panel, tab URLs and compatibility redirects |
 | `src/app/api/account/route.ts` | Narrow POST interface for validated account operations and cookie forwarding |
 | `src/server` | Shared Better Auth schema, local database guard, server sessions, rate limits and development inbox |
-| `src/app/dashboard` | Server session check, authenticated directory, shared card, comparison controls and logout |
+| `src/app/dashboard` | Server session check, authenticated directory, Animated Windows cards, motion controls and logout |
 | `src/features/directory` | Destination metadata, presentation policy, guidance and one animation clock |
 | `art/dashboard`, `public/dashboard` | Credited offline sources and compiled, browser-ready WebP sheets |
 | `scripts/db.mjs`, `migrations` | Guarded schema verification, transaction and versioned SQL |
@@ -61,9 +61,9 @@ The [PostgreSQL migration planner](https://better-auth.com/docs/adapters/postgre
 
 For a future authorized release, update only the entry's status to `in-development` or `available` after the target and its server-side access checks exist. Replace the deny-all decision in page.tsx with the approved per-user policy and assign permission references. A Coming Soon item never gets a link. A preview requires explicit visibility and preview approval. An available item needs visibility and entry approval. Authorized cards use an ordinary link without waiting for animation. Unavailable ones are buttons. The independent help and badge controls are siblings. Keep authorization checks at each future resource.
 
-The development-only Compare control in src/app/dashboard/dashboard.tsx sets the data-layout attribute and a local browser preference. Both layouts use the same mounted cards and cached sheets. Once the owner selects a layout, remove Compare and its browser preference, fix the layout to that choice and update the comparison tests. Do not change access policy as part of that visual decision.
+The owner approved Animated Windows in Pass 4A. The server-rendered markup declares each canvas at 176 × 96 from the first render. The scene fills the card width and retains that aspect ratio. There is no layout flag or stored layout choice. Only the invitation uses an account-scoped browser preference. Development visibility affects which cards appear and never changes their presentation.
 
-Each WebP stores a 176 × 96 environmental backdrop followed by four rows of eight 96 × 88 transparent frames. Layout A draws a single pose. Layout B adds the backdrop and draws the pose at (40, 4). The shared 125 ms clock updates visible canvases directly. IntersectionObserver, visibilitychange, the motion setting and explicit pause gate the clock. Action frames 8 through 31 play once and return to idle frames 0 through 7. Cleanup removes the clock, observers and event handlers. No React frame state or game runtime is involved.
+Each WebP stores a 176 × 96 environmental backdrop followed by four rows of eight 96 × 88 transparent frames. The player draws the backdrop and places the pose at (40, 4). The shared 125 ms clock updates visible canvases directly. IntersectionObserver, visibilitychange, the motion setting and explicit pause gate the clock. Action frames 8 through 31 play once and return to staggered idle frames 0 through 7. Reduced motion shows frame zero even when an image finishes loading later. Cleanup removes the clock, observers and event handlers. No React frame state or game runtime is involved.
 
 ## Help contract
 

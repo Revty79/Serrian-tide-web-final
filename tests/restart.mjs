@@ -60,8 +60,8 @@ async function open() {
 async function welcome() {
   await page.waitForURL(origin + "/dashboard");
   await page.getByText("Welcome, " + username, { exact: true }).waitFor();
-  if (await page.locator("main article, [aria-label='Development layout comparison']").count()) {
-    throw new Error("Development directory or comparison appeared without a production visibility grant.");
+  if (await page.locator("main article").count()) {
+    throw new Error("Development directory appeared without a production visibility grant.");
   }
 }
 async function logout() {

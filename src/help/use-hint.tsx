@@ -2,7 +2,7 @@
 
 import {
   autoUpdate, flip, hide, offset, safePolygon, shift, useDismiss,
-  useClick, useFloating, useFocus, useHover, useInteractions,
+  useClick, useDelayGroup, useFloating, useFocus, useHover, useInteractions,
 } from "@floating-ui/react";
 import { useId, useState } from "react";
 import { createPortal } from "react-dom";
@@ -25,8 +25,10 @@ export function useHint(text: string, { clickable = false, gap = 10, portal = fa
     ],
     whileElementsMounted: autoUpdate,
   });
+  // Close the previous hint on keyboard or pointer changes, retaining the normal hover delay.
+  const { initialDelay } = useDelayGroup(context);
   const { getReferenceProps, getFloatingProps } = useInteractions([
-    useHover(context, { mouseOnly: true, delay: { open: 350 }, handleClose: safePolygon() }),
+    useHover(context, { mouseOnly: true, delay: initialDelay || { open: 350 }, handleClose: safePolygon() }),
     useFocus(context),
     useClick(context, { enabled: clickable }),
     useDismiss(context),

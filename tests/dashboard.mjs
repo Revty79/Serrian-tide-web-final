@@ -11,7 +11,7 @@ const { hostname, port } = JSON.parse(await readFile(".next/dev/lock", "utf8"));
 if (hostname !== "127.0.0.1" || !Number.isInteger(port)) throw new Error("Run npm run dev first");
 const origin = "http://" + hostname + ":" + port;
 const sizes = [[1920,1080],[1600,900],[1366,768],[1280,720],[1024,768],[768,1024],[390,844],[360,800]];
-const out = "artifacts/pass-4/";
+const out = "artifacts/pass-4a/";
 const profiles = [];
 const failures = [];
 const engines = { chromium, firefox, webkit };
@@ -28,13 +28,14 @@ async function register(context) {
       email: username.toLowerCase()+"@example.invalid" },
   });
   check((await result.json()).status === "authenticated", "Account creation failed");
+  return username;
 }
 
 async function verify(engine) {
   const browser = await engines[engine].launch(engine === "chromium" ? {args:["--disable-gpu"]} : {});
   try {
     const context = await browser.newContext({baseURL: origin, reducedMotion: "no-preference", hasTouch: true});
-    await register(context);
+    const username = await register(context);
     const page = await context.newPage();
     page.setDefaultTimeout(6500);
     const assets = [];
@@ -49,101 +50,104 @@ async function verify(engine) {
     const shot = async name => {
       if (engine==="chromium") await page.screenshot({path:out + name + ".png"});
     };
-    const choose = async layout => {
-      await button(layout==="A"?"A — Illustrations":"B — Animated Windows").click();
-      await page.locator('main[data-layout="'+layout+'"]').waitFor();
-      await page.mouse.move(0,0);
-      await page.evaluate(()=>globalThis.document.activeElement?.blur());
-      await page.getByRole("tooltip").waitFor({state:"hidden"});
-    };
-    stage = "first invitation and development default";
-    await page.goto("/dashboard"); await ready();
+    async function checkWindows() {
+      await ready();
+      await page.getByText("Welcome, " + username, {exact:true}).waitFor();
+      check(await page.locator("canvas").evaluateAll(nodes =>
+        nodes.every(node => node.width===176 && node.height===96)), "expected full environments");
+      check(await page.getByText("Dev preview", {exact:true}).count()===0, "obsolete layout controls");
+    }
+    stage = "first invitation and Animated Windows";
+    await page.goto("/dashboard"); await checkWindows();
     await page.evaluate(()=>globalThis.document.fonts.ready);
-    check(await page.locator("main").getAttribute("data-layout")==="A","default layout");
     const invitation = button("Dismiss tour invitation");
     await invitation.waitFor();
     await shot("invitation");
-    await invitation.click(); await page.reload(); await ready();
+    await invitation.click();
+    stage = "saved compact preference cannot override Animated Windows";
+    await page.evaluate(()=>globalThis.localStorage.setItem("serrian.dashboard.layout","A"));
+    await page.reload(); await checkWindows();
     await invitation.waitFor({state:"hidden"});
     const before = assets.length;
     check(before===14,"unexpected initial asset request count " + before);
-    for (const layout of ["A","B"]) {
-      await choose(layout);
-      for (const [width,height] of sizes) {
-        stage = engine + " layout " + layout + " " + width;
-        await page.setViewportSize({width,height});
-        await page.evaluate(()=>globalThis.scrollTo(0,0));
-        await page.waitForTimeout(100);
-        const measurement = await page.evaluate(()=>{
-          const d=globalThis.document;
-          const cards=[...d.querySelectorAll("article")];
-          const bounds=cards.map(el=>el.getBoundingClientRect());
-          const last=bounds.filter(b=>b.top===bounds.at(-1).top);
-          return {
-            width:d.documentElement.scrollWidth, height:d.body.scrollHeight,
-            titles:cards.map(el=>el.querySelector("h2").innerText),
-            badges:cards.every(el=>el.querySelector("button span")?.innerText==="COMING SOON"),
-            centered:Math.abs(last[0].left+last.at(-1).right-d.documentElement.clientWidth)<2,
-            clipped:[...d.querySelectorAll("button,article,h2")].some(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1),
-            equal: Math.max(...bounds.map(b=>b.height))-Math.min(...bounds.map(b=>b.height))<2,
-            ratio:cards[0].querySelector("canvas").getBoundingClientRect().height/bounds[0].height,
-            bottom:Math.round(bounds.at(-1).bottom),
-          };
-        });
-        check(measurement.width<=width && measurement.badges && measurement.centered && !measurement.clipped && measurement.equal, "geometry "+JSON.stringify(measurement));
-        check(measurement.titles.join("|")===directory.map(d=>d.title).join("|"),"order");
-        if (layout==="A" && width>=1280) check(measurement.bottom<=height,"desktop scroll "+measurement.bottom);
-        if (engine==="chromium") {
-          console.log(stage, measurement.bottom, "art %", Math.round(measurement.ratio*100));
-          await page.screenshot({path:out+layout+"-"+width+"x"+height+".png",fullPage:true});
-        }
-      }
-      check(assets.length===before,"duplicated artwork on switch");
-      for (const [width,height] of [[360,800],[1366,768]]) {
-        stage=engine+" guided tour "+layout+" "+width;
-        await page.setViewportSize({width,height});
-        await page.evaluate(()=>globalThis.scrollTo(0,0));
-        const tour=button("Take a Tour");
-        await tour.focus();await page.keyboard.press("Enter");
-        const dialog=page.getByRole("dialog");
-        await dialog.waitFor();
-        for(let n=1;n<=10;n++){
-          stage=engine+" tour "+layout+" "+width+" step "+n;
-          await dialog.getByText("Step "+n+" of 10",{exact:true}).waitFor();
-          if (n===3) {
-            await page.keyboard.press("ArrowLeft");
-            await dialog.getByText("Step 2 of 10").waitFor();
-            await button("Next").click();
-            await dialog.getByText("Step 3 of 10").waitFor();
-          }
-          const target=["welcome",...directory.map(d=>"card-"+d.id),"dashboard-help","start-tour"][n-1];
-          const positions=await page.evaluate(id=>{
-            const d=globalThis.document;
-            const a=d.getElementById(id).getBoundingClientRect(), b=d.querySelector("[data-guide-panel]").getBoundingClientRect();
-            return {
-              target:[a.top,a.bottom],panel:[b.top,b.bottom],
-              fits:b.left>=0 && b.right<=globalThis.innerWidth+1 && b.top>=0 && b.bottom<=globalThis.innerHeight+1 &&
-                a.top>=-1 && a.bottom<=globalThis.innerHeight+1,
-              separate:b.right<=a.left || b.left>=a.right || b.top>=a.bottom || b.bottom<=a.top,
-              focus:d.activeElement.closest("dialog")!==null,
-            };
-          },target);
-          check(positions.fits && positions.separate && positions.focus, "tour placement "+JSON.stringify(positions));
-          if (n===4) await shot("tour-"+layout+"-"+width);
-          if (n===10) await button("Finish").click();
-          else if(n%2) await page.keyboard.press("ArrowRight");
-          else await button("Next").click();
-        }
-        await dialog.waitFor({state:"hidden"});
-        check(await tour.evaluate(el=>el===globalThis.document.activeElement),"focus not restored");
-        await tour.click(); await button("Skip").click();
-        await tour.click(); await page.keyboard.press("Escape");
-        await dialog.waitFor({state:"hidden"});
+    for (const [width,height] of sizes) {
+      stage = engine + " " + width + "x" + height;
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>globalThis.scrollTo(0,0));
+      await page.waitForTimeout(100);
+      const measurement = await page.evaluate(()=>{
+        const d=globalThis.document;
+        const cards=[...d.querySelectorAll("article")];
+        const bounds=cards.map(el=>el.getBoundingClientRect());
+        const last=bounds.filter(b=>b.top===bounds.at(-1).top);
+        return {
+          width:d.documentElement.scrollWidth,
+          titles:cards.map(el=>el.querySelector("h2").innerText),
+          badges:cards.every(el=>el.querySelector("button span")?.innerText==="COMING SOON"),
+          centered:Math.abs(last[0].left+last.at(-1).right-d.documentElement.clientWidth)<2,
+          clipped:[...d.querySelectorAll("button,article,h2,article p")].some(el=>el.offsetWidth && el.scrollWidth>el.clientWidth+1),
+          equal: Math.max(...bounds.map(b=>b.height))-Math.min(...bounds.map(b=>b.height))<2,
+          windows:cards.every((card,i)=>{
+            const scene=card.querySelector("canvas").getBoundingClientRect();
+            return Math.abs(scene.width-(bounds[i].width-2))<1 && Math.abs(scene.height-scene.width*96/176)<1;
+          }),
+          ratio:cards[0].querySelector("canvas").getBoundingClientRect().height/bounds[0].height,
+          bottom:Math.round(bounds.at(-1).bottom),
+        };
+      });
+      check(measurement.width<=width && measurement.badges && measurement.centered && !measurement.clipped && measurement.equal, "geometry "+JSON.stringify(measurement));
+      check(measurement.titles.join("|")===directory.map(d=>d.title).join("|"),"order");
+      check(measurement.windows,"scene proportions");
+      if (engine==="chromium") {
+        console.log(stage, measurement.bottom, "art %", Math.round(measurement.ratio*100));
+        await shot("viewport-"+width+"x"+height);
+        await page.screenshot({path:out+"dashboard-"+width+"x"+height+".png",fullPage:true});
       }
     }
-    stage = engine + " persistence and contextual help";
-    await page.reload();await ready();
-    await page.locator('main[data-layout="B"]').waitFor();
+    check(assets.length===before,"duplicated artwork on resize");
+    for (const [width,height] of [[360,800],[768,1024],[1366,768],[1920,1080]]) {
+      stage=engine+" guided tour "+width;
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>globalThis.scrollTo(0,0));
+      const tour=button("Take a Tour");
+      await tour.focus();await page.keyboard.press("Enter");
+      const dialog=page.getByRole("dialog");
+      await dialog.waitFor();
+      for(let n=1;n<=10;n++){
+        stage=engine+" tour "+width+" step "+n;
+        await dialog.getByText("Step "+n+" of 10",{exact:true}).waitFor();
+        if (n===3) {
+          await page.keyboard.press("ArrowLeft");
+          await dialog.getByText("Step 2 of 10").waitFor();
+          await button("Next").click();
+          await dialog.getByText("Step 3 of 10").waitFor();
+        }
+        const target=["welcome",...directory.map(d=>"card-"+d.id),"dashboard-help","start-tour"][n-1];
+        const positions=await page.evaluate(id=>{
+          const d=globalThis.document;
+          const a=d.getElementById(id).getBoundingClientRect(), b=d.querySelector("[data-guide-panel]").getBoundingClientRect();
+          return {
+            target:[a.top,a.bottom],panel:[b.top,b.bottom],
+            fits:b.left>=0 && b.right<=globalThis.innerWidth+1 && b.top>=0 && b.bottom<=globalThis.innerHeight+1 &&
+              a.top>=-1 && a.bottom<=globalThis.innerHeight+1,
+            separate:b.right<=a.left || b.left>=a.right || b.top>=a.bottom || b.bottom<=a.top,
+            focus:d.activeElement.closest("dialog")!==null,
+          };
+        },target);
+        check(positions.fits && positions.separate && positions.focus, "tour placement "+JSON.stringify(positions));
+        if (n===4) await shot("tour-"+width);
+        if (n===10) await button("Finish").click();
+        else if(n%2) await page.keyboard.press("ArrowRight");
+        else await button("Next").click();
+      }
+      await dialog.waitFor({state:"hidden"});
+      check(await tour.evaluate(el=>el===globalThis.document.activeElement),"focus not restored");
+      await tour.click(); await button("Skip").click();
+      await tour.click(); await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"hidden"});
+    }
+    stage = engine + " refresh and contextual help";
+    await page.reload(); await checkWindows();
     await page.setViewportSize({width:360,height:800});
     await button("Help").tap();
     await page.getByText("Finding your way").waitFor();
@@ -166,10 +170,13 @@ async function verify(engine) {
     await page.reload();
     await ready();
     await page.evaluate(()=>globalThis.scrollTo(0,0));
+    // Leave the pointer over a card while switching to keyboard navigation.
+    await button("THE HEAVENS").hover();
+    await page.getByRole("tooltip", {name:directory[0].help}).waitFor();
     await button("Take a Tour").focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Shift+Tab");
-    for(const label of ["Take a Tour","Help","Pause animations","Logout","A — Illustrations","B — Animated Windows","THE HEAVENS","COMING SOON · THE HEAVENS","Help with THE HEAVENS"]){
+    for(const label of ["Take a Tour","Help","Pause animations","Logout","THE HEAVENS","COMING SOON · THE HEAVENS","Help with THE HEAVENS"]){
       stage=engine+" hint "+label;
       if(label !== "Take a Tour") await page.keyboard.press("Tab");
       check(await button(label).evaluate(el=>globalThis.document.activeElement===el),"Tab order");
@@ -178,13 +185,16 @@ async function verify(engine) {
       await page.waitForFunction(()=>globalThis.document.querySelectorAll('[role="tooltip"]:not([hidden])').length===1);
       await hint.waitFor();
       await page.waitForTimeout(80);
+      const describedBy=await button(label).getAttribute("aria-describedby");
+      check(describedBy.split(" ").includes(await hint.getAttribute("id")), "hint belongs to focused control");
       const bounds = await hint.boundingBox();
       check(bounds && bounds.x>=-1 && bounds.y>=-1 && bounds.x+bounds.width<=361 && bounds.y+bounds.height<=801, "hint "+label);
       await page.keyboard.press("Escape");
       await hint.waitFor({state:"hidden"});
     }
     await page.setViewportSize({width:1600,height:1000});
-    await choose("A");
+    await page.mouse.move(0,0);
+    await page.evaluate(()=>globalThis.document.activeElement?.blur());
     await page.evaluate(()=>globalThis.scrollTo(0,0));
     stage=engine+" accessibility";
     if(engine==="chromium") {
@@ -203,6 +213,9 @@ async function verify(engine) {
     await button("THE HEAVENS").hover();
     await page.waitForTimeout(400);
     check(await frames()==="0/0/0/0/0/0/0","reduced motion");
+    await page.reload(); await checkWindows();
+    await button("Reduced motion").waitFor();
+    check(await frames()==="0/0/0/0/0/0/0","initial reduced motion");
     await page.emulateMedia({reducedMotion:"no-preference"});
     await page.mouse.move(0,0);
     await button("Pause animations").waitFor();
@@ -246,7 +259,7 @@ async function verify(engine) {
     await page.reload();await ready();
     await invitation.waitFor({state:"hidden"});
     check(!failures.length, "browser errors "+failures.join(","));
-    console.log("PASS",engine,"both layouts, 16 viewports, tours, controls, all 7 idle/action cycles, logout");
+    console.log("PASS",engine,"Animated Windows, legacy preference ignored, 8 viewports, tours, controls, all 7 idle/action cycles, logout");
   } finally { await browser.close(); }
 }
 

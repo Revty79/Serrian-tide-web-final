@@ -149,7 +149,7 @@ try {
   await page.evaluate(() => globalThis.document.fonts.ready);
   for (const [width, height] of [[1366,768],[360,800]]) {
     await page.setViewportSize({ width, height });
-    await page.screenshot({ path: "artifacts/pass-4/auth-" + width + ".png" });
+    await page.screenshot({ path: "artifacts/pass-4a/auth-" + width + ".png" });
   }
   step("Duplicate username, mixed case, duplicate email and simultaneous registration");
   for (const fields of [{ username: first.username }, { username: first.username.toUpperCase() }, { email: first.email.toUpperCase() }]) {

@@ -1,26 +1,23 @@
 // Each sheet starts with a 176×96 backdrop and has four rows of eight
 // transparent 96×88 poses. Row zero loops. Rows one through three play once.
-export type Layout = "A" | "B";
-
 function scene(canvas: HTMLCanvasElement, offset: number) {
   const ctx = canvas.getContext("2d")!;
   const card = canvas.closest("article")!;
   const image = new Image();
   let ready = false;
-  let layout: Layout = "A";
+  let reducedMotion = false;
   let idle = offset;
   let action = -1;
   let frame = -1;
   let playing = false;
 
-  function paint(next: number, force = false) {
-    if (!ready || (frame === next && !force)) return;
-    const wide = layout === "B";
+  function paint(next: number) {
+    if (!ready || frame === next) return;
     frame = next;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (wide) ctx.drawImage(image, 0, 0, 176, 96, 0, 0, 176, 96);
+    ctx.drawImage(image, 0, 0, 176, 96, 0, 0, 176, 96);
     ctx.drawImage(image, next % 8 * 96, 96 + Math.floor(next / 8) * 88, 96, 88,
-      wide ? 40 : 0, wide ? 4 : 0, 96, 88);
+      40, 4, 96, 88);
     canvas.dataset.frame = String(frame);
   }
 
@@ -29,21 +26,19 @@ function scene(canvas: HTMLCanvasElement, offset: number) {
   }
   image.onload = () => {
     ready = true;
-    paint(idle);
+    paint(reducedMotion ? 0 : idle);
   };
   image.src = "/dashboard/" + canvas.dataset.scene + ".webp";
   card.addEventListener("pointerenter", act);
   card.addEventListener("focusin", act);
   return {
-    set(mode: Layout, animate: boolean, reduced: boolean) {
+    set(animate: boolean, reduced: boolean) {
       playing = animate;
-      if (reduced) action = -1;
-      if (mode !== layout) {
-        layout = mode;
-        canvas.width = mode === "B" ? 176 : 96;
-        canvas.height = mode === "B" ? 96 : 88;
+      reducedMotion = reduced;
+      if (reduced) {
+        action = -1;
+        paint(0);
       }
-      paint(reduced ? 0 : frame < 0 ? idle : frame, true);
     },
     tick() {
       if (action >= 0) {
@@ -93,9 +88,9 @@ export function createPlayback(root: HTMLElement) {
   });
   document.addEventListener("visibilitychange", sync);
   return {
-    update(layout: Layout, paused: boolean, reduced: boolean) {
+    update(paused: boolean, reduced: boolean) {
       enabled = !paused && !reduced;
-      scenes.forEach(item => item.set(layout, enabled, reduced));
+      scenes.forEach(item => item.set(enabled, reduced));
       sync();
     },
     dispose() {

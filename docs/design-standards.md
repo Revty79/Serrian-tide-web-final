@@ -28,16 +28,18 @@ Retain the Classic glass panel, linked Evanescent title, Begin your journey, gol
 - Give dialogs accessible names, reachable close controls, keyboard containment and reliable focus return. Respect reduced motion. Aim for 44px touch targets, clear focus, 4.5 to 1 contrast for normal text and 3 to 1 for large text. Inspect text against rendered artwork as well as testing solid colors.
 - Keep help data separate from its presentation. Preserve room for field topics, window-specific guidance, future walkthroughs, searchable documentation and user guidance preferences. Defer those broader systems until authorized.
 
-## Dashboard comparison
+## Animated Windows
 
-Maintain the Classic glass panels, gold accents, authenticated welcome and compact header. Keep both development layouts until the owner selects one. Use one ordered set of seven destinations. Each card needs a readable title, subtitle, description, visible Coming Soon badge and separate help control. Use a button to explain an unavailable area. Reserve links for destinations that the server permits the visitor to enter.
+The owner selected Layout B as the permanent dashboard in [Pass 4A](pass-reports/pass-4a.md). Use its large animated cards as the standard for future destination directories where they suit the task. Reuse the card, motion and guidance components where helpful. Other screens can use simpler controls and still artwork.
 
-- A starts with transparent illustrations roughly 110–128 CSS pixels wide. Keep all seven cards within view on common desktop and laptop screens at default zoom when practical.
-- B frames the same actors in a wider environment occupying about 50–54% of the card height. Keep a distinct divider above the text. Allow vertical scrolling on short screens.
+- Maintain the Classic fantasy styling, glass panels, gold accents, authenticated welcome and compact header. Preserve the approved card dimensions, borders, lighting, typography, spacing and focus behavior.
+- Use the centralized destination definitions for order, titles, subtitles, descriptions, help, artwork, status and permission references. All seven destinations show Coming Soon. Keep each badge visible and each help control independent. Use a button to explain an unavailable area. Reserve links for destinations that the server permits the visitor to enter.
+- Fill the card width with a 176 × 96 top-down pixel-art miniature environment. Keep its proportions, the divider above the text and the original framing. The artwork occupies roughly 50–54% of card height at the review sizes. Allow vertical scrolling on short screens.
 - Center each wrapped row. Start with four cards above three and step down to three, two and one column as space permits. Preserve the reading order, visible focus rings and 44px touch targets.
-- Keep approved sprite credits alongside the source art. Use crisp pixel edges, staggered idle cycles and one shared eight-frame-per-second clock. Play an action on hover or keyboard focus. Preserve immediate touch activation, explicit pause and static reduced-motion poses.
-- Keep the tour optional and replayable. Highlight the actual target while keeping the instructions and controls reachable. Check both layouts at all eight review sizes and inspect recorded playback alongside the stills.
+- Keep sprite credits with the source art. Use crisp pixel edges, subtle staggered idle cycles and a short representative action on hover or keyboard focus. Return naturally to idle. Keep touch activation immediate. Provide accessible pause and resume controls and static reduced-motion poses.
+- Keep CPU use low with one eight-frame-per-second clock. Draw cached sheets directly to visible canvases and stop work in hidden tabs. Avoid per-frame React updates.
+- Provide contextual tooltips throughout, with keyboard and touch alternatives. Keep interactive tours optional and replayable. Highlight the actual target while keeping the instructions and controls reachable.
 
 ## Visual review
 
-Compare both implementations at 1920 × 1080, 1600 × 900, 1366 × 768, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 800. Match browser, scale and motion phase. Review the rendered images together, then check regular motion, reduced motion, zoom, keyboard, touch, contrast, network traffic and console output. Guard against horizontal overflow, clipped content, inaccessible actions, overlapping controls and avoidable work on ordinary machines. Record any comparison that could not be made. Owner acceptance remains separate from tests.
+Compare the rendered page to its approved reference at 1920 × 1080, 1600 × 900, 1366 × 768, 1280 × 720, 1024 × 768, 768 × 1024, 390 × 844 and 360 × 800. Match browser, scale and motion phase. Inspect playback alongside the stills. Check reduced motion, zoom, keyboard, touch, contrast, network traffic and console output. Guard against horizontal overflow, clipped content, inaccessible actions, overlapping controls and avoidable work on ordinary machines. Record any comparison that could not be made. Owner acceptance remains separate from tests.

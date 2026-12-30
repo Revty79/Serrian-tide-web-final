@@ -18,9 +18,13 @@ The owner approved the landing page and unified account interface. See [Pass 2](
 
 Registration, username or email login, Remember Me, local password recovery, server sessions and logout passed [Pass 3 verification](pass-reports/pass-3.md). The temporary authenticated destination was replaced in Pass 4.
 
-## Pass 4 · Paused for owner review
+## Completed in Pass 4
 
-Both dashboard variants, all seven Coming Soon scenes, Help and the optional ten-step tour are ready for comparison. See the [verification report](pass-reports/pass-4.md). The owner will review both presentations, artwork and usability. Retain both layouts until that decision. No Pass 5 or destination implementation is authorized.
+The [dashboard comparison](pass-reports/pass-4.md) introduced seven Coming Soon scenes, contextual guidance, Help and an optional ten-step tour.
+
+## Pass 4A · Animated Windows approved
+
+The owner selected Layout B as the permanent dashboard. [Pass 4A](pass-reports/pass-4a.md) retired the compact variant and all comparison controls. Keep the seven large animated scenes in the approved order. The owner will determine the next section. No Pass 5 or destination implementation is authorized.
 
 ## Approved continuing requirements
 
@@ -31,7 +35,7 @@ Both dashboard variants, all seven Coming Soon scenes, Help and the optional ten
 
 ## Unresolved owner decisions
 
-- Permanent dashboard layout, artwork acceptance, roles and scope of later passes.
+- Roles and scope of later passes.
 - Long-term theme management, account migration and cutover strategy, and which retained records and assets need special handling.
 - Publication, deployment and operational arrangements. The rebuild now has its own Git remote.
 

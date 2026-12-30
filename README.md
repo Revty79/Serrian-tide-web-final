@@ -1,6 +1,6 @@
 # Serrian Tide
 
-Independent Windows rebuild in `D:\Serrian-tide-web-final`. Pass 4 adds two dashboard layouts for owner review. All seven destinations are Coming Soon. Development is paused until the owner selects a direction.
+Independent Windows rebuild in `D:\Serrian-tide-web-final`. The owner selected **Animated Windows** as the permanent dashboard in Pass 4A. All seven destinations remain Coming Soon. The owner will choose the next section.
 
 ## Open the rebuild
 
@@ -20,13 +20,13 @@ Open the printed **Local** address, normally [127.0.0.1 on port 3100](http://127
 
 The private local inbox is under `%USERPROFILE%\.serrian-tide-web-final\inbox`. Treat messages like passwords and delete them when finished. Only `npm run dev` delivers mail.
 
-## Compare the dashboards
+## Explore the dashboard
 
-Use **Dev preview** on /dashboard in the running development app. **A — Illustrations** is the default. **B — Animated Windows** opens up each scene. Switch as often as you like without signing in again. The choice stays in this browser at this address. Both use the same seven illustrations.
+After sign-in, [the dashboard](http://127.0.0.1:3100/dashboard) opens directly to seven large animated scenes on the development server. Use the port printed at startup if it differs. No layout selection or browser reset is needed.
 
 Hover over a card or press Tab to see its action. Select it to see why it’s closed. Choose its question mark for details. The pause button stops the scenes and the sky. With reduced motion enabled, the artwork stays still. **Take a Tour** works any time. Use the arrow keys or the on-screen buttons. Escape exits. The first invitation can be dismissed separately for each account on this device.
 
-Open the [local visual comparison](artifacts/pass-4/comparison.html) on the review workstation for all sixteen screenshots, guidance examples and two short recordings. The production build omits the comparison and has no destination access grants yet.
+The [Pass 4A report](docs/pass-reports/pass-4a.md) links to local screenshots and a recording on the review workstation. The production build has no destination visibility or access grants yet.
 
 ## Install and verify
 
@@ -60,7 +60,7 @@ The authentication, dashboard and restart suites create disposable accounts and 
 
 ## Project records
 
-- [Pass 4 report and evidence](docs/pass-reports/pass-4.md) and [contextual guidance](docs/contextual-guidance.md)
+- [Pass 4A final dashboard](docs/pass-reports/pass-4a.md), [Pass 4 comparison history](docs/pass-reports/pass-4.md) and [contextual guidance](docs/contextual-guidance.md)
 - [Pass 3 report and screenshots](docs/pass-reports/pass-3.md)
 - [Pass 2 report](docs/pass-reports/pass-2.md) and [Pass 1 report](docs/pass-reports/pass-1.md)
 - [Architecture](docs/architecture.md), [environment](docs/environment.md) and [design standards](docs/design-standards.md)

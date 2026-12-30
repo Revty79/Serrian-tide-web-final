@@ -1,6 +1,8 @@
 # Pass 4 · Animated dashboard and destination directory
 
-December 29, 2026 · Both layouts ready for owner comparison · Development paused
+December 29, 2026 · Historical comparison at commit `3cdef15`
+
+The owner subsequently approved Animated Windows in [Pass 4A](pass-4a.md). The switcher and two-layout instructions below describe this earlier build.
 
 [Open the local comparison](../../artifacts/pass-4/comparison.html). On the configured workstation, run `npm run dev` in `D:\Serrian-tide-web-final`, use the printed Local URL and sign in. The default is [127.0.0.1 on port 3100](http://127.0.0.1:3100/). Repeating the command locates the current server. A busy preferred port selects a free one. Use the printed host and port for the session.
 
