@@ -6,6 +6,9 @@ import {keyOf} from "../src/features/library/model.ts";
 import {skillOptions} from "../src/features/library/definitions.ts";
 import {randomUUID} from "node:crypto";
 import assert from "node:assert/strict";
+import sharp from "sharp";
+import {storage} from "../src/server/hosting.ts";
+import {statistics,effective} from "../src/features/library/beings.ts";
 import console from "node:console";
 
 export async function setup(pool){
@@ -63,6 +66,23 @@ export async function exercise({pool,restart}){
   await act("river","restore",closed.details.entry);
   await assert.rejects(pool.query("UPDATE library_revision SET name='tamper'"));
   console.log("PASS Player paths, siblings, cycles, classification, retry, stale edits, private, official, view, edit, revoke, archive and retention");
+  const bytes=await sharp({create:{width:8,height:8,channels:4,background:"#ff000060"}}).png().toBuffer();
+  const art=await save("art","Portrait",{directions:"2",frames:"2"},{upload:bytes.toString("base64")});
+  await save("art","Same bytes",{directions:"1",frames:"1"},{upload:bytes.toString("base64")});
+  assert.equal(+(await storage(pool,actor.id)).used,bytes.length);
+  const shared={skills:[{skill:keyOf(branch),linkType:"Skill"}],layers:[{art:keyOf(art),frame:"1",direction:"1"}]};
+  const race=await save("races","Origin",{...shared,size:"Small",caps:[{attribute:"STR",max:"45"}]});
+  await assert.rejects(save("races","Invalid",{skills:[{skill:keyOf(branch),linkType:"Granted"}]}),/Special Ability/);
+  await assert.rejects(save("races","Invalid",{layers:[{art:keyOf(art),frame:"2"}]}));
+  await save("races","Variant",{...race.body,parent:keyOf(race),size:"Large"});
+  const beast=await save("creatures","Beast",{...shared,size:"Medium",attributes:[{attribute:"Constitution",value:"40"}],forms:[{name:"Large form",size:"Large"}]});
+  const model=statistics(effective(beast.body,beast.body.forms[0]));
+  assert.equal(model.hp.finalTotalHp,105);assert.equal(model.cr.killXp,2);
+  assert.equal(statistics({...beast.body,adjust:"49"}).cr.killXp,310);
+  const replaced=await save("art","New image",{frames:"1",directions:"1"},{id:art.id,rev:1,upload:(await sharp(bytes).negate().png().toBuffer()).toString("base64")});
+  assert.equal(replaced.rev,2);assert.equal((await lookup(pool,actor,race)).body.layers[0].art,keyOf(art));
+  assert.equal((await act("river","inspect",art)).details.usage.length,3);
+  console.log("PASS size and form HP, XP boundaries, race grants, sprite bounds, usage, deduplication and replacement");
   pool=await restart();
   assert.equal((await lookup(pool,actor,branch,["skills"],"use")).body.parent,keyOf(root));
   console.log("PASS independent revision consumer after PostgreSQL restart");

@@ -60,7 +60,7 @@ export function Catalog({kind,entries,official,settings,username}:{kind:Kind;ent
           <div className="row">
           {x.edit&&!x.archived&&x.rev===x.head&&<button className="primary" onClick={()=>lib.launch({kind,initial:x})}>Edit</button>}
           {x.copy&&!x.archived&&kind!=="art"&&<button onClick={()=>lib.launch({kind,initial:x,copy:true})}>Duplicate</button>}
-          {x.use&&!x.archived&&["races","creatures","skills","equipment","inventory"].includes(kind)&&<button onClick={()=>lib.launch({kind,body:{parent:keyOf(x)}})}>{kind==="skills"?"Add specialization":"Create variant"}</button>}
+          {x.use&&!x.archived&&["races","creatures","skills","equipment","inventory"].includes(kind)&&<button onClick={()=>lib.launch({kind,body:{...(kind==="skills"?{primary:str(x.body,"primary"),classification:str(x.body,"classification")}:x.body),parent:keyOf(x)}})}>{kind==="skills"?"Add specialization":"Create variant"}</button>}
           <Tip label="Revision">Each save preserves previous values. A duplicate is independent. An archived definition keeps its existing links and history.</Tip></div>
           <label>Revision<select value={x.rev} onChange={e=>act("inspect",x,+e.target.value)}>{details.history.map(h=><option key={h.rev} value={h.rev}>v{h.rev} · {h.name}</option>)}</select></label>
           <FileView entry={x} key={keyOf(x)}><Readout d={x.body} fields={sections(kind).flatMap(x=>x.fields)} entries={lib.items}/></FileView>

@@ -64,9 +64,14 @@ async function checkLinks(tx:PoolClient,actor:Actor,data:Data,kind:Kind,before?:
   }
   for(const {value,path,kinds:allowed} of links){
     const p=pin(value);
+    const parts=path.split(".");
+    const parent=parts.slice(0,-1).reduce((obj,key)=>Reflect.get(obj,key),data);
     requireThat(p.id!==before?.id,"A definition cannot link to itself.");
-    if(previous.some(l=>l.field===path&&l.value===value))continue;
-    const dep=await lookup(tx,actor,p,allowed,"use");
+    const retained=previous.some(l=>l.field===path&&l.value===value);
+    if(retained&&parts.at(-1)!=="art"&&parts.at(-1)!=="skill")continue;
+    const dep=await lookup(tx,actor,p,allowed,retained?"view":"use");
+    if(kind==="races"&&parent.linkType==="Granted")requireThat(dep.body.classification==="special ability","Granted links require a Special Ability.");
+    if(parts.at(-1)==="art")requireThat((+parent.frame||0)<(+dep.body.frames||1)&&(+parent.direction||0)<(+dep.body.directions||1),"Check the sprite frame and direction.");
     requireThat(!official||dep.official,"Official definitions can only reference official content.");
     if(before&&["parent","evolution"].includes(path.split(".")[0])){
       const cyclic=await tx.query(`WITH RECURSIVE chain(id) AS (

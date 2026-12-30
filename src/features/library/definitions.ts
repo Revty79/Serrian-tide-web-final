@@ -1,3 +1,4 @@
+import {beings,validateBody} from "./beings.ts";
 import {choice,field,group,link,many,note,num,pin,rows,str,type Data,type Entry,type Group,type Kind} from "./model.ts";
 import {validateCanonicalSkillPath} from "../skills/recursive-skill-library.ts";
 import {parseSpecialAbilityMechanics} from "../special-abilities/codec.ts";
@@ -28,6 +29,7 @@ export function frameworks(entries:Entry[],tradition:Tradition){
   return skillOptions(entries).filter(s=>entries.some(e=>e.id===s.id&&e.use&&!e.archived)&&(!identity.tier||s.tier===identity.tier)&&s.canonicalPath.endpointToRoot.slice(1).some(p=>identity.parentSkillNames.some(n=>p.name.toLowerCase()===n.toLowerCase())));
 }
 export function sections(kind:Kind):Group[]{
+  if(kind==="races"||kind==="creatures")return beings(kind);
   if(kind==="skills")return skills;
   if(kind==="art")return [group("Sprite Appearance","Use one frame and direction for a still image. Sheet columns contain frames. Each direction uses one row.",{...num("frames","Frames across",1),initial:"1"},{...num("directions","Direction rows",1),initial:"1"},field("credit","Creator and rights"),note("description","Description"))];
   return [];
@@ -45,6 +47,7 @@ export function embedded(data:Data){
   return links;
 }
 export function normalize(kind:Kind,data:Data){
+  if(kind==="races"||kind==="creatures")validateBody(data);
   if(kind==="skills"){
     if(!data.primary&&!data.secondary){data.classification="special ability";data.tier="";}
     else if(!str(data,"classification").trim())data.classification="standard";
